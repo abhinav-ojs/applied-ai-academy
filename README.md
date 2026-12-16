@@ -1,6 +1,11 @@
 # Applied AI Applications Engineer Academy
 
-A static, beginner-friendly learning website for a practical 90-day Applied AI & Solutions Engineering learning path. It is designed to be hosted free with GitHub Pages and requires no build system, package manager, or backend.
+A static, beginner-friendly learning website for a practical 90-day Applied AI & Solutions Engineering learning path. It is hosted with GitHub Pages and requires no build system, package manager, or backend.
+
+## Live site and source
+
+- **Course website:** https://abhinav-ojs.github.io/applied-ai-academy/
+- **GitHub repository:** https://github.com/abhinav-ojs/applied-ai-academy
 
 ## What's included
 
@@ -13,8 +18,8 @@ A static, beginner-friendly learning website for a practical 90-day Applied AI &
 
 ## Preview locally
 
-1. Download and extract the project folder.
-2. Open a terminal in the extracted folder.
+1. Download and extract the repository.
+2. Open a terminal in the project folder.
 3. Run a local web server:
 
    ```powershell
@@ -25,20 +30,15 @@ A static, beginner-friendly learning website for a practical 90-day Applied AI &
 
 On Windows 11, you can instead double-click `start-local.bat` to start the server and open the homepage.
 
-You can also open `index.html` directly, but a local web server is recommended because course lessons are loaded as separate HTML files with `fetch()`.
+A local server is recommended because course lessons are loaded as separate HTML files with `fetch()`.
 
-## Publish with GitHub Pages
+## GitHub Pages deployment
 
-1. Create a **new public repository** named `ai-applications-engineer-academy` under your GitHub account. Do not reuse an existing project repository.
-2. Upload the contents of this folder to the repository root (not the outer folder itself).
-3. Open **Settings → Pages**.
-4. Under **Build and deployment**, select **Deploy from a branch**.
-5. Select branch `main` and folder `/ (root)`, then save.
-6. After GitHub Pages finishes publishing, the site URL will be:
+This repository is already configured for GitHub Pages. The live URL is:
 
-   `https://YOUR-GITHUB-USERNAME.github.io/ai-applications-engineer-academy/`
+`https://abhinav-ojs.github.io/applied-ai-academy/`
 
-A `.nojekyll` file is included so GitHub Pages serves the static project as-is.
+The Pages build-and-deployment workflow has completed successfully for the current published commit. For future deployment settings, open **Settings → Pages** and confirm that deployment is configured from the `main` branch (or the repository's existing Pages workflow).
 
 ## Course structure
 
@@ -55,16 +55,16 @@ Only Days 1–4 are currently marked as published. All remaining days are clearl
 
 ## Publishing a new day: the `Dump Day X` rule
 
-New lessons must be appended only after the user explicitly issues `Dump Day X`.
+New lessons must be appended only after the explicit command `Dump Day X`.
 
 For each new day:
 
 1. Create a new `content/phase-N/day-NN.html` file. Do not overwrite a previous lesson.
 2. Use the four section identifiers already used by the site: `theory`, `practical`, `exercises`, and `quiz`.
 3. Teach from first principles; include detailed explanations, worked examples, implementation steps, likely mistakes, debugging guidance, practical engineering context, exercises, quiz explanations, and trusted source links.
-4. Update the matching day entry in `data/curriculum.js` from `planned` to `published`, adding its title, file path, and estimated study time.
+4. Update only the matching day entry in `data/curriculum.js` from `planned` to `published`, adding its title, file path, and estimated study time.
 5. Test the new lesson in the browser and preserve all existing lesson files.
-6. Commit the new file and curriculum update together with a descriptive Git commit message.
+6. Commit the new file and curriculum update together with a descriptive commit message.
 
 ### Lesson quality standard
 
@@ -76,4 +76,4 @@ Lesson completion and exercise checkboxes are stored in `localStorage` in the cu
 
 ## Notes about the first four days
 
-The preserved learning record confirms Day 1's Windows/Python/VS Code/Git setup and Python fundamentals, Day 2's terminal practice and project folder/file creation, and that Days 3 and 4 had been started in the original sequence. The exact original Day 3 and Day 4 lesson titles were not available in the retained notes, so their current topics (Python data/types/collections, followed by conditions/loops/functions) are a clearly stated reconstruction of the natural foundations sequence rather than a claim to reproduce verbatim historical lesson text.
+The preserved learning record confirms Day 1's Windows/Python/VS Code/Git setup and Python fundamentals, and Day 2's terminal practice and project folder/file creation. The exact original Day 3 and Day 4 lesson titles were not available in the retained notes, so their current topics (Python data/types/collections, followed by conditions/loops/functions) are a clearly stated reconstruction of the natural foundations sequence rather than a claim to reproduce verbatim historical lesson text.
