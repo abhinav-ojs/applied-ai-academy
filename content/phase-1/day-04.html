@@ -1,0 +1,189 @@
+<div class="lesson-section" data-section="theory">
+  <div class="chapter-intro"><span class="chapter-label">THEORY · DAY 04</span><h2>Give your programs logic and structure</h2><p class="chapter-lede">Programs become useful when they can make decisions, repeat work and package behaviour into reusable units. Today you will learn conditions, loops and functions—the control structures behind almost every application you will build.</p></div>
+  <div class="learning-outcomes"><h3>By the end of today, you should be able to</h3><ul><li>Explain how Python chooses which statements to execute.</li><li>Write conditions with <code>if</code>, <code>elif</code> and <code>else</code>.</li><li>Use <code>for</code> and <code>while</code> loops, and control them with <code>break</code> and <code>continue</code>.</li><li>Define functions that accept inputs and return results.</li><li>Distinguish parameters from arguments and printing from returning.</li><li>Explain local scope and avoid common function-design mistakes.</li></ul></div>
+  <h2>1. Control flow: the order in which instructions happen</h2>
+  <p>Unless you instruct otherwise, Python executes statements in order from top to bottom. This is called <b>sequential execution</b>. Control-flow statements change that order: they can choose a path, repeat a block or transfer control.</p>
+  <div class="diagram-panel flow-diagram"><div class="flow-step">Start</div><div class="flow-arrow">↓</div><div class="flow-decision">Condition true?</div><div class="flow-branches"><div><small>YES</small><div class="flow-step flow-yes">Run block A</div></div><div><small>NO</small><div class="flow-step flow-no">Run block B</div></div></div><div class="flow-arrow">↓</div><div class="flow-step">Continue</div></div>
+  <p>Most beginner bugs in control flow come from misunderstanding which block runs, how a condition evaluates or when a loop stops. Trace execution with a concrete example rather than trying to reason about the code all at once.</p>
+  <h2>2. Decisions with <code>if</code>, <code>elif</code> and <code>else</code></h2>
+  <p>An <code>if</code> statement evaluates a condition. If the condition is truthy, Python executes the indented block. An optional <code>elif</code> checks another condition only if earlier branches did not run. An optional <code>else</code> is the fallback when no earlier branch is selected.</p>
+  <pre><code>score = 78
+
+if score >= 85:
+    grade = "excellent"
+elif score >= 60:
+    grade = "pass"
+else:
+    grade = "needs improvement"
+
+print(grade)</code></pre>
+  <p>Python evaluates branches from top to bottom and executes at most one branch in this chain. The order therefore matters. If you put <code>score >= 60</code> first, a score of 90 would match it and never reach the more specific <code>score >= 85</code> branch.</p>
+  <h3>Indentation is part of Python syntax</h3><p>Python uses indentation to define blocks rather than braces. The statements belonging to a branch are indented consistently (four spaces is the normal convention). A line accidentally placed at the wrong indentation level may run outside the block or cause an <code>IndentationError</code>.</p>
+  <h3>Truthiness</h3><p>Conditions do not have to be explicit comparisons. Many values can be tested directly. Empty strings, empty collections, numeric zero and <code>None</code> are falsy; most other objects are truthy. For example, <code>if items:</code> tests whether a collection has any elements. Use this when the intention is “is this collection non-empty?”, but use an explicit comparison when it makes the rule clearer.</p>
+  <pre><code>email = ""
+
+if email:
+    print("Email supplied")
+else:
+    print("Email is empty")</code></pre>
+  <h2>3. Repetition with loops</h2>
+  <p>A loop repeats a block of code. Loops are essential whenever you need to process a sequence, inspect records, retry an operation or perform a repeated task. Two common loop forms are <code>for</code> and <code>while</code>.</p>
+  <h3><code>for</code>: iterate over items</h3><p>A <code>for</code> loop takes items from an iterable one at a time. A list, tuple, string, dictionary and range can all be iterated.</p>
+  <pre><code>topics = ["Python", "APIs", "RAG"]
+
+for topic in topics:
+    print(f"Next topic: {topic}")</code></pre>
+  <p>On each iteration, the name <code>topic</code> is bound to the next item. The loop body runs once per item. When there are no more items, the loop ends. You normally do not need to manage an index yourself unless the position is also meaningful.</p>
+  <h3><code>range()</code> for counting</h3><pre><code>for day in range(1, 5):
+    print(f"Day {day}")</code></pre><p><code>range(1, 5)</code> produces the integers 1, 2, 3 and 4; the stop value 5 is excluded. You may provide a start, stop and step. <code>range(5)</code> starts from zero. It represents a sequence of integers efficiently rather than building a list of all of them.</p>
+  <h3><code>while</code>: repeat while a condition remains true</h3><p>A <code>while</code> loop tests a condition before each iteration. It continues while the condition is truthy. You must ensure that something changes so the loop eventually stops—or use a deliberate exit condition.</p>
+  <pre><code>attempts = 0
+
+while attempts < 3:
+    print("Checking connection...")
+    attempts += 1</code></pre>
+  <p>The variable <code>attempts</code> begins at zero. After each pass it increases by one. When it becomes three, the condition <code>attempts < 3</code> is false and execution continues after the loop. Forgetting to update the condition can create an infinite loop.</p>
+  <h3><code>break</code> and <code>continue</code></h3><ul><li><code>break</code> exits the nearest enclosing loop immediately.</li><li><code>continue</code> skips the remaining statements in the current iteration and proceeds to the next iteration.</li></ul>
+  <pre><code>for number in range(1, 8):
+    if number == 5:
+        continue
+    if number == 7:
+        break
+    print(number)</code></pre>
+  <p>The output is 1, 2, 3, 4 and 6. The number 5 is skipped; when the loop reaches 7 it exits before printing it.</p>
+  <h2>4. Functions: package a behaviour behind a name</h2>
+  <p>A function is a reusable unit of code that performs a specific task. Instead of copying the same calculation into several places, you define the operation once and call it wherever needed. Functions help reduce duplication, give a meaningful name to a step and make programs easier to test.</p>
+  <pre><code>def calculate_weekly_hours(hours_per_day):
+    return hours_per_day * 7
+
+weekly_hours = calculate_weekly_hours(3.5)
+print(weekly_hours)</code></pre>
+  <p><code>def</code> begins a function definition. <code>calculate_weekly_hours</code> is the function name. <code>hours_per_day</code> is a parameter. The indented body contains the operation. <code>return</code> sends a result back to the caller. The final line calls the function with the argument <code>3.5</code> and stores the returned result.</p>
+  <h3>Definition versus call</h3><p>Defining a function creates the reusable function object; it does not normally execute the body immediately. The body runs when the function is called. This distinction matters when reading a file: Python must execute the <code>def</code> statement before the function is available to call, but the function body waits until a call occurs.</p>
+  <h3>Parameters and arguments</h3><p>A <b>parameter</b> is the name in the function definition; an <b>argument</b> is the actual value supplied at the call site.</p>
+  <pre><code>def greet(name, course):       # name and course are parameters
+    print(f"Hello {name}. Welcome to {course}.")
+
+greet("Mira", "AI Engineering")  # strings are arguments</code></pre>
+  <h3>Positional and keyword arguments</h3><p>Positional arguments are matched by order. Keyword arguments name the parameter explicitly, which can make a call easier to read and less dependent on order.</p>
+  <pre><code>def create_label(topic, level="beginner"):
+    return f"{topic} ({level})"
+
+print(create_label("Python"))
+print(create_label(topic="RAG", level="intermediate"))</code></pre>
+  <p>A default parameter value is used when the caller omits that argument. Put required parameters before parameters with defaults. Avoid mutable default values such as <code>[]</code> unless you have a very specific reason and understand their shared lifetime; a default object is created once when the function is defined, not afresh for every call. Use <code>None</code> as a sentinel when a new mutable object is needed per call.</p>
+  <h3><code>return</code> versus <code>print</code></h3><p>This is one of the most important distinctions in beginner Python. <code>print()</code> displays information to the terminal. <code>return</code> gives a value back to the code that called the function. A printed value cannot automatically be used as the function's result.</p>
+  <pre><code>def add_and_print(a, b):
+    print(a + b)
+
+def add_and_return(a, b):
+    return a + b
+
+visible = add_and_print(2, 3)
+usable = add_and_return(2, 3)
+
+print("visible is:", visible)  # None
+print("usable is:", usable)    # 5</code></pre>
+  <p>A function without an executed <code>return</code> statement returns <code>None</code>. Choose printing when the function's job is specifically to display something; choose returning when a caller should use the computed value in further work.</p>
+  <h3>Local scope</h3><p>A parameter and names assigned inside a function are normally local to that function. They are not automatically available outside it.</p>
+  <pre><code>def make_summary():
+    message = "Learning is in progress"
+    return message
+
+summary = make_summary()
+print(summary)
+# print(message)  # NameError: message is local to the function</code></pre>
+  <p>Scope controls where a name can be accessed. Prefer passing information into functions through parameters and sending results back through return values. This makes dependencies visible and reduces surprising interactions with global state.</p>
+  <h3>Functions should have one clear responsibility</h3><p>A function named <code>calculate_average</code> should calculate an average, not also read files, print a report, update unrelated global variables and ask the user questions. Focused functions are easier to understand, reuse and test. A larger program is often a set of small functions that call one another in a clear sequence.</p>
+  <h2>5. Trace the execution, don't guess</h2>
+  <p>When a loop or function surprises you, trace the values. Write down the state before an iteration, the condition being tested, the body statements that execute and the state after the iteration. For a function, identify the argument values, parameter bindings, return point and caller receiving the result.</p>
+  <p>VS Code's debugger can pause at a breakpoint, step through lines and inspect variables. This is more reliable than adding dozens of print statements to a large program. For today's simple scripts, however, a small trace table is enough.</p>
+  <h2>6. How this appears in AI applications</h2>
+  <p>Control flow and functions are the basic orchestration tools of an AI application. A request handler may check whether input is valid, iterate over uploaded documents, call a function to clean text, call another to chunk it, then return a result. A model-evaluation script may loop through test cases, compare outputs and calculate metrics. A retry loop may attempt an operation a bounded number of times.</p>
+  <p>Later, frameworks will provide routing, validation, retries and concurrency features. They do not remove the need to understand the underlying control flow. The ability to read a nested function call or trace a loop is what lets you debug higher-level systems confidently.</p>
+  <div class="takeaway-panel"><b>Design rule</b><p>Use a condition to choose, a loop to repeat, and a function to name and reuse a behaviour. Keep each block focused and make its inputs and outputs explicit.</p></div>
+  <div class="resource-list"><h3>Primary references</h3><a href="https://docs.python.org/3/tutorial/controlflow.html" target="_blank" rel="noreferrer">Python tutorial: More control flow tools <i class="ph ph-arrow-up-right"></i></a><a href="https://docs.python.org/3/tutorial/datastructures.html#looping-techniques" target="_blank" rel="noreferrer">Python tutorial: Looping techniques <i class="ph ph-arrow-up-right"></i></a><a href="https://docs.python.org/3/tutorial/controlflow.html#defining-functions" target="_blank" rel="noreferrer">Python tutorial: Defining functions <i class="ph ph-arrow-up-right"></i></a></div>
+</div>
+
+<div class="lesson-section" data-section="practical" hidden>
+  <div class="chapter-intro"><span class="chapter-label">PRACTICAL APPLICATION · DAY 04</span><h2>Build a study-session analyser</h2><p class="chapter-lede">This small program uses functions, conditions and loops to validate entries, calculate values and print a report.</p></div>
+  <h2>1. Write the first reusable function</h2><p>Create <code>day04_logic.py</code> and begin with:</p><pre><code>def calculate_total_minutes(sessions):
+    total = 0
+    for minutes in sessions:
+        total += minutes
+    return total
+
+study_sessions = [45, 60, 35]
+print(calculate_total_minutes(study_sessions))</code></pre><p>Trace the loop: <code>total</code> begins at zero; each value is added; after the final iteration the function returns the accumulated total. The result is 140 minutes.</p>
+  <h2>2. Add a decision function</h2><pre><code>def classify_study_time(total_minutes):
+    if total_minutes >= 180:
+        return "strong study session"
+    elif total_minutes >= 90:
+        return "steady progress"
+    else:
+        return "short session"
+
+print(classify_study_time(140))</code></pre><p>The function returns a label rather than printing it. This keeps the decision separate from the code that displays a report.</p>
+  <h2>3. Process several days</h2><pre><code>daily_sessions = {
+    "Monday": [45, 30],
+    "Tuesday": [60],
+    "Wednesday": [25, 35, 20]
+}
+
+for day, sessions in daily_sessions.items():
+    total = calculate_total_minutes(sessions)
+    label = classify_study_time(total)
+    print(f"{day}: {total} minutes — {label}")</code></pre><p>This loop iterates over dictionary key/value pairs. The loop variables <code>day</code> and <code>sessions</code> receive one pair at a time. Each iteration delegates work to the two focused functions.</p>
+  <h2>4. Validate inputs</h2><p>Add a function that checks a study duration. For this exercise, valid entries are whole numbers greater than zero and no more than 24 × 60 minutes.</p><pre><code>def is_valid_duration(minutes):
+    return isinstance(minutes, int) and 0 < minutes <= 24 * 60
+
+for value in [45, 0, -5, 1500, "60"]:
+    print(value, is_valid_duration(value))</code></pre><p>Notice how the type check prevents comparing incompatible values in the range condition. Python's <code>and</code> short-circuits: if the first part is false, the later comparisons are not evaluated.</p>
+  <h2>5. Add a simple loop that stops</h2><pre><code>def collect_durations():
+    durations = []
+    while True:
+        entry = input("Enter study minutes, or q to finish: ").strip()
+        if entry.lower() == "q":
+            break
+        try:
+            minutes = int(entry)
+        except ValueError:
+            print("Please enter a whole number or q.")
+            continue
+        if not is_valid_duration(minutes):
+            print("Duration must be between 1 and 1440 minutes.")
+            continue
+        durations.append(minutes)
+    return durations
+
+# Uncomment to try an interactive session:
+# collected = collect_durations()
+# print("Recorded:", collected)</code></pre><p>This example introduces <code>try</code>/<code>except</code> as a controlled way to handle conversion failure. The loop has an explicit exit command. Invalid input does not terminate the program; it prints guidance and continues. We will study exceptions more thoroughly in a later lesson.</p>
+  <h2>6. Put the pieces together</h2><p>Write a <code>main()</code> function that calls <code>collect_durations()</code>, calculates the total and average (only when the list is not empty), classifies the study time and prints a report. End the file with this standard entry-point pattern:</p><pre><code>if __name__ == "__main__":
+    main()</code></pre><p>The special variable <code>__name__</code> is set to <code>"__main__"</code> when a file is executed as the main program. This pattern allows the same file to be imported by another module without automatically running its interactive program. It is a common Python project convention.</p>
+  <div class="expected-output"><b>Definition of done</b><p>Your program has at least three focused functions, uses both a conditional and a loop, handles invalid numeric input without crashing, and returns calculated values for the caller to use.</p></div>
+</div>
+
+<div class="lesson-section" data-section="exercises" hidden>
+  <div class="chapter-intro"><span class="chapter-label">EXERCISES · DAY 04</span><h2>Make your code decide, repeat and reuse</h2><p class="chapter-lede">Do not put every instruction in one long script. Separate the logic into focused functions and explain the responsibility of each one.</p></div>
+  <div class="exercise-list">
+    <article class="exercise"><div class="exercise-top"><span class="exercise-level">FOUNDATION</span><span>10 min</span></div><h3>1. Trace a conditional</h3><p>Take a numeric score and write a three-branch grading rule. Test values just below, exactly at and just above each boundary. Write a table showing the input, the condition that matched and the returned label. Explain why branch order matters.</p><label class="exercise-check"><input type="checkbox" data-task="d4e1"> I completed this task</label></article>
+    <article class="exercise"><div class="exercise-top"><span class="exercise-level">GUIDED CODING</span><span>15 min</span></div><h3>2. Process a sequence</h3><p>Given a list of session durations, use a <code>for</code> loop to calculate the total and count how many sessions lasted at least 45 minutes. Use <code>continue</code> to skip invalid entries and explain exactly which iteration is skipped.</p><label class="exercise-check"><input type="checkbox" data-task="d4e2"> I completed this task</label></article>
+    <article class="exercise"><div class="exercise-top"><span class="exercise-level">INDEPENDENT</span><span>20 min</span></div><h3>3. Write reusable functions</h3><p>Create <code>calculate_average(values)</code> and <code>classify_average(value)</code>. The first should return a number; the second should return a label. Decide what should happen for an empty list and implement that rule explicitly. Do not let the calculation function print the final report.</p><label class="exercise-check"><input type="checkbox" data-task="d4e3"> I completed this task</label></article>
+    <article class="exercise"><div class="exercise-top"><span class="exercise-level">DEBUGGING</span><span>15–20 min</span></div><h3>4. Repair a loop and a function</h3><p>Write a deliberately broken <code>while</code> loop whose counter never changes, then fix its stopping condition. Write a function that prints a calculated total but returns nothing; show that assigning its call to a variable gives <code>None</code>, then correct it using <code>return</code>.</p><label class="exercise-check"><input type="checkbox" data-task="d4e4"> I completed this task</label></article>
+    <article class="exercise exercise-capstone"><div class="exercise-top"><span class="exercise-level">DAY 04 BUILD</span><span>40–50 min</span></div><h3>5. A command-line study analyser</h3><p>Build a program that accepts study durations until the user types <code>q</code>. Validate that each duration is a positive whole number not exceeding one day. Use separate functions to collect entries, validate a duration, calculate total and average, classify the result and print a report.</p><p><b>Definition of done:</b> It handles an empty session, rejects invalid data with a useful message, returns values from calculation functions and is organized behind a <code>main()</code> entry point.</p><label class="exercise-check"><input type="checkbox" data-task="d4e5"> I completed this task</label></article>
+  </div>
+  <div class="reflection-box"><h3>Reflection — describe the call chain</h3><p>Draw or write the order in which <code>main()</code>, the input function, validation function, calculation function and reporting function run. Include one example of data passed into and returned from a function.</p><textarea rows="5" placeholder="Describe your program's call chain..."></textarea></div>
+</div>
+
+<div class="lesson-section" data-section="quiz" hidden>
+  <div class="chapter-intro"><span class="chapter-label">QUIZ · DAY 04</span><h2>Check your control-flow reasoning</h2><p class="chapter-lede">Pick the best answer and read the explanation to strengthen your mental model.</p></div>
+  <div class="quiz-list">
+    <article class="quiz-question" data-answer="b"><span class="question-number">01</span><h3>In an <code>if / elif / else</code> chain, how many branches run?</h3><label><input type="radio" name="d4q1" value="a"> Every branch whose condition is true.</label><label><input type="radio" name="d4q1" value="b"> At most one branch.</label><label><input type="radio" name="d4q1" value="c"> Always exactly two branches.</label><button class="button button-outline quiz-check" type="button">Check answer</button><p class="quiz-feedback" aria-live="polite"></p><p class="quiz-explanation">Python checks branches in order and executes the first matching branch. It skips the rest of that chain.</p></article>
+    <article class="quiz-question" data-answer="a"><span class="question-number">02</span><h3>What is the main difference between <code>for</code> and <code>while</code>?</h3><label><input type="radio" name="d4q2" value="a"> <code>for</code> commonly iterates over items; <code>while</code> repeats while a condition stays true.</label><label><input type="radio" name="d4q2" value="b"> <code>for</code> can only work with numbers.</label><label><input type="radio" name="d4q2" value="c"> <code>while</code> always runs exactly once.</label><button class="button button-outline quiz-check" type="button">Check answer</button><p class="quiz-feedback" aria-live="polite"></p><p class="quiz-explanation">A for loop consumes an iterable's items. A while loop tests a condition before each pass; the programmer must ensure a suitable exit path.</p></article>
+    <article class="quiz-question" data-answer="c"><span class="question-number">03</span><h3>In <code>def total(values):</code>, what is <code>values</code>?</h3><label><input type="radio" name="d4q3" value="a"> A return value</label><label><input type="radio" name="d4q3" value="b"> An argument</label><label><input type="radio" name="d4q3" value="c"> A parameter</label><button class="button button-outline quiz-check" type="button">Check answer</button><p class="quiz-feedback" aria-live="polite"></p><p class="quiz-explanation">A parameter is the name in the definition. The value supplied by the caller is an argument.</p></article>
+    <article class="quiz-question" data-answer="b"><span class="question-number">04</span><h3>A function prints the number 10 but has no return statement. What does the call evaluate to?</h3><label><input type="radio" name="d4q4" value="a"> 10</label><label><input type="radio" name="d4q4" value="b"> None</label><label><input type="radio" name="d4q4" value="c"> False</label><button class="button button-outline quiz-check" type="button">Check answer</button><p class="quiz-feedback" aria-live="polite"></p><p class="quiz-explanation">Printing displays a value. A function with no executed return statement returns <code>None</code> by default.</p></article>
+    <article class="quiz-question" data-answer="a"><span class="question-number">05</span><h3>Why is a function that accepts inputs and returns a result generally easier to test than one that changes global variables?</h3><label><input type="radio" name="d4q5" value="a"> Its dependencies and result are explicit, so a test can supply known inputs and inspect the output.</label><label><input type="radio" name="d4q5" value="b"> Functions with parameters always run faster.</label><label><input type="radio" name="d4q5" value="c"> Global variables cannot be read by Python.</label><button class="button button-outline quiz-check" type="button">Check answer</button><p class="quiz-feedback" aria-live="polite"></p><p class="quiz-explanation">Explicit inputs and return values reduce hidden dependencies and make behaviour easier to reproduce, reason about and test.</p></article>
+  </div>
+  <div class="quiz-summary" id="quiz-summary"><i class="ph ph-chart-bar"></i><span>Answer all five questions to review your result.</span></div>
+</div>

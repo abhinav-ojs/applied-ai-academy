@@ -1,0 +1,153 @@
+<div class="lesson-section" data-section="theory">
+  <div class="chapter-intro"><span class="chapter-label">THEORY · DAY 01</span><h2>Your development environment is your workshop</h2><p class="chapter-lede">Before writing substantial code, you need to understand the tools that turn an idea into an executable program. Today you will install and connect Python, VS Code, the terminal and Git—and learn what happens when a Python program runs.</p></div>
+  <div class="learning-outcomes"><h3>By the end of today, you should be able to</h3><ul><li>Explain the different jobs performed by Python, VS Code, the Python extension and the terminal.</li><li>Confirm that your Windows machine can find and run a Python interpreter.</li><li>Create, save and execute a <code>.py</code> file.</li><li>Read simple Python statements and understand variables, values, types and expressions.</li><li>Explain what Git tracks and why commits are useful.</li></ul></div>
+
+  <h2>1. The pieces of a Python development setup</h2>
+  <p>It is easy to think that “Python” is one application. In practice, a small development setup contains several separate tools. Knowing the boundaries between them makes troubleshooting much easier.</p>
+  <div class="concept-table"><div class="concept-row"><b>Python interpreter</b><p>The program that reads Python instructions and executes them. It is the engine that runs your code. Installing VS Code does not automatically mean a Python interpreter is installed.</p></div><div class="concept-row"><b>VS Code</b><p>A code editor. It helps you write, organize, search and inspect files. It does not itself execute Python programs.</p></div><div class="concept-row"><b>Python extension</b><p>An add-on for VS Code that provides Python-specific editor support: interpreter selection, code completion, debugging and convenient run commands. It is not the interpreter.</p></div><div class="concept-row"><b>Terminal / PowerShell</b><p>A text interface for giving commands to Windows. You use it to navigate folders, run Python, create environments and work with Git.</p></div><div class="concept-row"><b>Git</b><p>A version-control system. It records committed snapshots of files so you can inspect history, compare changes and return to earlier states.</p></div></div>
+  <p>Think about a workshop: the interpreter is the machine doing the work, the editor is your workbench, the extension is a set of helpful tools attached to the bench, the terminal is the control panel, and Git is the history book of what you changed.</p>
+
+  <h3>Why separating these tools matters</h3>
+  <p>Suppose VS Code opens normally but running <code>python --version</code> in the terminal says the command is not recognized. That does not prove that your Python code is wrong. It usually means the terminal cannot locate the interpreter command, or that Python was not installed and configured as expected. Similarly, a Python file may be perfectly valid while VS Code has selected a different interpreter from the one where a package was installed.</p>
+  <p>When debugging a development setup, isolate the components: Does the interpreter exist? Can the terminal locate it? Has VS Code selected the intended interpreter? Is the file saved? Does the script run outside the editor? This is the beginning of systematic troubleshooting.</p>
+
+  <h2>2. What is a program, and what does “running” mean?</h2>
+  <p>A program is a set of instructions expressed in a form a computer can execute. A Python source file is usually a plain-text file whose name ends in <code>.py</code>. You write the instructions in that file, save it, then ask a Python interpreter to execute it.</p>
+  <pre><code>print("Hello, AI engineering!")</code></pre>
+  <p>This line asks Python to call the built-in <code>print</code> function and display the text between the quotation marks. When you run the file, Python reads the source and performs the operation. The visible output appears in the terminal, not inside the source file.</p>
+  <p>There are two common ways to experiment:</p>
+  <ul><li><b>Interactive interpreter (REPL):</b> You enter a command at a prompt and see its result immediately. This is useful for quick experiments.</li><li><b>Script:</b> You save a sequence of instructions in a <code>.py</code> file and run the file. This is how you build repeatable programs and projects.</li></ul>
+  <p>The REPL is a scratchpad. A script is a saved procedure. Both execute Python, but they serve different workflows.</p>
+
+  <h2>3. The smallest useful Python building blocks</h2>
+  <p>You will study these ideas in more depth over the next days. Today, learn to recognize them and read simple code accurately.</p>
+  <h3>Statements and expressions</h3>
+  <p>A <b>statement</b> is an instruction that performs an action, such as assigning a value to a name. An <b>expression</b> is code that produces a value. In <code>total = 12 + 8</code>, the right side <code>12 + 8</code> is an expression; the complete line is an assignment statement.</p>
+  <h3>Values and types</h3>
+  <p>A value is a piece of data. Its type describes what kind of value it is and what operations make sense for it. Python has built-in types such as:</p>
+  <table class="content-table"><thead><tr><th>Type</th><th>Example</th><th>Meaning</th></tr></thead><tbody><tr><td><code>int</code></td><td><code>42</code></td><td>Whole number</td></tr><tr><td><code>float</code></td><td><code>3.14</code></td><td>Floating-point number</td></tr><tr><td><code>str</code></td><td><code>"Python"</code></td><td>Text (string)</td></tr><tr><td><code>bool</code></td><td><code>True</code></td><td>Logical truth value: <code>True</code> or <code>False</code></td></tr><tr><td><code>NoneType</code></td><td><code>None</code></td><td>Absence of a value / no result supplied</td></tr></tbody></table>
+  <p>Python is dynamically typed: you do not normally write a type declaration when assigning a name. The object has a type; a name can later refer to an object of another type. This flexibility is convenient, but it means you must pay attention to what values your code is working with.</p>
+  <h3>Names and variables</h3>
+  <p>A variable is a name you use to refer to a value. In <code>learner = "Mira"</code>, the name <code>learner</code> refers to the string value. The equals sign in an assignment is not a mathematical statement that two expressions are permanently equal; it means “evaluate the right-hand side, then bind the resulting object to this name”.</p>
+  <pre><code>learner = "Mira"
+days_completed = 4
+hours_per_day = 3.5
+
+print(learner)
+print(days_completed * hours_per_day)</code></pre>
+  <p>Python evaluates the right-hand side of each assignment and associates the result with the name on the left. Later statements can reuse that name. A name must be assigned before it is read, otherwise Python raises <code>NameError</code>.</p>
+  <h3>Functions</h3>
+  <p>A function is a named, reusable operation. <code>print()</code> and <code>type()</code> are built-in functions. You call a function by writing its name followed by parentheses. The values inside the parentheses are arguments supplied to that call.</p>
+  <pre><code>score = 87
+print(score)
+print(type(score))</code></pre>
+  <h3>Comments and readability</h3>
+  <p>A comment begins with <code>#</code>. Python ignores the comment when executing the program. Use comments to explain intent or a non-obvious decision, not to translate every line into English.</p>
+  <pre><code># Keep the course target visible while learning
+course_days = 90</code></pre>
+
+  <h2>4. How Python handles input and output</h2>
+  <p>Most useful programs receive information, transform it, then produce a result. This can be summarized as <b>input → processing → output</b>. In a simple command-line program, <code>input()</code> receives text from the user and <code>print()</code> displays output.</p>
+  <pre><code>name = input("What should I call you? ")
+print(f"Welcome, {name}!")</code></pre>
+  <p><code>input()</code> returns a string—even when the user types digits. If you need a number, convert the text deliberately:</p>
+  <pre><code>hours_text = input("How many hours did you study today? ")
+hours = float(hours_text)
+print(f"You studied for {hours} hours.")</code></pre>
+  <p>If the user enters text that cannot be interpreted as a number, conversion raises <code>ValueError</code>. For now, recognize that inputs are not automatically trustworthy; later lessons will teach you to validate them and handle errors gracefully.</p>
+
+  <h2>5. Errors are information</h2>
+  <p>Errors are part of programming, not evidence that you are incapable. Learn to distinguish three broad categories:</p>
+  <ul><li><b>Syntax error:</b> The source violates Python's grammar—for example, a missing closing parenthesis.</li><li><b>Runtime exception:</b> The program starts but encounters a problem while executing—for example, converting <code>"hello"</code> to an integer.</li><li><b>Logic error:</b> The program runs but produces the wrong result—for example, adding two values when you meant to multiply them.</li></ul>
+  <p>Read error messages from the bottom upward when Python prints a traceback: the last line usually names the exception and gives its message, while earlier lines show where the failing operation was reached. Learn to reproduce the problem, isolate the smallest failing example, inspect the relevant values and change one thing at a time.</p>
+
+  <h2>6. Git: why engineers keep a history</h2>
+  <p>Saving a file and saving a Git commit are different actions. Saving writes your latest work to disk. A Git commit records a named snapshot of selected changes in the repository's history.</p>
+  <p>Git's three everyday ideas are:</p>
+  <ul><li><b>Working tree:</b> the files you are currently editing.</li><li><b>Staging area:</b> the set of changes you have selected for the next snapshot.</li><li><b>Commit:</b> the snapshot, identified by a message and a unique hash.</li></ul>
+  <p><code>git status</code> tells you what Git sees. <code>git add</code> stages changes. <code>git commit</code> records the staged snapshot. A commit is not a backup to the cloud by itself; remote hosting and pushing are separate steps.</p>
+  <p>For a learning project, commit small meaningful checkpoints: “create initial project structure” is more useful than “everything”. Good history lets you see how your code evolved and makes experimentation safer.</p>
+
+  <h2>7. A professional mental model for the day</h2>
+  <div class="takeaway-panel"><b>Remember this chain:</b><p>You edit a source file in VS Code → save it to the file system → select a Python interpreter → run the file using that interpreter → inspect output and errors in the terminal → use Git to record meaningful changes.</p></div>
+  <p>That chain is foundational for everything that follows: APIs, data pipelines, retrieval systems and AI applications are still programs that are written, executed, inspected and versioned.</p>
+
+  <div class="resource-list"><h3>Primary references</h3><a href="https://code.visualstudio.com/docs/python/python-tutorial" target="_blank" rel="noreferrer">Microsoft: Getting started with Python in VS Code <i class="ph ph-arrow-up-right"></i></a><a href="https://docs.python.org/3/tutorial/index.html" target="_blank" rel="noreferrer">Python: The official tutorial <i class="ph ph-arrow-up-right"></i></a><a href="https://docs.python.org/3/using/windows.html" target="_blank" rel="noreferrer">Python: Using Python on Windows <i class="ph ph-arrow-up-right"></i></a><a href="https://git-scm.com/docs/gittutorial" target="_blank" rel="noreferrer">Git: The gittutorial manual <i class="ph ph-arrow-up-right"></i></a></div>
+</div>
+
+<div class="lesson-section" data-section="practical" hidden>
+  <div class="chapter-intro"><span class="chapter-label">PRACTICAL APPLICATION · DAY 01</span><h2>Build and run your first Python workspace</h2><p class="chapter-lede">Do not skip verification. By the end of this walkthrough, you should have a working project folder, a Python script, a successful run and a Git commit.</p></div>
+  <h2>Part A — Verify the tools</h2>
+  <h3>1. Check Python from PowerShell</h3><p>Open the Windows Start menu, search for <b>PowerShell</b>, and launch it. Run one command at a time:</p>
+  <pre><code>python --version
+py --version</code></pre>
+  <p>At least one command should print a Python 3 version. If neither works, install Python from <a href="https://www.python.org/downloads/windows/" target="_blank" rel="noreferrer">python.org</a> or use the current Python installation manager instructions. During setup, follow the installer's recommendations and ensure the command aliases are available. Close and reopen PowerShell after installation so the terminal sees updated PATH settings.</p>
+  <div class="note-block note-warning"><b>Windows troubleshooting</b><p>If <code>python</code> opens the Microsoft Store instead of the interpreter, check Windows <em>Manage app execution aliases</em>. If <code>py</code> is unavailable, verify how Python was installed and consult the official Windows guide. Do not randomly edit system PATH entries without understanding what they do.</p></div>
+  <h3>2. Install VS Code and the Python extension</h3><p>Install <a href="https://code.visualstudio.com/" target="_blank" rel="noreferrer">Visual Studio Code</a>. Open its Extensions view (<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>X</kbd>), search for <b>Python</b> published by Microsoft, and install it. Remember: the extension adds editor support; the interpreter is a separate installation.</p>
+  <p>Open the Command Palette (<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd>), run <b>Python: Select Interpreter</b>, and choose the Python 3 installation you intend to use. If several are listed, choose the one you just verified in PowerShell.</p>
+  <h2>Part B — Create the first project</h2>
+  <h3>3. Make a project folder</h3><p>In PowerShell, move to a location where you keep your work (for example, Documents), then create a project folder:</p>
+  <pre><code>cd $HOME\Documents
+mkdir ai-engineering-journey
+cd ai-engineering-journey
+code .</code></pre>
+  <p><code>cd</code> changes the current directory; <code>mkdir</code> creates a directory; <code>code .</code> asks VS Code to open the current folder as a workspace. If the <code>code</code> command is not available, open VS Code and use <b>File → Open Folder</b> to select the directory.</p>
+  <h3>4. Create <code>day01_basics.py</code></h3><p>In VS Code, create a new file in the workspace root and save it as <code>day01_basics.py</code>. Enter:</p>
+  <pre><code>learner = "Mira"
+course = "AI Applications Engineering"
+days_in_plan = 90
+hours_per_day = 3.5
+
+print("Learning workspace")
+print("Learner:", learner)
+print("Course:", course)
+print("Days in plan:", days_in_plan)
+print("Target weekly study hours:", hours_per_day * 7)
+print("Type of days_in_plan:", type(days_in_plan))</code></pre>
+  <p>Save the file. The <code>.py</code> extension identifies it as a Python source file. Look at the Explorer panel: the file should appear under your project folder.</p>
+  <h3>5. Run the script</h3><p>With the file active, select the Run Python File button near the top-right of the editor, or right-click in the file and choose <b>Run Python File in Terminal</b>. You can also run it from PowerShell while in the project directory:</p>
+  <pre><code>python day01_basics.py</code></pre>
+  <p>If your environment uses the launcher instead, use <code>py day01_basics.py</code>. Confirm that the printed values make sense. The weekly hours should be <code>24.5</code>.</p>
+  <h2>Part C — Make a small change and inspect it</h2>
+  <p>Change <code>hours_per_day</code> from <code>3.5</code> to <code>4</code>, save and run again. Observe the output change. This tiny experiment demonstrates the edit–save–execute–observe loop.</p>
+  <p>Now deliberately introduce a syntax error by removing the closing parenthesis from the final <code>print()</code> call. Run the program, read the error, restore the parenthesis and run again. The purpose is to practice recovering calmly.</p>
+  <h2>Part D — Start version control</h2>
+  <p>Install Git from <a href="https://git-scm.com/downloads/win" target="_blank" rel="noreferrer">git-scm.com</a> if it is not already installed. Open a new terminal in the project directory and verify:</p>
+  <pre><code>git --version</code></pre>
+  <p>Initialize the project and inspect its state:</p>
+  <pre><code>git init
+git status</code></pre>
+  <p>Stage the first Python file and commit it:</p>
+  <pre><code>git add day01_basics.py
+git status
+git commit -m "Add first Python fundamentals script"</code></pre>
+  <p>If Git asks for your identity, configure the name and email you want attached to your commits:</p>
+  <pre><code>git config --global user.name "Your Name"
+git config --global user.email "your-verified-email@example.com"</code></pre>
+  <p>Use an email address you are comfortable associating with your Git history. Then repeat the commit command. Finally run <code>git status</code>; a clean working tree means there are no uncommitted changes.</p>
+  <div class="expected-output"><b>What success looks like</b><p>You can run <code>python --version</code> or <code>py --version</code>; VS Code recognizes a Python interpreter; the script prints the expected values; Git reports a commit and a clean working tree.</p></div>
+</div>
+
+<div class="lesson-section" data-section="exercises" hidden>
+  <div class="chapter-intro"><span class="chapter-label">EXERCISES · DAY 01</span><h2>Prove that your environment works</h2><p class="chapter-lede">Complete the tasks yourself. Use the practical walkthrough as a reference, but type the code and commands rather than copying blindly.</p></div>
+  <div class="exercise-list">
+    <article class="exercise"><div class="exercise-top"><span class="exercise-level">FOUNDATION</span><span>10–15 min</span></div><h3>1. Tool identification</h3><p>In your own words, write one sentence describing the role of the Python interpreter, VS Code, the Python extension, PowerShell and Git. Then explain why installing VS Code alone is not enough to run Python.</p><div class="hint"><b>Self-check:</b> Your explanation should distinguish the editor from the runtime.</div><label class="exercise-check"><input type="checkbox" data-task="d1e1"> I completed this task</label></article>
+    <article class="exercise"><div class="exercise-top"><span class="exercise-level">GUIDED CODING</span><span>15–20 min</span></div><h3>2. Personal learning profile</h3><p>Create <code>profile.py</code>. Store your name, current skill level, daily study target, preferred role and one reason you are learning AI engineering. Print a neatly formatted summary.</p><p>Use at least one integer, one float, one string and one Boolean. Print <code>type()</code> for each value and explain why the types differ.</p><label class="exercise-check"><input type="checkbox" data-task="d1e2"> I completed this task</label></article>
+    <article class="exercise"><div class="exercise-top"><span class="exercise-level">INDEPENDENT</span><span>20–25 min</span></div><h3>3. Input and conversion</h3><p>Ask the user for the number of hours studied on three separate days. Convert the answers to numbers, calculate the total and average, then print both. Test with decimal values such as <code>2.5</code>.</p><div class="hint"><b>Think about:</b> What type does <code>input()</code> return? Why is conversion necessary before arithmetic?</div><label class="exercise-check"><input type="checkbox" data-task="d1e3"> I completed this task</label></article>
+    <article class="exercise"><div class="exercise-top"><span class="exercise-level">DEBUGGING</span><span>15 min</span></div><h3>4. Diagnose three failures</h3><p>Create three small failing scripts: one with a missing closing parenthesis, one that uses a name before assignment, and one that tries to convert <code>"three"</code> into an integer. Run each, identify the exception or error category and write down the corrective action.</p><label class="exercise-check"><input type="checkbox" data-task="d1e4"> I completed this task</label></article>
+    <article class="exercise exercise-capstone"><div class="exercise-top"><span class="exercise-level">DAY 01 BUILD</span><span>30–40 min</span></div><h3>5. A repeatable study tracker</h3><p>Build a command-line script that asks for your name, the topic studied and minutes spent. Convert minutes to hours, then print a tidy session receipt. Keep the program in your project folder and commit it to Git with a clear message.</p><p><b>Definition of done:</b> It runs twice without editing the source, accepts a different topic each time, and is committed in Git.</p><label class="exercise-check"><input type="checkbox" data-task="d1e5"> I completed this task</label></article>
+  </div>
+  <div class="reflection-box"><h3>Reflection — explain the workflow</h3><p>Without looking at the lesson, describe the sequence from editing a <code>.py</code> file to seeing its output. Include where the interpreter is selected and what Git records.</p><textarea rows="5" placeholder="Write your explanation here. Your notes are for your own revision..."></textarea></div>
+</div>
+
+<div class="lesson-section" data-section="quiz" hidden>
+  <div class="chapter-intro"><span class="chapter-label">QUIZ · DAY 01</span><h2>Check your understanding</h2><p class="chapter-lede">Choose one answer for each question. Submit each answer to see why it is right or wrong.</p></div>
+  <div class="quiz-list">
+    <article class="quiz-question" data-answer="b"><span class="question-number">01</span><h3>Which component actually executes Python instructions?</h3><label><input type="radio" name="d1q1" value="a"> VS Code</label><label><input type="radio" name="d1q1" value="b"> The Python interpreter</label><label><input type="radio" name="d1q1" value="c"> The Python extension</label><button class="button button-outline quiz-check" type="button">Check answer</button><p class="quiz-feedback" aria-live="polite"></p><p class="quiz-explanation">The interpreter executes Python source. VS Code edits files; the extension adds Python-aware editor features and commands.</p></article>
+    <article class="quiz-question" data-answer="c"><span class="question-number">02</span><h3>What does <code>input()</code> return?</h3><label><input type="radio" name="d1q2" value="a"> Always an integer</label><label><input type="radio" name="d1q2" value="b"> The exact numeric type the user intended</label><label><input type="radio" name="d1q2" value="c"> A string</label><button class="button button-outline quiz-check" type="button">Check answer</button><p class="quiz-feedback" aria-live="polite"></p><p class="quiz-explanation">Input is text. Convert it with <code>int()</code> or <code>float()</code> only after considering whether the text is valid for the intended operation.</p></article>
+    <article class="quiz-question" data-answer="a"><span class="question-number">03</span><h3>Which statement about saving and committing is correct?</h3><label><input type="radio" name="d1q3" value="a"> Saving writes a file to disk; committing records a staged snapshot in Git.</label><label><input type="radio" name="d1q3" value="b"> They are exactly the same operation.</label><label><input type="radio" name="d1q3" value="c"> A commit automatically uploads files to GitHub.</label><button class="button button-outline quiz-check" type="button">Check answer</button><p class="quiz-feedback" aria-live="polite"></p><p class="quiz-explanation">A commit is local unless pushed to a remote. Saving, staging, committing and pushing are distinct steps.</p></article>
+    <article class="quiz-question" data-answer="b"><span class="question-number">04</span><h3>A script runs but calculates the wrong total. What type of problem is this most likely to be?</h3><label><input type="radio" name="d1q4" value="a"> Syntax error</label><label><input type="radio" name="d1q4" value="b"> Logic error</label><label><input type="radio" name="d1q4" value="c"> Interpreter installation error</label><button class="button button-outline quiz-check" type="button">Check answer</button><p class="quiz-feedback" aria-live="polite"></p><p class="quiz-explanation">If the program executes but the result is incorrect, the instructions are syntactically valid but express the wrong logic.</p></article>
+    <article class="quiz-question" data-answer="c"><span class="question-number">05</span><h3>What does the Python extension for VS Code provide?</h3><label><input type="radio" name="d1q5" value="a"> It replaces Windows PowerShell.</label><label><input type="radio" name="d1q5" value="b"> It is the Python language runtime.</label><label><input type="radio" name="d1q5" value="c"> Python-aware editor support such as completion, debugging and run commands.</label><button class="button button-outline quiz-check" type="button">Check answer</button><p class="quiz-feedback" aria-live="polite"></p><p class="quiz-explanation">The extension connects VS Code to a separately installed interpreter and adds development features. It does not contain Python itself.</p></article>
+  </div>
+  <div class="quiz-summary" id="quiz-summary"><i class="ph ph-chart-bar"></i><span>Answer all five questions to review your result.</span></div>
+</div>

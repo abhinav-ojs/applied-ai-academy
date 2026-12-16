@@ -1,0 +1,175 @@
+<div class="lesson-section" data-section="theory">
+  <div class="chapter-intro"><span class="chapter-label">THEORY · DAY 03</span><h2>Understand the shape of your data</h2><p class="chapter-lede">Python programs manipulate values. Today you will learn how names refer to objects, how basic types behave, how operators transform values, and how to choose between the main built-in collections.</p></div>
+  <div class="learning-outcomes"><h3>By the end of today, you should be able to</h3><ul><li>Distinguish a variable name from the object it refers to.</li><li>Recognize Python's common built-in types and convert between compatible types.</li><li>Use arithmetic, comparison and logical operators correctly.</li><li>Choose between a list, tuple, dictionary and set for a small data problem.</li><li>Explain indexing, slicing, mutability and the difference between changing and reassigning an object.</li><li>Inspect values with <code>type()</code>, <code>len()</code> and other built-ins.</li></ul></div>
+  <h2>1. Names point to objects</h2>
+  <p>In Python, a variable is best understood as a <b>name bound to an object</b>, not as a labelled box that permanently contains a primitive value. An object has an identity, a type and a value. The name provides a way to refer to that object.</p>
+  <pre><code>attempts = 3
+another_name = attempts
+attempts = 4
+
+print(another_name)  # 3
+print(attempts)      # 4</code></pre>
+  <p>When <code>attempts</code> is assigned <code>3</code>, the name refers to the integer object representing 3. The next line binds <code>another_name</code> to that same object. When <code>attempts</code> is rebound to 4, <code>another_name</code> is not automatically changed. It still refers to the value 3.</p>
+  <p>This model matters more when you use mutable collections. If two names refer to the same list, changing that list through one name can be observed through the other. Rebinding one name, however, does not rebind the other name.</p>
+  <h2>2. Core built-in types</h2>
+  <table class="content-table"><thead><tr><th>Type</th><th>Examples</th><th>Typical use</th><th>Important detail</th></tr></thead><tbody><tr><td><code>int</code></td><td><code>7</code>, <code>-12</code></td><td>Counts, indexes, whole quantities</td><td>Python integers can grow beyond fixed 32-bit or 64-bit ranges, subject to memory.</td></tr><tr><td><code>float</code></td><td><code>2.5</code>, <code>-0.01</code></td><td>Measurements and approximate real numbers</td><td>Binary floating-point cannot represent every decimal fraction exactly.</td></tr><tr><td><code>str</code></td><td><code>"RAG"</code></td><td>Text, labels, prompts, identifiers</td><td>Strings are immutable sequences of Unicode characters.</td></tr><tr><td><code>bool</code></td><td><code>True</code>, <code>False</code></td><td>Conditions and flags</td><td>Boolean values are often produced by comparisons.</td></tr><tr><td><code>NoneType</code></td><td><code>None</code></td><td>Missing or not-yet-available value</td><td>Test with <code>is None</code>, not a string comparison.</td></tr></tbody></table>
+  <h3>Type inspection</h3><p>Use <code>type(value)</code> to inspect an object's type. Use <code>isinstance(value, int)</code> when you need to test whether a value belongs to a type or its subclass. This distinction becomes useful when functions receive data from APIs or users and you must validate what arrived.</p>
+  <pre><code>temperature = 26.5
+print(type(temperature))
+print(isinstance(temperature, (int, float)))</code></pre>
+  <h3>Type conversion is not decoration</h3><p><code>input()</code> returns a string. Converting that string to a number changes the type of the resulting value, enabling numeric operations. Common conversions include <code>int("42")</code>, <code>float("3.5")</code> and <code>str(42)</code>. A conversion can fail if the source cannot be interpreted as the requested type.</p>
+  <pre><code>quantity_text = "12"
+quantity = int(quantity_text)
+price = 49.5
+subtotal = quantity * price
+print(subtotal)  # 594.0</code></pre>
+  <p>Do not convert values merely to silence an error. Ask what the data represents and which operations should be valid. For example, an identifier like <code>"00125"</code> may look numeric but should remain a string if leading zeros are meaningful.</p>
+  <h2>3. Operators: how values are combined and compared</h2>
+  <h3>Arithmetic operators</h3>
+  <table class="content-table"><thead><tr><th>Operator</th><th>Meaning</th><th>Example</th><th>Result</th></tr></thead><tbody><tr><td><code>+</code></td><td>Addition</td><td><code>8 + 2</code></td><td><code>10</code></td></tr><tr><td><code>-</code></td><td>Subtraction</td><td><code>8 - 2</code></td><td><code>6</code></td></tr><tr><td><code>*</code></td><td>Multiplication</td><td><code>8 * 2</code></td><td><code>16</code></td></tr><tr><td><code>/</code></td><td>True division</td><td><code>7 / 2</code></td><td><code>3.5</code></td></tr><tr><td><code>//</code></td><td>Floor division</td><td><code>7 // 2</code></td><td><code>3</code></td></tr><tr><td><code>%</code></td><td>Remainder (modulo)</td><td><code>7 % 2</code></td><td><code>1</code></td></tr><tr><td><code>**</code></td><td>Exponentiation</td><td><code>2 ** 3</code></td><td><code>8</code></td></tr></tbody></table>
+  <p>Parentheses make grouping explicit. In mixed expressions, Python follows operator precedence, but readable code should not force the reader to remember a complicated precedence chain. Compare <code>(base + tax) * quantity</code> with an unparenthesized expression whose intended grouping is unclear.</p>
+  <h3>Comparison operators</h3><p><code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code> and <code>&gt;=</code> compare values and produce a Boolean. Do not confuse <code>=</code> (assignment) with <code>==</code> (equality comparison).</p>
+  <pre><code>score = 78
+passed = score >= 60
+print(passed)  # True</code></pre>
+  <h3>Logical operators</h3><p><code>and</code> requires both conditions to be truthy; <code>or</code> needs at least one; <code>not</code> reverses truthiness. Python uses short-circuit evaluation: in <code>A and B</code>, B is not evaluated when A is false; in <code>A or B</code>, B is not evaluated when A is true. This can prevent unnecessary or unsafe operations, but it also means order matters.</p>
+  <pre><code>age = 32
+has_experience = True
+eligible = age >= 18 and has_experience
+print(eligible)</code></pre>
+  <h3>Equality versus identity</h3><p><code>==</code> asks whether two objects compare as equal. <code>is</code> asks whether two references point to the exact same object. Use <code>is None</code> to check for the special <code>None</code> object. Do not use <code>is</code> as a general replacement for <code>==</code>.</p>
+  <h2>4. Strings: text is structured data</h2>
+  <p>A string is an immutable sequence of characters. You can inspect its length, access individual positions, slice ranges and call methods that return new strings.</p>
+  <pre><code>message = "Applied AI Engineering"
+print(len(message))      # number of characters
+print(message[0])        # first character: A
+print(message[-1])       # last character: g
+print(message[0:8])      # characters from index 0 up to, not including, 8
+print(message.lower())
+print(message.replace("AI", "Python"))</code></pre>
+  <p>Indexing starts at zero. Negative indexes count from the end. In a slice <code>sequence[start:stop]</code>, the start is included and the stop is excluded. This half-open convention makes adjacent slices easy to combine: <code>text[:3]</code> and <code>text[3:]</code> cover the whole string without overlapping at a character.</p>
+  <p>Strings are immutable, so <code>message[0] = "a"</code> raises <code>TypeError</code>. Methods such as <code>lower()</code> and <code>replace()</code> return new strings. If you want to keep the result, assign it to a name.</p>
+  <h3>f-strings</h3><p>Formatted string literals make it readable to insert values into text:</p><pre><code>learner = "Mira"
+completed_days = 3
+print(f"{learner} has completed {completed_days} days.")</code></pre>
+  <p>An f-string starts with <code>f</code> before its quote. Expressions inside curly braces are evaluated and converted into text. You can format numbers too, for example <code>f"{ratio:.2%}"</code> for a percentage. Never build SQL queries or shell commands by blindly inserting untrusted user input into strings; safe parameterization is a later engineering topic.</p>
+  <h2>5. Collections: keeping related values together</h2>
+  <p>Most programs handle groups of related values. Python offers several built-in collection types. The choice should reflect how the data is used, not simply which syntax you remember first.</p>
+  <h3>List — an ordered, changeable sequence</h3><pre><code>topics = ["Python", "APIs", "RAG"]
+topics.append("Evaluation")
+first_topic = topics[0]
+topics[1] = "Backend APIs"
+print(topics)
+print(len(topics))</code></pre>
+  <p>Lists preserve order, allow duplicates and are mutable. Use one when you need a sequence that may grow, shrink or change. Common operations include <code>append()</code>, <code>extend()</code>, <code>insert()</code>, <code>remove()</code>, <code>pop()</code> and <code>sort()</code>. Be careful: methods such as <code>sort()</code> mutate the list and return <code>None</code>; they do not return a new sorted list.</p>
+  <h3>Tuple — an ordered, immutable sequence</h3><pre><code>coordinates = (26.8467, 80.9462)
+latitude = coordinates[0]
+longitude = coordinates[1]</code></pre>
+  <p>A tuple preserves order and can contain duplicates, but its positions cannot be reassigned. Tuples are useful when a group of values belongs together and should not be changed as a sequence. A one-item tuple needs a trailing comma: <code>single = ("Python",)</code>.</p>
+  <h3>Dictionary — key/value mapping</h3><pre><code>learner = {
+    "name": "Mira",
+    "track": "AI Applications Engineering",
+    "days_completed": 3
+}
+print(learner["name"])
+learner["days_completed"] += 1
+learner["location"] = "Sample City"</code></pre>
+  <p>A dictionary maps unique keys to values. Use it when a record has named fields or when you need to look up a value by key. Keys must be hashable (for example, strings, integers and many tuples); lists cannot be dictionary keys. Accessing a missing key with square brackets raises <code>KeyError</code>. The <code>get()</code> method allows a default: <code>learner.get("email", "not supplied")</code>.</p>
+  <h3>Set — an unordered collection of unique values</h3><pre><code>completed_topics = {"Python", "Git", "Python"}
+print(completed_topics)  # only one "Python" remains
+completed_topics.add("APIs")</code></pre>
+  <p>Sets remove duplicates and provide fast membership checks in typical use. Use them when uniqueness matters or when comparing groups. Common operations include union (<code>|</code>), intersection (<code>&amp;</code>) and difference (<code>-</code>). Sets do not provide positional indexing. An empty set is <code>set()</code>, not <code>{}</code>—the latter creates an empty dictionary.</p>
+  <h2>6. Mutability and shared references</h2>
+  <p>Lists and dictionaries are mutable: their contents can change. Strings and tuples are immutable at the sequence level. This distinction helps explain behaviour that can otherwise seem surprising.</p>
+  <pre><code>first = ["Python", "Git"]
+second = first
+second.append("APIs")
+print(first)  # ['Python', 'Git', 'APIs']</code></pre>
+  <p><code>first</code> and <code>second</code> refer to the same list object. Appending through either name changes that one object. Compare this with:</p>
+  <pre><code>first = ["Python", "Git"]
+second = first.copy()
+second.append("APIs")
+print(first)   # ['Python', 'Git']
+print(second)  # ['Python', 'Git', 'APIs']</code></pre>
+  <p><code>copy()</code> creates a shallow copy: it makes a new outer list, but nested mutable objects inside are still shared. Deep copying is a separate operation and should be used deliberately. This topic becomes important when passing data into functions and when building APIs that transform request objects.</p>
+  <h2>7. Choosing the right collection</h2>
+  <table class="content-table"><thead><tr><th>Need</th><th>Good starting choice</th><th>Why</th></tr></thead><tbody><tr><td>A list of tasks in the order to complete them</td><td><code>list</code></td><td>Order matters and tasks may be added or removed.</td></tr><tr><td>A fixed coordinate pair</td><td><code>tuple</code></td><td>The values belong together and should not be reassigned positionally.</td></tr><tr><td>A user record with named fields</td><td><code>dict</code></td><td>Fields are accessed by descriptive keys.</td></tr><tr><td>A set of unique document IDs</td><td><code>set</code></td><td>Duplicates are irrelevant; membership tests are common.</td></tr><tr><td>A line of text or prompt</td><td><code>str</code></td><td>Text is an immutable sequence.</td></tr></tbody></table>
+  <h2>8. Engineering perspective: data is the interface between components</h2>
+  <p>When an API receives a JSON object, a Python application commonly represents that record as a dictionary-like structure. A batch of documents may be represented as a list. A set may track unique IDs. A prompt is a string. A numeric score may be a float. Correctly choosing and validating these structures makes later code easier to reason about.</p>
+  <p>There is no universal “best” collection. Consider order, uniqueness, mutability, lookup needs and what the next part of the program expects. A reliable engineer makes these decisions explicit.</p>
+  <div class="takeaway-panel"><b>Decision shortcut</b><p>Ordered and changeable → list. Ordered and fixed → tuple. Named fields / lookup by key → dictionary. Unique membership → set. Text → string. Missing or not yet available → <code>None</code>.</p></div>
+  <div class="resource-list"><h3>Primary references</h3><a href="https://docs.python.org/3/tutorial/introduction.html" target="_blank" rel="noreferrer">Python tutorial: An informal introduction <i class="ph ph-arrow-up-right"></i></a><a href="https://docs.python.org/3/tutorial/datastructures.html" target="_blank" rel="noreferrer">Python tutorial: Data structures <i class="ph ph-arrow-up-right"></i></a><a href="https://docs.python.org/3/library/stdtypes.html" target="_blank" rel="noreferrer">Python standard types reference <i class="ph ph-arrow-up-right"></i></a></div>
+</div>
+
+<div class="lesson-section" data-section="practical" hidden>
+  <div class="chapter-intro"><span class="chapter-label">PRACTICAL APPLICATION · DAY 03</span><h2>Build a small learning-record processor</h2><p class="chapter-lede">This program will store course data in collections, inspect it and produce a useful summary.</p></div>
+  <h2>1. Create the file</h2><p>Inside your learning project, create <code>day03_data.py</code>. Enter the following code in stages rather than pasting the whole program at once:</p>
+  <pre><code>learner = {
+    "name": "Mira",
+    "track": "AI Applications Engineering",
+    "hours_per_day": 3.5,
+    "completed": ["Python setup", "Terminal basics"],
+    "skills": {"Python", "Git", "VS Code"}
+}
+
+print(f"Learner: {learner['name']}")
+print(f"Track: {learner['track']}")
+print(f"Planned weekly hours: {learner['hours_per_day'] * 7}")
+print(f"Completed lessons: {len(learner['completed'])}")</code></pre>
+  <p>Notice the data model: the outer dictionary describes one learner; its values include a string, float, list and set. A real system can combine structures in this way. Each structure should have a clear role.</p>
+  <h2>2. Add and inspect data</h2><pre><code>learner["completed"].append("Python data structures")
+learner["skills"].add("Data structures")
+learner["days_completed"] = len(learner["completed"])
+
+print("Days completed:", learner["days_completed"])
+print("Unique skills:", sorted(learner["skills"]))</code></pre><p>The list preserves the sequence of completed lessons. The set stores unique skill labels. <code>sorted()</code> returns a new sorted list; it does not mutate the set.</p>
+  <h2>3. Practice indexing and safe lookup</h2><pre><code>first_lesson = learner["completed"][0]
+last_lesson = learner["completed"][-1]
+email = learner.get("email", "Not provided")
+
+print("First:", first_lesson)
+print("Last:", last_lesson)
+print("Email:", email)</code></pre><p>Square-bracket dictionary access is appropriate when a key is required. <code>get()</code> is appropriate when a key may be absent and a default is acceptable. These are different intentions.</p>
+  <h2>4. Make a copy and compare behaviour</h2><pre><code>shared_reference = learner["completed"]
+independent_copy = learner["completed"].copy()
+
+shared_reference.append("A new lesson")
+independent_copy.append("A private practice item")
+
+print("Original list:", learner["completed"])
+print("Independent copy:", independent_copy)</code></pre><p>Because <code>shared_reference</code> points at the same list, its append changes the original. The independent shallow copy is a different outer list, so adding an element to it does not affect the original.</p>
+  <h2>5. Use operators to validate a value</h2><pre><code>score = 82.5
+minimum_score = 70
+passed = score >= minimum_score
+needs_review = score < minimum_score or score > 100
+
+print(f"Passed: {passed}")
+print(f"Needs review: {needs_review}")</code></pre><p>Run the program, then change the score to 65 and 105. Observe how the comparison results change. This is a simple example of turning raw values into a decision signal.</p>
+  <h2>6. Build a command-line version</h2><p>Extend the file so the learner can enter a new topic and a score. Convert the score to a float, append the topic to the completed list, and print whether the score meets a threshold. Test decimal scores and text input. A text value where a number is expected should raise a conversion error; do not hide it—notice it and record that validation is needed.</p>
+  <div class="note-block"><b>Try this variation</b><p>Represent a learner's profile as a dictionary, completed lessons as a list, and unique tools as a set. Explain why a single list containing strings would be less expressive for this problem.</p></div>
+  <div class="expected-output"><b>Definition of done</b><p>Your program uses a dictionary, list and set; reads values from keys; updates a collection; compares numeric values; and prints a readable report.</p></div>
+</div>
+
+<div class="lesson-section" data-section="exercises" hidden>
+  <div class="chapter-intro"><span class="chapter-label">EXERCISES · DAY 03</span><h2>Choose structures intentionally</h2><p class="chapter-lede">For each problem, explain not only what code works but why the selected type is appropriate.</p></div>
+  <div class="exercise-list">
+    <article class="exercise"><div class="exercise-top"><span class="exercise-level">FOUNDATION</span><span>10 min</span></div><h3>1. Type detective</h3><p>For each value—<code>"42"</code>, <code>42</code>, <code>42.0</code>, <code>False</code>, <code>None</code>, <code>[42]</code>—write its type and one operation that makes sense for it. Explain why <code>"42" + 1</code> fails.</p><label class="exercise-check"><input type="checkbox" data-task="d3e1"> I completed this task</label></article>
+    <article class="exercise"><div class="exercise-top"><span class="exercise-level">GUIDED CODING</span><span>15 min</span></div><h3>2. Clean and format text</h3><p>Store a messy course title with extra spaces and mixed case. Use string methods to normalize it, count its characters, extract the first word using slicing or splitting, and produce a sentence with an f-string. Preserve the original value and explain why it did not change.</p><label class="exercise-check"><input type="checkbox" data-task="d3e2"> I completed this task</label></article>
+    <article class="exercise"><div class="exercise-top"><span class="exercise-level">INDEPENDENT</span><span>20 min</span></div><h3>3. Model a simple inventory</h3><p>Create a dictionary that represents a laptop accessory with a name, price, quantity and tags. Use a list for multiple accessories and a set for unique tags. Calculate a total value and display a formatted report. Add a new tag and increase the quantity.</p><label class="exercise-check"><input type="checkbox" data-task="d3e3"> I completed this task</label></article>
+    <article class="exercise"><div class="exercise-top"><span class="exercise-level">REASONING</span><span>15 min</span></div><h3>4. Reference or copy?</h3><p>Create one list and assign it to two names. Mutate it through the second name, then observe the first. Repeat with <code>.copy()</code>. Write an explanation of the difference. Then make a nested list and consider what a shallow copy does—and does not—copy.</p><label class="exercise-check"><input type="checkbox" data-task="d3e4"> I completed this task</label></article>
+    <article class="exercise exercise-capstone"><div class="exercise-top"><span class="exercise-level">DAY 03 BUILD</span><span>35–45 min</span></div><h3>5. Learning progress report</h3><p>Build a small program with a learner dictionary containing name, daily study target, a list of completed lessons and a set of tools used. Calculate total planned study hours for a week. Allow one new lesson and one new tool to be added. Print a clear summary and a Boolean indicating whether the learner met a study-hour target.</p><p><b>Definition of done:</b> Data is represented with appropriate structures, outputs are formatted, and you can explain why each collection was chosen.</p><label class="exercise-check"><input type="checkbox" data-task="d3e5"> I completed this task</label></article>
+  </div>
+  <div class="reflection-box"><h3>Reflection — explain your data model</h3><p>Choose one project idea and describe which values belong in a dictionary, which need a list, and which should be unique. Explain how mutability could affect the design.</p><textarea rows="5" placeholder="Describe your data model and reasoning..."></textarea></div>
+</div>
+
+<div class="lesson-section" data-section="quiz" hidden>
+  <div class="chapter-intro"><span class="chapter-label">QUIZ · DAY 03</span><h2>Check your understanding of Python data</h2><p class="chapter-lede">Choose the best answer. The explanation is part of the learning—read it even when you select correctly.</p></div>
+  <div class="quiz-list">
+    <article class="quiz-question" data-answer="b"><span class="question-number">01</span><h3>Two names refer to the same list. You append through one name. What happens?</h3><label><input type="radio" name="d3q1" value="a"> Only that name sees the change.</label><label><input type="radio" name="d3q1" value="b"> Both names observe the changed list.</label><label><input type="radio" name="d3q1" value="c"> Python automatically makes a copy.</label><button class="button button-outline quiz-check" type="button">Check answer</button><p class="quiz-feedback" aria-live="polite"></p><p class="quiz-explanation">Both names refer to the same mutable object. Mutating the object through one reference changes what is visible through the other.</p></article>
+    <article class="quiz-question" data-answer="a"><span class="question-number">02</span><h3>Which structure is most appropriate for a record with named fields such as name, email and role?</h3><label><input type="radio" name="d3q2" value="a"> Dictionary</label><label><input type="radio" name="d3q2" value="b"> Set</label><label><input type="radio" name="d3q2" value="c"> String</label><button class="button button-outline quiz-check" type="button">Check answer</button><p class="quiz-feedback" aria-live="polite"></p><p class="quiz-explanation">A dictionary maps descriptive keys to values, making it suitable for structured records.</p></article>
+    <article class="quiz-question" data-answer="c"><span class="question-number">03</span><h3>What is the result of <code>7 // 2</code>?</h3><label><input type="radio" name="d3q3" value="a"> 3.5</label><label><input type="radio" name="d3q3" value="b"> 1</label><label><input type="radio" name="d3q3" value="c"> 3</label><button class="button button-outline quiz-check" type="button">Check answer</button><p class="quiz-feedback" aria-live="polite"></p><p class="quiz-explanation">Floor division returns the quotient rounded down to the nearest integer value for this positive example. The remainder is obtained using <code>%</code>.</p></article>
+    <article class="quiz-question" data-answer="b"><span class="question-number">04</span><h3>Why can <code>my_list[0] = "new"</code> work but <code>my_text[0] = "n"</code> fail?</h3><label><input type="radio" name="d3q4" value="a"> Lists are always numbers.</label><label><input type="radio" name="d3q4" value="b"> Lists are mutable; strings are immutable.</label><label><input type="radio" name="d3q4" value="c"> Strings cannot be indexed.</label><button class="button button-outline quiz-check" type="button">Check answer</button><p class="quiz-feedback" aria-live="polite"></p><p class="quiz-explanation">List elements can be reassigned in place. A string cannot be modified character by character; string methods return new strings.</p></article>
+    <article class="quiz-question" data-answer="a"><span class="question-number">05</span><h3>Which test is the correct way to check whether <code>result</code> is Python's no-value marker?</h3><label><input type="radio" name="d3q5" value="a"> <code>result is None</code></label><label><input type="radio" name="d3q5" value="b"> <code>result == "None"</code></label><label><input type="radio" name="d3q5" value="c"> <code>type(result) == "NoneType"</code></label><button class="button button-outline quiz-check" type="button">Check answer</button><p class="quiz-feedback" aria-live="polite"></p><p class="quiz-explanation">Use identity to compare with the unique <code>None</code> object: <code>is None</code>. The string <code>"None"</code> is just text.</p></article>
+  </div>
+  <div class="quiz-summary" id="quiz-summary"><i class="ph ph-chart-bar"></i><span>Answer all five questions to review your result.</span></div>
+</div>

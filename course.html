@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f7f4">
+<title>Course workspace — Applied AI Academy</title>
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css"><link rel="stylesheet" href="assets/css/site.css">
+</head><body class="course-page">
+<header class="topbar course-topbar"><a class="brand" href="index.html"><span class="brand-mark"><i class="ph ph-brackets-curly"></i></span><span>Applied AI <b>Academy</b></span></a><div class="course-top-meta"><span class="live-dot"></span> Your learning workspace</div><a class="text-link" href="index.html"><i class="ph ph-house"></i> Home</a></header>
+<div class="workspace">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-heading"><span class="eyebrow">The curriculum</span><div class="sidebar-title">Your roadmap <span class="small-count">90 days</span></div></div>
+    <div class="overall-progress"><div class="progress-label"><span>Published lesson progress</span><b id="progress-count">0 / 4</b></div><div class="progress-track"><span id="progress-bar"></span></div><small id="progress-caption">Start with Day 1. Your progress is saved in this browser.</small></div>
+    <div class="sidebar-actions"><button id="expand-all" class="quiet-button" type="button"><i class="ph ph-arrows-out-simple"></i> Expand all</button><button id="collapse-all" class="quiet-button" type="button"><i class="ph ph-arrows-in-simple"></i> Collapse all</button></div>
+    <nav id="phase-nav" class="phase-nav" aria-label="Course phases"></nav>
+    <div class="sidebar-bottom"><i class="ph ph-lock-key-open"></i><span>New lessons appear here when they are published.</span></div>
+  </aside>
+  <main class="lesson-main" id="lesson-main">
+    <div class="course-content-wrap">
+      <div class="course-breadcrumb"><a href="index.html">Academy</a><i class="ph ph-caret-right"></i><span>Course</span></div>
+      <section class="welcome-panel" id="welcome-panel">
+        <div class="welcome-copy"><div class="eyebrow">Your learning workspace</div><h1>Make the next<br><em>concept click.</em></h1><p>Choose a day from the roadmap. Each published lesson is a complete study chapter, with theory, practical implementation, exercises and a quiz.</p><button class="button button-primary" id="resume-button" type="button">Start Day 1 <i class="ph ph-arrow-right"></i></button></div>
+        <div class="welcome-aside"><div class="welcome-aside-icon"><i class="ph ph-compass"></i></div><b>How to use this course</b><ol><li>Read the theory before coding.</li><li>Run the practical examples yourself.</li><li>Attempt exercises without copying.</li><li>Use the quiz to check your understanding.</li></ol></div>
+      </section>
+      <div class="welcome-stats"><div><b>6</b><span>phases</span></div><div><b>90</b><span>days planned</span></div><div><b>4</b><span>lessons published</span></div><div><b>4</b><span>learning categories</span></div></div>
+      <div class="lesson-shell" id="lesson-shell" hidden>
+        <div class="lesson-head"><div class="lesson-head-top"><div class="course-breadcrumb" id="lesson-breadcrumb"></div><span class="lesson-day-tag" id="lesson-day-tag"></span></div><h1 id="lesson-title"></h1><p id="lesson-subtitle" class="lesson-subtitle"></p><div class="lesson-meta" id="lesson-meta"></div></div>
+        <div class="lesson-progress-callout"><i class="ph ph-target"></i><span id="lesson-objective"></span></div>
+        <div class="lesson-tabs" role="tablist" aria-label="Lesson sections"><button class="lesson-tab active" role="tab" aria-selected="true" data-tab="theory"><i class="ph ph-book-open-text"></i><span>Theory</span></button><button class="lesson-tab" role="tab" aria-selected="false" data-tab="practical"><i class="ph ph-code"></i><span>Practical application</span></button><button class="lesson-tab" role="tab" aria-selected="false" data-tab="exercises"><i class="ph ph-pencil-ruler"></i><span>Exercises</span></button><button class="lesson-tab" role="tab" aria-selected="false" data-tab="quiz"><i class="ph ph-brain"></i><span>Quiz</span></button></div>
+        <div id="lesson-content" class="lesson-content" aria-live="polite"></div>
+        <div class="lesson-footer-actions"><button id="prev-day" class="button button-outline" type="button"><i class="ph ph-arrow-left"></i> Previous day</button><button id="complete-day" class="button button-primary" type="button">Mark day complete <i class="ph ph-check"></i></button><button id="next-day" class="button button-outline" type="button">Next day <i class="ph ph-arrow-right"></i></button></div>
+        <p class="save-note"><i class="ph ph-floppy-disk"></i> Completion and exercise ticks are saved locally in this browser.</p>
+      </div>
+      <footer class="course-footer"><span>Applied AI Academy</span><span>Understand · Build · Evaluate · Explain</span></footer>
+    </div>
+  </main>
+</div>
+<script src="data/curriculum.js"></script><script src="assets/js/course.js"></script>
+</body></html>
