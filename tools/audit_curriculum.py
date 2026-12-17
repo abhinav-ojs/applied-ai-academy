@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+"""Static quality checks for the Applied AI Academy curriculum.
+
+Run from the repository root:
+    python tools/audit_curriculum.py
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+CURRICULUM = ROOT / "data" / "curriculum.js"
+EXPECTED_DAYS = set(range(1, 91))
+SECTIONS = ("theory", "practical", "exercises", "quiz")
+
+
+def parse_curriculum(source: str) -> list[dict]:
+    pattern = re.compile(
+        r'\{day:(\d+),title:("(?:\\.|[^"\\])*"),file:("(?:\\.|[^"\\])*"),status:"(published|planned)"'
+    )
+    result = []
+    for day, title, path, status in pattern.findall(source):
+        result.append({
+            "day": int(day),
+            "title": json.loads(title),
+            "file": json.loads(path),
+            "status": status,
+        })
+    return result
+
+
+def text_words(markup: str) -> int:
+    visible = re.sub(r"<[^>]+>", " ", markup)
+    visible = re.sub(r"&(?:amp|lt|gt|quot|#39);", " ", visible)
+    return len(re.findall(r"[A-Za-z0-9_'-]+", visible))
+
+
+def inspect_lesson(day: dict) -> tuple[list[str], list[str]]:
+    path = ROOT / day["file"]
+    errors: list[str] = []
+    warnings: list[str] = []
+    if not path.is_file():
+        return [f"Day {day['day']}: missing file {day['file']}"], warnings
+
+    html = path.read_text(encoding="utf-8")
+    d = day["day"]
+    for section in SECTIONS:
+        count = len(re.findall(rf'data-section="{section}"', html))
+        if count != 1:
+            errors.append(f"Day {d}: expected one {section!r} section, found {count}")
+
+    questions = re.findall(
+        r'<article class="quiz-question"[^>]*>(.*?)</article>', html, flags=re.S
+    )
+    if len(questions) != 5:
+        errors.append(f"Day {d}: expected 5 quiz questions, found {len(questions)}")
+    for index, question in enumerate(questions, start=1):
+        values = re.findall(r'<input[^>]*type="radio"[^>]*value="([a-d])"', question)
+        answer = re.search(r'data-answer="([a-d])"', question)
+        if len(values) != 4 or len(set(values)) != 4:
+            errors.append(f"Day {d} Q{index}: expected four unique radio values, found {values}")
+        if not answer or answer.group(1) not in values:
+            errors.append(f"Day {d} Q{index}: answer key does not match an option")
+        if 'class="quiz-feedback"' not in question or 'class="quiz-explanation"' not in question:
+            errors.append(f"Day {d} Q{index}: feedback or explanation is missing")
+
+    tasks = re.findall(r'data-task="([^"]+)"', html)
+    if len(tasks) < 5:
+        errors.append(f"Day {d}: expected at least 5 tracked exercises, found {len(tasks)}")
+    if len(tasks) != len(set(tasks)):
+        errors.append(f"Day {d}: duplicate exercise task IDs")
+
+    external_links = re.findall(r'href="https?://[^"]+"', html)
+    if not external_links:
+        warnings.append(f"Day {d}: no external further-reading reference found")
+
+    code_blocks = len(re.findall(r'<pre><code>', html))
+    if not code_blocks:
+        warnings.append(f"Day {d}: no code block; ensure a worked design artefact is present")
+    words = text_words(html)
+    if words < 650:
+        warnings.append(f"Day {d}: only {words} visible words; review instructional depth")
+
+    for marker in ("TODO", "PLACEHOLDER", "Lesson to be published"):
+        if marker.lower() in html.lower():
+            errors.append(f"Day {d}: unresolved placeholder marker {marker!r}")
+    return errors, warnings
+
+
+def main() -> int:
+    if not CURRICULUM.is_file():
+        print("FAIL: data/curriculum.js is missing")
+        return 1
+    entries = parse_curriculum(CURRICULUM.read_text(encoding="utf-8"))
+    days = [entry["day"] for entry in entries]
+    errors: list[str] = []
+    warnings: list[str] = []
+
+    if len(entries) != 90:
+        errors.append(f"Expected 90 curriculum entries, found {len(entries)}")
+    if set(days) != EXPECTED_DAYS or len(days) != len(set(days)):
+        errors.append("Curriculum day numbers must contain each day 1–90 exactly once")
+    for entry in entries:
+        if entry["status"] != "published":
+            errors.append(f"Day {entry['day']}: status is {entry['status']!r}, not published")
+        if not entry.get("file"):
+            errors.append(f"Day {entry['day']}: lesson file path is missing")
+        e, w = inspect_lesson(entry)
+        errors.extend(e)
+        warnings.extend(w)
+
+    course_js = ROOT / "assets" / "js" / "course.js"
+    if not course_js.is_file():
+        errors.append("assets/js/course.js is missing")
+    else:
+        script = course_js.read_text(encoding="utf-8")
+        for marker in ("function openDay", "function wireQuizzes", "localStorage", "prepareQuizOptions", "decorateLesson"):
+            if marker not in script:
+                errors.append(f"Course renderer is missing required behaviour: {marker}")
+
+    print(f"Curriculum entries: {len(entries)}")
+    print(f"Published days: {sum(entry['status'] == 'published' for entry in entries)}")
+    print(f"Errors: {len(errors)}")
+    print(f"Warnings: {len(warnings)}")
+    for warning in warnings:
+        print(f"WARN: {warning}")
+    for error in errors:
+        print(f"FAIL: {error}")
+    if errors:
+        return 1
+    print("PASS: structural curriculum checks")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
