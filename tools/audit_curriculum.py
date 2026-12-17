@@ -75,6 +75,16 @@ def inspect_lesson(day: dict) -> tuple[list[str], list[str]]:
     for position in lab_positions:
         if not practical_start <= position < exercises_start:
             errors.append(f"Day {d}: implementation/capstone lab is outside the Practical section")
+    if d >= 50 and not lab_positions:
+        errors.append(f"Day {d}: missing a named implementation/capstone lab")
+    if d >= 50 and practical_start >= 0 and exercises_start > practical_start:
+        practical_html = html[practical_start:exercises_start]
+        if "<pre><code>" not in practical_html:
+            errors.append(f"Day {d}: practical section has no runnable/design artefact")
+        if not re.search(r"Expected(?: output| result|:)", practical_html, flags=re.I):
+            warnings.append(f"Day {d}: practical lab should state an explicit expected result")
+    if "A decision that improves one dimension can make another worse" in html:
+        errors.append(f"Day {d}: unresolved generic filler paragraph")
 
     tasks = re.findall(r'data-task="([^"]+)"', html)
     if len(tasks) < 5:
