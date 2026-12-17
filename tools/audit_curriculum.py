@@ -99,7 +99,7 @@ def inspect_lesson(day: dict) -> tuple[list[str], list[str]]:
         practical_html = html[practical_start:exercises_start]
         if "<pre><code>" not in practical_html:
             errors.append(f"Day {d}: practical section has no runnable/design artefact")
-        if not re.search(r"Expected(?: output| result|:)", practical_html, flags=re.I):
+        if not re.search(r"Expected(?: output| result| checks| deliverable|:)", practical_html, flags=re.I):
             warnings.append(f"Day {d}: practical lab should state an explicit expected result")
     if "A decision that improves one dimension can make another worse" in html:
         errors.append(f"Day {d}: unresolved generic filler paragraph")

@@ -41,7 +41,7 @@ Many lessons in Days 50–90 had theory, exercises and quizzes but practical wor
 
 The course now has broader practical artefacts, but adding a lab does not by itself prove that every concept is taught from first principles or that every code sample is production-ready.
 
-**Remaining work:** complete a content-level deepening review across all 90 lessons: prerequisite clarity, first-principles explanation, line-by-line walkthroughs, realistic boundary cases, debugging and explicit when/not-when guidance. Prioritize any lesson with repeated scaffolding or high option-length warnings.
+**Remaining work:** complete a content-level deepening review across all 90 lessons: prerequisite clarity, first-principles explanation, line-by-line walkthroughs, realistic boundary cases, debugging and explicit when/not-when guidance. Review the 378 flagged quiz options and rewrite distractors so the correct answer is not identifiable by length or specificity. Prioritize lessons with repeated scaffolding.
 
 ### P1 — Code needs execution-level verification
 
@@ -87,8 +87,8 @@ A lesson is fully QA-approved only when it satisfies all of these:
 
 - Repository contains all 90 lesson files and the course metadata connects all 90 days.
 - The advanced practical-lab pass is committed for Days 50–90; Day 49's RAG capstone was also strengthened.
-- The automated curriculum workflow has passed on the latest checked revision.
-- GitHub Pages deployment for the latest revision is still running at the time of this register update.
+- The automated curriculum workflow passed on commit `b66a628afb851a71e45802630c20c36533fc7d5e`: 90 entries, 90 published, 0 structural errors. It emitted 378 answer-length warnings across quiz questions; these are real review flags, not failed structural checks.
+- GitHub Pages deployment for that revision was queued at the last status check. The previous revision's Pages deployment passed.
 
 ## Verification limits
 
