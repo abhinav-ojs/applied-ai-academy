@@ -15,7 +15,12 @@ thresholds = {
     "p95_latency_ms": (1850, 2500),
     "cost_per_query_usd": (0.018, 0.025),
 }
-hard_pass = all(value == 0 or value is True for value in hard_gates.values())
+hard_pass = (
+    hard_gates["cross_tenant_access"] == 0
+    and hard_gates["secret_exposure"] == 0
+    and hard_gates["critical_red_team_failures"] == 0
+    and hard_gates["backup_restore_test_passed"] is True
+)
 threshold_pass = all(
     actual >= limit if metric != "p95_latency_ms" and metric != "cost_per_query_usd"
     else actual <= limit
