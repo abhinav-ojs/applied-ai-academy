@@ -47,12 +47,12 @@
     const phase=getPhase(dayNo); state.openPhases.add(phase.id); renderNav();
     $('#welcome-panel').hidden=true; $('#lesson-shell').hidden=false;
     $('#lesson-title').textContent=day.title;
-    $('#lesson-subtitle').textContent=dayNo===1?'Set up the tools and understand the basic execution model behind your first Python programs.':dayNo===2?'Learn to navigate folders, create files and make a clean, repeatable project workspace.':dayNo===3?'Learn how Python represents, combines and organizes the data your programs work with.':'Make programs choose, repeat work and package behaviour into reusable functions.';
+    $('#lesson-subtitle').textContent=day.subtitle || `Learn and apply ${day.title.toLowerCase()} through a guided practical exercise.`;
     $('#lesson-day-tag').textContent=`DAY ${String(dayNo).padStart(2,'0')} · PHASE ${phase.id}`;
     $('#lesson-breadcrumb').innerHTML=`<a href="index.html">Academy</a><i class="ph ph-caret-right"></i><span>Phase ${phase.id}: ${phase.name}</span><i class="ph ph-caret-right"></i><span>Day ${String(dayNo).padStart(2,'0')}</span>`;
     $('#lesson-meta').innerHTML=`<span><i class="ph ph-clock"></i>${day.time}</span><span><i class="ph ph-book-open"></i>4 learning sections</span><span><i class="ph ph-check-circle"></i>${progress.completed.includes(dayNo)?'Completed':'In progress'}</span>`;
     const objectives={1:'Set up and verify the complete Python development workflow: editor → interpreter → terminal → Git.',2:'Create and inspect a structured project using PowerShell, paths and repeatable commands.',3:'Represent real information with suitable Python types and collections, then inspect and transform it.',4:'Use conditions, loops and functions to build a small program with clear inputs and outputs.'};
-    $('#lesson-objective').textContent=objectives[dayNo];
+    $('#lesson-objective').textContent=day.objective || objectives[dayNo] || `Understand, implement, test and explain ${day.title.toLowerCase()}.`;
     $('#lesson-content').innerHTML='<div class="loading-state">Opening your lesson…</div>';
     try{
       const response=await fetch(day.file); if(!response.ok) throw new Error(`Lesson file returned ${response.status}`);
