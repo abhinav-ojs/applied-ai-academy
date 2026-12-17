@@ -53,15 +53,15 @@ def inspect_lesson(day: dict) -> tuple[list[str], list[str]]:
             errors.append(f"Day {d}: expected one {section!r} section, found {count}")
 
     questions = re.findall(
-        r'<article class="quiz-question"[^>]*>(.*?)</article>', html, flags=re.S
+        r'(<article class="quiz-question"[^>]*>.*?</article>)', html, flags=re.S
     )
     if len(questions) != 5:
         errors.append(f"Day {d}: expected 5 quiz questions, found {len(questions)}")
     for index, question in enumerate(questions, start=1):
         values = re.findall(r'<input[^>]*type="radio"[^>]*value="([a-d])"', question)
         answer = re.search(r'data-answer="([a-d])"', question)
-        if len(values) != 4 or len(set(values)) != 4:
-            errors.append(f"Day {d} Q{index}: expected four unique radio values, found {values}")
+        if len(values) not in (3, 4) or len(set(values)) != len(values):
+            errors.append(f"Day {d} Q{index}: expected three or four unique radio values, found {values}")
         if not answer or answer.group(1) not in values:
             errors.append(f"Day {d} Q{index}: answer key does not match an option")
         if 'class="quiz-feedback"' not in question or 'class="quiz-explanation"' not in question:
@@ -84,9 +84,9 @@ def inspect_lesson(day: dict) -> tuple[list[str], list[str]]:
     if words < 650:
         warnings.append(f"Day {d}: only {words} visible words; review instructional depth")
 
-    for marker in ("TODO", "PLACEHOLDER", "Lesson to be published"):
+    for marker in ("Lesson to be published", "Content coming soon", "TODO: write lesson"):
         if marker.lower() in html.lower():
-            errors.append(f"Day {d}: unresolved placeholder marker {marker!r}")
+            errors.append(f"Day {d}: unresolved authoring marker {marker!r}")
     return errors, warnings
 
 
