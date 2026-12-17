@@ -56,7 +56,7 @@
     $('#lesson-content').innerHTML='<div class="loading-state">Opening your lesson…</div>';
     try{
       const response=await fetch(day.file); if(!response.ok) throw new Error(`Lesson file returned ${response.status}`);
-      state.lessonHtml=await response.text(); $('#lesson-content').innerHTML=state.lessonHtml;
+      state.lessonHtml=decorateLesson(await response.text(), day); $('#lesson-content').innerHTML=state.lessonHtml;
       setTab('theory'); hydrateTasks(); wireQuizzes(); updateCompletionButton();
     }catch(error){
       $('#lesson-content').innerHTML=`<div class="note-block note-warning"><b>Lesson could not be loaded.</b><p>Check that the site is being served from its project folder and that <code>${day.file}</code> exists. ${error.message}</p></div>`;
@@ -80,9 +80,78 @@
       });
     });
   }
+  function decorateLesson(html, day){
+    if(!day.qualityNote) return html;
+    const start = html.indexOf('<div class="chapter-intro">');
+    if(start < 0) return html;
+    const end = html.indexOf('</div>', start);
+    if(end < 0) return html;
+    const safe = String(day.qualityNote).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+    const callout = '<div class="note-block lesson-quality-note"><b>Real-world checkpoint</b><p>' + safe + '</p></div>';
+    return html.slice(0, end + 6) + callout + html.slice(end + 6);
+  }
+  function prepareQuizOptions(question, questionIndex, isTemplate){
+    const labels = $('label', question).filter(label => $('input[type="radio"]', label));
+    if(labels.length !== 4) return;
+    const originalAnswer = question.dataset.answer;
+    const correctLabel = labels.find(label => $('input[type="radio"]', label).value === originalAnswer);
+    if(!correctLabel) return;
+    if(isTemplate){
+      const distractors = [
+        [
+          'Choose the most familiar library first, then reshape the requirement around its defaults without checking the guarantees it provides.',
+          'Optimize for the fewest lines of code even when inputs, outputs and failure paths become difficult to inspect.',
+          'Assume the ordinary case represents every input and postpone validation until a defect appears.'
+        ],
+        [
+          'Trust the caller to provide valid information and pass the payload directly into the main operation.',
+          'Combine parsing, validation and side effects in one large unit so its steps cannot be tested independently.',
+          'Return a default success response for invalid input without preserving or reporting the failure.'
+        ],
+        [
+          'Overfit the solution to one successful example and never exercise an empty or boundary input.',
+          'Change several independent variables at once, then attribute the result to only one of them.',
+          'Depend on an undocumented default instead of checking the component contract.'
+        ],
+        [
+          'Keep every responsibility together to avoid introducing another function, module or service boundary.',
+          'Use manual happy-path checks as a substitute for repeatable tests and explicit error handling.',
+          'Treat inputs as trustworthy after basic parsing, without validating application-level rules.'
+        ],
+        [
+          'Let the model decide whether a user is authorized, then execute any tool arguments it produces.',
+          'Treat one fluent demo answer as proof that the complete application is ready for different users and inputs.',
+          'Store provider output directly and skip schema, source-evidence and policy checks before acting.'
+        ]
+      ];
+      const heading = $('h3', question);
+      if(questionIndex === 2 && heading) heading.textContent = "Which risk is specifically highlighted for today's topic?";
+      if(questionIndex === 4 && heading) heading.textContent = "How should this capability be applied in an AI product?";
+      labels.filter(label => label !== correctLabel).forEach((label, i) => {
+        const span = $('span', label);
+        if(span) span.textContent = distractors[questionIndex]?.[i] || span.textContent;
+      });
+    }
+    const wrongLabels = labels.filter(label => label !== correctLabel);
+    const correctIndex = (state.activeDay * 7 + questionIndex * 3) % 4;
+    const ordered = [];
+    let wrongIndex = 0;
+    for(let i=0;i<4;i++) ordered.push(i === correctIndex ? correctLabel : wrongLabels[wrongIndex++]);
+    const checkButton = $('.quiz-check', question);
+    labels.forEach(label => label.remove());
+    const letters = ['a','b','c','d'];
+    ordered.forEach((label, i) => {
+      $('input[type="radio"]', label).value = letters[i];
+      checkButton.before(label);
+    });
+    question.dataset.answer = letters[correctIndex];
+    $('.quiz-feedback', question)?.setAttribute('aria-live', 'polite');
+  }
   function wireQuizzes(){
-    const questions=$$('.quiz-question',$('#lesson-content'));
-    questions.forEach(question=>{
+    const questions=$('.quiz-question',$('#lesson-content'));
+    const isTemplate=state.lessonHtml.includes('A decision that improves one dimension may make another worse');
+    questions.forEach((question,index)=>{
+      prepareQuizOptions(question,index,isTemplate);
       $('.quiz-check',question).addEventListener('click',()=>{
         const selected=$('input[type=radio]:checked',question); const feedback=$('.quiz-feedback',question);
         if(!selected){feedback.textContent='Choose an answer first, then check it.';feedback.className='quiz-feedback incorrect';return;}
