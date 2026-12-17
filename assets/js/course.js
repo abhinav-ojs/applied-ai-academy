@@ -92,7 +92,7 @@
     return html.slice(0, end + 6) + callout + html.slice(end + 6);
   }
   function prepareQuizOptions(question, questionIndex, isTemplate, dayMeta){
-    const labels = $('label', question).filter(label => $('input[type="radio"]', label));
+    const labels = $$('label', question).filter(label => $('input[type="radio"]', label));
     if(labels.length !== 4) return;
     const originalAnswer = question.dataset.answer;
     const correctLabel = labels.find(label => $('input[type="radio"]', label).value === originalAnswer);
@@ -166,8 +166,8 @@
     $('.quiz-feedback', question)?.setAttribute('aria-live', 'polite');
   }
   function wireQuizzes(){
-    const questions=$('.quiz-question',$('#lesson-content'));
-    const isTemplate=state.lessonHtml.includes('A decision that improves one dimension may make another worse');
+    const questions=$$('.quiz-question',$('#lesson-content'));
+    const isTemplate=state.activeDay >= 5 && ![50,51,52,53,58,59,60,64,65,66,67,68,69,70].includes(state.activeDay);
     questions.forEach((question,index)=>{
       prepareQuizOptions(question,index,isTemplate,getDay(state.activeDay));
       $('.quiz-check',question).addEventListener('click',()=>{
