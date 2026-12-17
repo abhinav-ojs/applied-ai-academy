@@ -66,6 +66,24 @@ def inspect_lesson(day: dict) -> tuple[list[str], list[str]]:
             errors.append(f"Day {d} Q{index}: answer key does not match an option")
         if 'class="quiz-feedback"' not in question or 'class="quiz-explanation"' not in question:
             errors.append(f"Day {d} Q{index}: feedback or explanation is missing")
+        option_texts = re.findall(
+            r'<label[^>]*>.*?<span>(.*?)</span>.*?</label>', question, flags=re.S
+        )
+        option_lengths = [
+            len(re.sub(r'<[^>]+>', '', re.sub(r'&[^;]+;', ' ', text)).strip())
+            for text in option_texts
+        ]
+        if answer and len(option_lengths) == len(values):
+            correct_index = values.index(answer.group(1))
+            distractor_lengths = [
+                length for i, length in enumerate(option_lengths) if i != correct_index
+            ]
+            if distractor_lengths:
+                median_distractor = sorted(distractor_lengths)[len(distractor_lengths) // 2]
+                if median_distractor and option_lengths[correct_index] > 1.8 * median_distractor:
+                    warnings.append(
+                        f"Day {d} Q{index}: correct option is substantially longer than distractors; review answer-length cue"
+                    )
 
     practical_start = html.find('<div class="lesson-section" data-section="practical"')
     exercises_start = html.find('<div class="lesson-section" data-section="exercises"')

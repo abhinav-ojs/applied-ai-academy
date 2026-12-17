@@ -17,27 +17,38 @@
 
 ### P1 — Guessable quiz answer patterns
 
-Many lessons used B as the correct choice for every quiz question, and the distractors on templated pages were often implausible.
+Many source quizzes used B as the correct choice repeatedly. A predictable source order can encourage answer-position guessing.
 
-**Fix applied:** the course renderer now places the known correct answer in varied positions without changing its meaning. Templated lessons now use more credible distractors. Original lesson-specific options are retained. Feedback and explanations remain available after checking an answer.
+**Fix applied:** the renderer now deterministically moves the correct option to varied positions while preserving the correct label and its explanation. Templated lessons use more credible distractors. The static audit checks the answer-key contract and reports substantial correct-option length imbalance as a warning. Remaining work is to revise any flagged distractors so answer length is not a clue.
 
 ### P1 — Generic trade-off prose
 
 A repeated paragraph about context cost, retries, abstraction and retrieval noise appeared in lessons where those examples did not fit the topic.
 
-**Fix applied:** all 90 curriculum entries now carry a day-specific real-world checkpoint, shown in the theory section. The checkpoint prompts a concrete implementation, safety, testing or operational decision.
+**Fix applied:** generic filler was removed from the reviewed lessons and the course uses day-specific checkpoints to connect concepts to real engineering decisions. The audit now rejects the known generic filler pattern.
+
+### P1 — Advanced lessons needed tangible implementation artefacts
+
+Many lessons in Days 50–90 had theory, exercises and quizzes but practical work was sometimes a checklist or a short demonstration without a clearly named lab.
+
+**Fix applied:** added named implementation/capstone labs with runnable examples, expected outcomes and extension tasks across Days 50–90. These cover evaluation plans, dataset validation, deterministic tests, judge calibration, retrieval metrics, regression analysis, red-team testing, privacy, observability, SLOs, resilience, release gates, environment configuration, Docker, Compose, CI, deployment, data recovery, jobs, scheduling, MLOps, project architecture, contracts, backend integration, evaluation, deployment, documentation, portfolio evidence and interviews. Day 49 now has an integrated tenant-filtered retrieval capstone.
+
+### P1 — Specific correctness issues found during review
+
+**Fix applied:** corrected the Day 63 release-gate boolean check so a failed boolean cannot pass as numeric zero. Corrected Day 66's expected result so it does not claim API/worker health checks that the example does not configure.
 
 ### P1 — Uneven instructional depth
 
-Days 1–4 are substantially more developed than many of the lessons created in the bulk-publishing pass. Several other lessons have a repeated teaching scaffold, a compact single example, or design prompts where the learner needs a complete worked artefact. Some individually authored lessons are focused but shorter than the original depth standard.
+The course now has broader practical artefacts, but adding a lab does not by itself prove that every concept is taught from first principles or that every code sample is production-ready.
 
-**Remaining work:** a lesson-by-lesson deepening pass is still required: first-principles explanation, worked examples, step-by-step implementation, line-by-line reasoning, boundary cases, debugging, practical artefacts and evidence-backed decision guidance.
+**Remaining work:** complete a content-level deepening review across all 90 lessons: prerequisite clarity, first-principles explanation, line-by-line walkthroughs, realistic boundary cases, debugging and explicit when/not-when guidance. Prioritize any lesson with repeated scaffolding or high option-length warnings.
 
 ### P1 — Code needs execution-level verification
 
 Static HTML checks cannot prove examples run from a clean Windows 11 environment. Some examples depend on prior files, third-party packages, network services or managed infrastructure.
 
-**Remaining work:** run examples in a clean environment, add exact PowerShell setup/run commands, pin or explain dependencies, include expected output and label provider-dependent examples. Day 68 was identified as needing a stronger worked deployment-topology artefact.
+**Remaining work:** execute all local examples in a clean Windows 11 environment, verify commands and expected output, pin or explain dependencies and clearly mark provider-dependent exercises. Managed-host, Docker and database drills require an appropriately configured environment.
+
 
 ### P2 — References need per-lesson validation
 
@@ -71,6 +82,13 @@ A lesson is fully QA-approved only when it satisfies all of these:
 6. **Assessment:** five credible questions, varied answer positions, plausible distractors, useful feedback and explanations.
 7. **Sources:** trustworthy primary references that support the specific material and API version.
 8. **Verification:** examples run or are clearly marked illustrative; navigation, progress and quiz interactions are smoke-tested.
+
+## Current verification status
+
+- Repository contains all 90 lesson files and the course metadata connects all 90 days.
+- The advanced practical-lab pass is committed for Days 50–90; Day 49's RAG capstone was also strengthened.
+- The automated curriculum workflow has passed on the latest checked revision.
+- GitHub Pages deployment for the latest revision is still running at the time of this register update.
 
 ## Verification limits
 
