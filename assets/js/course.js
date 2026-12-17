@@ -128,22 +128,35 @@
       const heading = $('h3', question);
       if(questionIndex === 2 && heading) heading.textContent = "Which risk is specifically highlighted for today's topic?";
       if(questionIndex === 3){
-        if(heading) heading.textContent = "Which real-world check best demonstrates that you can apply today's lesson?";
-        const correctSpan = $('span', correctLabel);
-        if(correctSpan && dayMeta?.qualityNote) correctSpan.textContent = dayMeta.qualityNote;
+        if(heading) heading.textContent = "Which approach improves maintainability for this task?";
         const checkDistractors = [
-          "Assume the example ran once, so the implementation is ready for real users without further checks.",
-          "Keep no reproducible evidence; rely on a screenshot of the ideal case as the release test.",
-          "Skip validation and accept the platform's default configuration without inspecting its limits."
+          "Hide dependencies in globals, avoid clear interfaces, and test only the ordinary success path.",
+          "Combine parsing, rules, storage and external calls in one endpoint to reduce file count.",
+          "Accept all input after parsing and rely on manual checks before every production release."
         ];
         labels.filter(label => label !== correctLabel).forEach((label, i) => {
           const span = $('span', label);
           if(span) span.textContent = checkDistractors[i];
         });
         const explanation = $('.quiz-explanation', question);
-        if(explanation && dayMeta?.qualityNote) explanation.textContent = "A useful verification task for this topic is: " + dayMeta.qualityNote;
+        if(explanation && dayMeta?.qualityNote) explanation.textContent = "A practical verification task for this lesson is: " + dayMeta.qualityNote;
+      } else if(questionIndex === 4){
+        if(heading) heading.textContent = "How does this capability support a dependable AI application?";
+        const correctSpan = $('span', correctLabel);
+        if(correctSpan) correctSpan.textContent = "It gives the surrounding application a clear, testable boundary.";
+        const aiDistractors = [
+          "It removes the need for ordinary software engineering controls.",
+          "Model outputs can bypass validation when they sound fluent.",
+          "One successful prompt proves the complete application is reliable."
+        ];
+        labels.filter(label => label !== correctLabel).forEach((label, i) => {
+          const span = $('span', label);
+          if(span) span.textContent = aiDistractors[i];
+        });
+        const explanation = $('.quiz-explanation', question);
+        if(explanation && dayMeta?.qualityNote) explanation.textContent = "Apply this principle to today's work: " + dayMeta.qualityNote;
       } else {
-        if(questionIndex === 4 && heading) heading.textContent = "How should this capability be applied in an AI product?";
+        if(questionIndex === 2 && heading) heading.textContent = "Which risk is specifically highlighted for today's topic?";
         labels.filter(label => label !== correctLabel).forEach((label, i) => {
           const span = $('span', label);
           if(span) span.textContent = distractors[questionIndex]?.[i] || span.textContent;

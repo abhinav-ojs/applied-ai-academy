@@ -67,6 +67,15 @@ def inspect_lesson(day: dict) -> tuple[list[str], list[str]]:
         if 'class="quiz-feedback"' not in question or 'class="quiz-explanation"' not in question:
             errors.append(f"Day {d} Q{index}: feedback or explanation is missing")
 
+    practical_start = html.find('<div class="lesson-section" data-section="practical"')
+    exercises_start = html.find('<div class="lesson-section" data-section="exercises"')
+    lab_positions = [match.start() for match in re.finditer(r'(?:Implementation|Capstone) lab', html)]
+    if lab_positions and (practical_start < 0 or exercises_start <= practical_start):
+        errors.append(f"Day {d}: lab content exists but the Practical/Exercises section boundaries are invalid")
+    for position in lab_positions:
+        if not practical_start <= position < exercises_start:
+            errors.append(f"Day {d}: implementation/capstone lab is outside the Practical section")
+
     tasks = re.findall(r'data-task="([^"]+)"', html)
     if len(tasks) < 5:
         errors.append(f"Day {d}: expected at least 5 tracked exercises, found {len(tasks)}")
