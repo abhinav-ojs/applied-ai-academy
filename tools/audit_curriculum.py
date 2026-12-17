@@ -120,9 +120,9 @@ def main() -> int:
         for marker in ("function openDay", "function wireQuizzes", "localStorage", "prepareQuizOptions", "decorateLesson"):
             if marker not in script:
                 errors.append(f"Course renderer is missing required behaviour: {marker}")
-        if "const questions=$('.quiz-question'" not in script:
+        if "const questions=$$('.quiz-question'" not in script:
             errors.append("Quiz renderer must bind every question, not only the first one")
-        if "const labels = $('label', question)" not in script:
+        if "const labels = $$('label', question)" not in script:
             errors.append("Quiz option preparation must inspect all answer labels")
 
     print(f"Curriculum entries: {len(entries)}")
