@@ -87,10 +87,11 @@
     const end = html.indexOf('</div>', start);
     if(end < 0) return html;
     const safe = String(day.qualityNote).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+    html = html.replace("A decision that improves one dimension may make another worse: more context can increase cost, more retries can amplify an outage, more abstraction can hide a simple flow, and more retrieval candidates can introduce noise. Select based on measurable requirements rather than habit.", "For this topic, compare the guarantee you need, the failure modes you can accept and the evidence you will use to verify the result. Record the trade-off instead of choosing by habit.");
     const callout = '<div class="note-block lesson-quality-note"><b>Real-world checkpoint</b><p>' + safe + '</p></div>';
     return html.slice(0, end + 6) + callout + html.slice(end + 6);
   }
-  function prepareQuizOptions(question, questionIndex, isTemplate){
+  function prepareQuizOptions(question, questionIndex, isTemplate, dayMeta){
     const labels = $('label', question).filter(label => $('input[type="radio"]', label));
     if(labels.length !== 4) return;
     const originalAnswer = question.dataset.answer;
@@ -126,11 +127,28 @@
       ];
       const heading = $('h3', question);
       if(questionIndex === 2 && heading) heading.textContent = "Which risk is specifically highlighted for today's topic?";
-      if(questionIndex === 4 && heading) heading.textContent = "How should this capability be applied in an AI product?";
-      labels.filter(label => label !== correctLabel).forEach((label, i) => {
-        const span = $('span', label);
-        if(span) span.textContent = distractors[questionIndex]?.[i] || span.textContent;
-      });
+      if(questionIndex === 3){
+        if(heading) heading.textContent = "Which real-world check best demonstrates that you can apply today's lesson?";
+        const correctSpan = $('span', correctLabel);
+        if(correctSpan && dayMeta?.qualityNote) correctSpan.textContent = dayMeta.qualityNote;
+        const checkDistractors = [
+          "Assume the example ran once, so the implementation is ready for real users without further checks.",
+          "Keep no reproducible evidence; rely on a screenshot of the ideal case as the release test.",
+          "Skip validation and accept the platform's default configuration without inspecting its limits."
+        ];
+        labels.filter(label => label !== correctLabel).forEach((label, i) => {
+          const span = $('span', label);
+          if(span) span.textContent = checkDistractors[i];
+        });
+        const explanation = $('.quiz-explanation', question);
+        if(explanation && dayMeta?.qualityNote) explanation.textContent = "A useful verification task for this topic is: " + dayMeta.qualityNote;
+      } else {
+        if(questionIndex === 4 && heading) heading.textContent = "How should this capability be applied in an AI product?";
+        labels.filter(label => label !== correctLabel).forEach((label, i) => {
+          const span = $('span', label);
+          if(span) span.textContent = distractors[questionIndex]?.[i] || span.textContent;
+        });
+      }
     }
     const wrongLabels = labels.filter(label => label !== correctLabel);
     const correctIndex = (state.activeDay * 7 + questionIndex * 3) % 4;
@@ -151,7 +169,7 @@
     const questions=$('.quiz-question',$('#lesson-content'));
     const isTemplate=state.lessonHtml.includes('A decision that improves one dimension may make another worse');
     questions.forEach((question,index)=>{
-      prepareQuizOptions(question,index,isTemplate);
+      prepareQuizOptions(question,index,isTemplate,getDay(state.activeDay));
       $('.quiz-check',question).addEventListener('click',()=>{
         const selected=$('input[type=radio]:checked',question); const feedback=$('.quiz-feedback',question);
         if(!selected){feedback.textContent='Choose an answer first, then check it.';feedback.className='quiz-feedback incorrect';return;}

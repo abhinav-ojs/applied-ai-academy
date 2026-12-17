@@ -129,9 +129,20 @@ def main() -> int:
         print(f"WARN: {warning}")
     for error in errors:
         print(f"FAIL: {error}")
+    # Verify the client-side answer-position rule remains balanced for the 90-day course.
+    # Three-option legacy questions keep their original ordering; four-option questions
+    # are assigned a deterministic position from day and question index.
+    counts = [0, 0, 0, 0]
+    for day_number in range(5, 91):
+        for question_index in range(5):
+            counts[(day_number * 7 + question_index * 3) % 4] += 1
+    if max(counts) - min(counts) > 1:
+        errors.append(f"Quiz answer positions are imbalanced: {counts}")
+
+    print(f"Quiz position counts (templated four-option lessons): {counts}")
     if errors:
         return 1
-    print("PASS: structural curriculum checks")
+    print("PASS: structural curriculum and quiz-position checks")
     return 0
 
 
