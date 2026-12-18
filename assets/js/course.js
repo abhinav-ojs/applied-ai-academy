@@ -180,7 +180,7 @@
   }
   function wireQuizzes(){
     const questions=$$('.quiz-question',$('#lesson-content'));
-    const isTemplate=state.activeDay >= 5 && ![50,51,52,53,58,59,60,64,65,66,67,68,69,70].includes(state.activeDay);
+    const isTemplate=state.activeDay >= 5 && ![5,50,51,52,53,58,59,60,64,65,66,67,68,69,70].includes(state.activeDay);
     questions.forEach((question,index)=>{
       prepareQuizOptions(question,index,isTemplate,getDay(state.activeDay));
       $('.quiz-check',question).addEventListener('click',()=>{
