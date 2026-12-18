@@ -543,7 +543,7 @@ print(review_queue)  # ['A01', 'A02', 'A03']</code></pre><p>The copy creates a n
       <label><input type="radio" name="d5q1" value="c"><span>A mapping that retrieves values using unique keys.</span></label>
       <label><input type="radio" name="d5q1" value="d"><span>An immutable sequence whose elements must all be strings.</span></label>
       <button class="button button-outline quiz-check" type="button">Check answer</button><p class="quiz-feedback" aria-live="polite"></p>
-      <p class="quiz-explanation"><b>Why this is correct:</b> A list preserves item order, allows duplicates and can be changed. A is closer to a set's uniqueness behaviour, C describes a dictionary, and D incorrectly describes both tuple mutability and element-type restrictions. See Theory §3.</p>
+      <p class="quiz-explanation"><b>Why this is correct:</b> A list preserves item order, allows duplicates and can be changed. A set is designed for uniqueness, a dictionary maps keys to values, and a tuple does not allow its own positions to be reassigned. See Theory §3.</p>
     </article>
     <article class="quiz-question" data-answer="c"><span class="question-number">QUESTION 2 · CONCEPTUAL</span><h3>What happens when you assign a new value to an existing dictionary key?</h3>
       <label><input type="radio" name="d5q2" value="a"><span>The dictionary stores a second copy of the same key.</span></label>
@@ -551,7 +551,7 @@ print(review_queue)  # ['A01', 'A02', 'A03']</code></pre><p>The copy creates a n
       <label><input type="radio" name="d5q2" value="c"><span>The value associated with that key is replaced.</span></label>
       <label><input type="radio" name="d5q2" value="d"><span>Python always raises a KeyError.</span></label>
       <button class="button button-outline quiz-check" type="button">Check answer</button><p class="quiz-feedback" aria-live="polite"></p>
-      <p class="quiz-explanation"><b>Why this is correct:</b> Dictionary keys are unique. Assigning to an existing key updates its value. A is wrong because duplicate keys are not retained as separate entries; B is unrelated; D confuses assignment with looking up a missing key. See Theory §5.</p>
+      <p class="quiz-explanation"><b>Why this is correct:</b> Dictionary keys are unique. Assigning to an existing key updates its associated value rather than storing a second entry. A missing-key lookup can raise KeyError, but assignment to an existing key does not. See Theory §5.</p>
     </article>
     <article class="quiz-question" data-answer="a"><span class="question-number">QUESTION 3 · CONCEPTUAL</span><h3>Why can a list not normally be used as a dictionary key?</h3>
       <label><input type="radio" name="d5q3" value="a"><span>A list is mutable and therefore unhashable.</span></label>
@@ -559,7 +559,7 @@ print(review_queue)  # ['A01', 'A02', 'A03']</code></pre><p>The copy creates a n
       <label><input type="radio" name="d5q3" value="c"><span>Dictionary keys must always be integers.</span></label>
       <label><input type="radio" name="d5q3" value="d"><span>Lists do not support equality comparisons.</span></label>
       <button class="button button-outline quiz-check" type="button">Check answer</button><p class="quiz-feedback" aria-live="polite"></p>
-      <p class="quiz-explanation"><b>Why this is correct:</b> Lists can change, so they are unhashable and cannot be dictionary keys or set elements. B is false because lists can contain many items; C is false because strings and other hashable values can be keys; D is false because lists support equality comparisons. See Theory §7.</p>
+      <p class="quiz-explanation"><b>Why this is correct:</b> Lists can change, so they are unhashable and cannot be dictionary keys or set elements. Lists can contain many items and support equality comparisons; dictionary keys can be strings and other hashable values. See Theory §7.</p>
     </article>
     <article class="quiz-question" data-answer="d"><span class="question-number">QUESTION 4 · APPLICATION</span><h3>You must preserve every annotation event in arrival order, even when two events have the same label. Which structure should hold the source events?</h3>
       <label><input type="radio" name="d5q4" value="a"><span>A set, because it automatically removes repeated labels.</span></label>
@@ -575,7 +575,7 @@ print(review_queue)  # ['A01', 'A02', 'A03']</code></pre><p>The copy creates a n
       <label><input type="radio" name="d5q5" value="c"><span><code>record.remove("confidence")</code></span></label>
       <label><input type="radio" name="d5q5" value="d"><span><code>set(record["confidence"])</code></span></label>
       <button class="button button-outline quiz-check" type="button">Check answer</button><p class="quiz-feedback" aria-live="polite"></p>
-      <p class="quiz-explanation"><b>Why this is correct:</b> <code>get()</code> returns the stored value or the supplied default, without inserting the default into the dictionary. A mutates the dictionary; C is not a dictionary method; D attempts to read the key and may raise KeyError. See Theory §5.</p>
+      <p class="quiz-explanation"><b>Why this is correct:</b> <code>get()</code> returns the stored value or the supplied default, without inserting the default into the dictionary. Direct assignment changes the dictionary, and reading an absent key with square brackets may raise KeyError. See Theory §5.</p>
     </article>
     <article class="quiz-question" data-answer="c"><span class="question-number">QUESTION 6 · ANALYSIS</span><h3>A developer converts a list of 100 annotation records into a set to count the distinct labels. The report now says there are only 8 records. What is the most likely design error?</h3>
       <label><input type="radio" name="d5q6" value="a"><span>Sets automatically multiply the number of records by the number of labels.</span></label>
@@ -583,7 +583,7 @@ print(review_queue)  # ['A01', 'A02', 'A03']</code></pre><p>The copy creates a n
       <label><input type="radio" name="d5q6" value="c"><span>The set was used as a replacement for the source records, discarding duplicates or collapsing values.</span></label>
       <label><input type="radio" name="d5q6" value="d"><span>Python dictionaries always sort records by label.</span></label>
       <button class="button button-outline quiz-check" type="button">Check answer</button><p class="quiz-feedback" aria-live="polite"></p>
-      <p class="quiz-explanation"><b>Why this is correct:</b> A set is appropriate for distinct labels, not as a replacement for event records when repeated events matter. Keep the original list and derive a separate set of labels. A and D are false; B is false because lists can contain dictionaries. See Theory §6 and §10.</p>
+      <p class="quiz-explanation"><b>Why this is correct:</b> A set is appropriate for distinct labels, not as a replacement for event records when repeated events matter. Keep the original list and derive a separate set of labels. Lists can contain dictionaries, but using a set for the full record stream loses duplicate values. See Theory §6 and §10.</p>
     </article>
     <article class="quiz-question" data-answer="a"><span class="question-number">QUESTION 7 · DEBUGGING</span><h3>This code raises <code>TypeError: unhashable type: 'list'</code>. Which change addresses the underlying problem?</h3>
       <pre><code>seen = set()
@@ -593,7 +593,7 @@ seen.add(["A01", "A02"])</code></pre>
       <label><input type="radio" name="d5q7" value="c"><span>Rename the set variable to <code>list</code>.</span></label>
       <label><input type="radio" name="d5q7" value="d"><span>Wrap the list in another list.</span></label>
       <button class="button button-outline quiz-check" type="button">Check answer</button><p class="quiz-feedback" aria-live="polite"></p>
-      <p class="quiz-explanation"><b>Why this is correct:</b> A tuple containing hashable strings can itself be hashable, so it can be a set element. B does not change the object's hashability; C only changes a variable name; D creates another mutable list. A tuple containing a mutable list would still be unhashable. See Theory §7.</p>
+      <p class="quiz-explanation"><b>Why this is correct:</b> A tuple containing hashable strings can itself be hashable, so it can be a set element. Measuring the list's length or renaming a variable does not change hashability; wrapping the list in another list still produces a mutable, unhashable object. A tuple containing a mutable list would also be unhashable. See Theory §7.</p>
     </article>
     <article class="quiz-question" data-answer="d"><span class="question-number">QUESTION 8 · ENGINEERING JUDGEMENT</span><h3>You need to check whether each incoming label has appeared before. You do not need its position or frequency. Which structure is the clearest fit?</h3>
       <label><input type="radio" name="d5q8" value="a"><span>A tuple, because it prevents values from changing.</span></label>
@@ -601,7 +601,7 @@ seen.add(["A01", "A02"])</code></pre>
       <label><input type="radio" name="d5q8" value="c"><span>A dictionary mapping every label to a full copy of the dataset.</span></label>
       <label><input type="radio" name="d5q8" value="d"><span>A set, because it represents distinct labels and supports membership checks.</span></label>
       <button class="button button-outline quiz-check" type="button">Check answer</button><p class="quiz-feedback" aria-live="polite"></p>
-      <p class="quiz-explanation"><b>Why this is correct:</b> A set directly models “which distinct labels have appeared?” and supports membership tests. A tuple's immutability does not solve the membership requirement by itself; a list is possible but less directly expresses uniqueness; C stores unnecessary data. See Theory §6 and §9.</p>
+      <p class="quiz-explanation"><b>Why this is correct:</b> A set directly models “which distinct labels have appeared?” and supports membership tests. A tuple's immutability does not solve the membership requirement by itself; a list is possible but less directly expresses uniqueness; a dictionary storing full dataset copies adds unnecessary data. See Theory §6 and §9.</p>
     </article>
     <article class="quiz-question" data-answer="b"><span class="question-number">QUESTION 9 · ENGINEERING JUDGEMENT</span><h3>A tuple contains a list: <code>settings = ("review", ["cat", "dog"])</code>. Which statement is correct?</h3>
       <label><input type="radio" name="d5q9" value="a"><span>Neither the tuple nor the inner list can ever change.</span></label>
@@ -609,7 +609,7 @@ seen.add(["A01", "A02"])</code></pre>
       <label><input type="radio" name="d5q9" value="c"><span>The tuple automatically converts the inner list into a set.</span></label>
       <label><input type="radio" name="d5q9" value="d"><span>The tuple becomes a dictionary when the list is changed.</span></label>
       <button class="button button-outline quiz-check" type="button">Check answer</button><p class="quiz-feedback" aria-live="polite"></p>
-      <p class="quiz-explanation"><b>Why this is correct:</b> Tuple immutability prevents replacing its own positions; it does not make nested mutable objects immutable. A overstates immutability, while C and D describe conversions that do not happen. See Theory §4 and §8.</p>
+      <p class="quiz-explanation"><b>Why this is correct:</b> Tuple immutability prevents replacing its own positions; it does not make nested mutable objects immutable. The inner list can still be changed, and no automatic conversion to another collection type occurs. See Theory §4 and §8.</p>
     </article>
     <article class="quiz-question" data-answer="c"><span class="question-number">QUESTION 10 · INTEGRATED REASONING</span><h3>You are designing a report that must preserve all input records, count labels and list distinct labels alphabetically. Which design best meets all three requirements?</h3>
       <label><input type="radio" name="d5q10" value="a"><span>Convert the records to a set and use its length for the total and its iteration order for the report.</span></label>
@@ -617,7 +617,7 @@ seen.add(["A01", "A02"])</code></pre>
       <label><input type="radio" name="d5q10" value="c"><span>Keep records in a list, accumulate counts in a dictionary, and sort the distinct labels for display.</span></label>
       <label><input type="radio" name="d5q10" value="d"><span>Store all records in a tuple and assume it will calculate the counts automatically.</span></label>
       <button class="button button-outline quiz-check" type="button">Check answer</button><p class="quiz-feedback" aria-live="polite"></p>
-      <p class="quiz-explanation"><b>Why this is correct:</b> Each structure has one clear responsibility: list for source events, dictionary for frequencies, and sorted distinct labels for predictable display. A loses source information; B overwrites records and cannot reconstruct the total; D confuses storage with computation. See Theory §9–10 and Practical.</p>
+      <p class="quiz-explanation"><b>Why this is correct:</b> Each structure has one clear responsibility: list for source events, dictionary for frequencies, and sorted distinct labels for predictable display. Converting the records to a set loses source information; storing only the last record per label prevents reconstructing the original total; a tuple does not calculate counts. See Theory §9–10 and Practical.</p>
     </article>
   </div>
   <div class="quiz-summary" id="quiz-summary" aria-live="polite">0 of 10 checked · Read each explanation and revisit the relevant theory when needed.</div>
