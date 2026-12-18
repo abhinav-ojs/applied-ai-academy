@@ -507,6 +507,25 @@ print(dict(sorted(counts.items())))</code></pre><p>The explicit loop remains val
       <details class="advanced-content"><summary>Reference approach and explanation</summary><div class="details-body"><p>Iterate with <code>enumerate(records)</code>. For each row, validate that it is a dictionary, then validate required fields before reading them. Keep an <code>id_to_first_position</code> dictionary. If an ID is already present, append a duplicate entry; otherwise store its position. Only count a row when the fields required for that count are valid. Keep invalid rows in the input list and record problems separately.</p><p>There is more than one defensible policy for whether partially valid rows contribute to counts. State your policy in the function documentation and tests. This is an engineering contract decision, not something Python chooses for you.</p></div></details>
       <label class="exercise-check"><input type="checkbox" data-task="d5e4"> I built the validator and evaluated it against the rubric</label>
     </article>
+    <article class="exercise">
+      <div class="exercise-top"><span class="exercise-level">LEVEL 3 · DEBUGGING</span><span>15–20 min</span></div>
+      <h3>5. Trace a shared-reference bug</h3>
+      <p><b>Objective:</b> Distinguish assignment from copying when mutable collections are passed between parts of a program.</p>
+      <p>Run this code and explain why changing <code>review_queue</code> also changes <code>source_queue</code>. Then fix it so the two outer lists can be changed independently.</p>
+      <pre><code>source_queue = ["A01", "A02"]
+review_queue = source_queue
+review_queue.append("A03")
+print(source_queue)</code></pre>
+      <p><b>Acceptance criteria:</b> Explain that both names refer to one list object; fix the alias with a shallow copy; demonstrate that appending to the copy does not append to the original. State why a shallow copy would not isolate nested mutable records.</p>
+      <details class="hint"><summary>Hint 1</summary><p>Assignment binds another name to the same object. It does not copy the list.</p></details>
+      <details class="hint"><summary>Hint 2</summary><p>Try <code>review_queue = source_queue.copy()</code>. Then consider what happens if each list contains dictionaries.</p></details>
+      <details class="advanced-content"><summary>Reference solution and explanation</summary><div class="details-body"><pre><code>source_queue = ["A01", "A02"]
+review_queue = source_queue.copy()
+review_queue.append("A03")
+print(source_queue)  # ['A01', 'A02']
+print(review_queue)  # ['A01', 'A02', 'A03']</code></pre><p>The copy creates a new outer list. If the elements were mutable dictionaries, both lists would still refer to the same inner dictionaries. A deep copy recursively copies nested objects, but should be used deliberately because it can be expensive and may not be appropriate for every object.</p></div></details>
+      <label class="exercise-check"><input type="checkbox" data-task="d5e5"> I reproduced, explained and fixed the shared-reference bug</label>
+    </article>
   </div>
   <div class="reflection-box"><h3>Engineering reflection</h3><p>Which collection choice mattered most in your solution? What information could have been lost by choosing differently? What test gave you the strongest evidence that your program works?</p><textarea rows="4" placeholder="Write your explanation here..."></textarea></div>
 </div>
