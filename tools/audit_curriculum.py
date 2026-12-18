@@ -55,8 +55,9 @@ def inspect_lesson(day: dict) -> tuple[list[str], list[str]]:
     questions = re.findall(
         r'(<article class="quiz-question"[^>]*>.*?</article>)', html, flags=re.S
     )
-    if len(questions) != 5:
-        errors.append(f"Day {d}: expected 5 quiz questions, found {len(questions)}")
+    expected_questions = 10 if d == 5 else 5
+    if len(questions) != expected_questions:
+        errors.append(f"Day {d}: expected {expected_questions} quiz questions, found {len(questions)}")
     for index, question in enumerate(questions, start=1):
         values = re.findall(r'<input[^>]*type="radio"[^>]*value="([a-d])"', question)
         answer = re.search(r'data-answer="([a-d])"', question)
@@ -170,11 +171,12 @@ def main() -> int:
         print(f"WARN: {warning}")
     for error in errors:
         print(f"FAIL: {error}")
-    # Verify the client-side answer-position rule remains balanced for the 90-day course.
+    # Verify the client-side answer-position rule remains balanced for templated lessons.
+    # Day 5 is a custom ten-question assessment and is excluded from this renderer rule.
     # Three-option legacy questions keep their original ordering; four-option questions
     # are assigned a deterministic position from day and question index.
     counts = [0, 0, 0, 0]
-    for day_number in range(5, 91):
+    for day_number in range(6, 91):
         for question_index in range(5):
             counts[(day_number * 7 + question_index * 3) % 4] += 1
     if max(counts) - min(counts) > 1:
