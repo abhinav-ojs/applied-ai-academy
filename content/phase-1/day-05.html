@@ -1,36 +1,607 @@
-<div class="lesson-section" data-section="theory"><div class="chapter-intro"><span class="chapter-label">THEORY · DAY 5</span><h2>Work confidently with Python collections</h2><p class="chapter-lede">A practical first-principles lesson on lists, tuples, dictionaries and sets. Move from the underlying mental model to a deliberate engineering choice, then connect that choice to a reliable applied AI system.</p></div><div class="learning-outcomes"><h3>By the end of today, you should be able to</h3><ul><li>Explain the central concepts and vocabulary in lists, tuples, dictionaries and sets.</li><li>Choose an implementation approach and justify its trade-offs.</li><li>Build a small working example and inspect its output.</li><li>Identify failure modes and design tests or controls for them.</li><li>Explain where this capability belongs in an applied AI application.</li></ul></div><h2>1. The engineering problem</h2><p>You receive repeated annotation labels and need both an ordered record list and counts by label. This is a recurring engineering problem, not just a syntax exercise. A dependable solution starts by identifying the actor, input, expected outcome, constraints and the consequences of failure. Write those down before reaching for a library or framework.</p><h2>2. The core mental model</h2><p>Choose a collection by the guarantees and operations your program needs: lists preserve order and allow change, tuples are fixed sequences, dictionaries map unique keys to values, and sets hold unique hashable values. Treat this as a decision rule, not an isolated definition. It tells you what guarantee the system needs and what responsibility belongs at each boundary. A good implementation makes that guarantee visible in code, configuration or a test.</p><h2>3. From requirement to implementation</h2><ol><li>Define the smallest useful operation and its expected input/output contract.</li><li>Separate trusted configuration from user-controlled or external data.</li><li>Choose a focused component and keep its responsibility narrow.</li><li>Define what happens for missing, malformed, delayed or unauthorized input.</li><li>Record enough evidence to reproduce and diagnose a failure.</li></ol><h2>4. Trade-offs and distinctions</h2><p>mutable · immutable · key · value · hashable · membership. These concepts are related but not interchangeable. A decision that improves one dimension may make another worse: more context can increase cost, more retries can amplify an outage, more abstraction can hide a simple flow, and more retrieval candidates can introduce noise. Select based on measurable requirements rather than habit.</p><h2>5. Worked scenario</h2><p>Return to this case: You receive repeated annotation labels and need both an ordered record list and counts by label.. A robust design is: Keep the original records in a list and use a dictionary for counts; use a set only when uniqueness is the requirement.. State what the application knows, what it must verify and what it should refuse to assume. If the result influences a business decision, retain the evidence used to produce it.</p><h2>6. Common mistakes and debugging</h2><p>Watch for: Using a set when duplicates carry meaning; mutating a list while iterating; assuming a set provides meaningful order.. When the implementation fails, reproduce the smallest case, inspect the exact input and state, identify the first violated assumption and add a regression test. Avoid changing several unrelated pieces at once. Log identifiers and useful metadata, not credentials or private content.</p><h2>7. Connection to applied AI engineering</h2><p>Data pipelines use lists for ordered examples, dictionaries for JSON records and sets for de-duplication or membership checks. Model quality is only one part of the product. The surrounding system still needs clear contracts, safe data handling, observable behaviour, access control and repeatable tests. This is how an AI prototype becomes a solution that another team can trust.</p><h2>8. Vocabulary to retain</h2><p>mutable · immutable · key · value · hashable · membership. Add each term to your FORGE glossary in your own words, together with one example from today's practical work.</p><h2>9. Worked example: preserve evidence while summarising labels</h2><p>Suppose your source contains five annotation records. The source order matters because reviewers may need to trace a correction back to its position. You also need a count per label and a list of distinct labels. One collection should not be forced to do all three jobs.</p><table class="content-table"><thead><tr><th>Need</th><th>Suitable structure</th><th>Reason</th></tr></thead><tbody><tr><td>Keep every submitted record in arrival order</td><td><code>list</code></td><td>Order and duplicates are meaningful.</td></tr><tr><td>Look up a record by its ID</td><td><code>dict</code></td><td>Keyed lookup expresses identity.</td></tr><tr><td>Count labels</td><td><code>dict</code> or <code>Counter</code></td><td>Each label maps to an accumulated count.</td></tr><tr><td>Check whether a label is already known</td><td><code>set</code></td><td>Membership and uniqueness are the goal.</td></tr><tr><td>Represent a fixed coordinate pair</td><td><code>tuple</code></td><td>The pair is a fixed sequence, not a changing collection.</td></tr></tbody></table><p>Start with the original list. Build a second dictionary for the counts. Use <code>dict.get(key, 0)</code> to supply zero on the first occurrence. Do not replace the source list with a set: two identical-looking records may represent two separate annotation events.</p><pre><code>records = [
+<div class="lesson-section" data-section="theory">
+  <div class="chapter-intro">
+    <span class="chapter-label">THEORY · DAY 5</span>
+    <h2>Work confidently with Python collections</h2>
+    <p class="chapter-lede">Learn how lists, tuples, dictionaries and sets represent groups of values, what guarantees each structure provides, and how to choose between them when processing real data.</p>
+  </div>
+  <div class="learning-outcomes">
+    <h3>By the end of this lesson, you should be able to</h3>
+    <ul>
+      <li>Explain why programs need collections and distinguish the four built-in collection types.</li>
+      <li>Describe indexing, ordering, mutability, uniqueness, keys and membership.</li>
+      <li>Choose a suitable collection for a requirement and justify the trade-off.</li>
+      <li>Explain why dictionaries and sets require hashable keys or elements.</li>
+      <li>Build and test a small annotation-record processor that preserves source records and summarizes them safely.</li>
+    </ul>
+  </div>
+
+  <h2>1. Why do collections exist?</h2>
+  <p>So far, you have worked with individual values: a string such as <code>"cat"</code>, an integer such as <code>12</code>, or a Boolean such as <code>True</code>. Real programs rarely deal with just one value. An annotation project might contain thousands of records. An API response might contain a list of products. A document assistant might hold many chunks, each with an identifier and text.</p>
+  <p>You could create a separate variable for every record, but that would make the program difficult to extend. If a new record arrives, you would need to create another variable and update the code that uses all the records. A <strong>collection</strong> stores multiple values in one object so that a program can process them using repeatable operations such as adding, removing, iterating, looking up and counting.</p>
+  <div class="diagram-panel">
+    <div class="flow-diagram">
+      <div class="flow-step">Individual values</div><div class="flow-arrow">↓ group related values</div>
+      <div class="flow-step">A collection</div><div class="flow-arrow">↓ apply operations</div>
+      <div class="flow-step">Search · update · count · iterate</div>
+      <div class="flow-arrow">↓</div><div class="flow-step flow-yes">Useful program behaviour</div>
+    </div>
+  </div>
+  <p>A collection is not automatically the correct choice just because it can hold several values. Different collections make different promises. Choosing one is a small design decision: what must be preserved, what operation must be easy, and what changes should be allowed?</p>
+
+  <h2>2. A mental model: four different kinds of container</h2>
+  <p>Imagine a small annotation team receiving records. The team needs to preserve every submitted record, represent a fixed coordinate pair, count records by identifier, and know which labels have appeared. Those needs are related, but they are not identical.</p>
+  <table class="content-table">
+    <thead><tr><th>Type</th><th>Written as</th><th>Main guarantee</th><th>Typical use</th></tr></thead>
+    <tbody>
+      <tr><td><code>list</code></td><td><code>[...]</code></td><td>Ordered sequence; duplicates allowed; mutable</td><td>Records in arrival order</td></tr>
+      <tr><td><code>tuple</code></td><td><code>(...)</code></td><td>Ordered sequence; duplicates allowed; immutable structure</td><td>Fixed coordinate or configuration pair</td></tr>
+      <tr><td><code>dict</code></td><td><code>{key: value}</code></td><td>Maps unique keys to values; mutable</td><td>Record lookup or counts by label</td></tr>
+      <tr><td><code>set</code></td><td><code>{...}</code> or <code>set(...)</code></td><td>Unique hashable elements; membership testing</td><td>Distinct labels or seen identifiers</td></tr>
+    </tbody>
+  </table>
+  <p>These are not four spellings for the same idea. The right choice depends on the operations and guarantees your program needs.</p>
+
+  <h2>3. Lists: an ordered sequence you can change</h2>
+  <p>A <strong>list</strong> stores items in a particular order. Each item has a position called an <strong>index</strong>. Python starts counting indexes at zero, so the first item is at index <code>0</code>, the second at index <code>1</code>, and so on. A list can contain repeated values and can be changed after it is created; this is called <strong>mutability</strong>.</p>
+  <pre><code>labels = ["car", "person", "car"]
+print(labels[0])       # car
+print(len(labels))     # 3
+
+labels.append("bike")
+labels[1] = "pedestrian"
+print(labels)</code></pre>
+  <div class="expected-output"><b>Output</b><pre><code>car
+3
+['car', 'pedestrian', 'car', 'bike']</code></pre></div>
+  <p><code>append()</code> adds one item to the end. Assignment through an index replaces an existing item. <code>len()</code> returns the number of items, not the final index. For a list with three items, valid indexes are <code>0</code>, <code>1</code> and <code>2</code>.</p>
+  <h3>Iteration: process every item</h3>
+  <p>A <strong>loop</strong> lets you perform an operation for each item without writing a separate statement for each position.</p>
+  <pre><code>for label in labels:
+    print(label)</code></pre>
+  <p>Use a list when order matters, repeated items matter, or you need to append, remove or replace records. Do not convert a list to a set merely to make it look cleaner: repeated records may represent separate events.</p>
+  <div class="note-block"><b>Common mistake: changing a list while looping over it</b><p>Removing items from the same list you are iterating over can cause some items to be skipped because later items move into earlier positions. A safer beginner approach is to build a new filtered list: <code>approved = [row for row in records if row["status"] == "approved"]</code>.</p></div>
+
+  <h2>4. Tuples: an ordered sequence with a fixed structure</h2>
+  <p>A <strong>tuple</strong> is also an ordered sequence. It supports indexing and iteration, but its structure cannot be reassigned item by item after creation. This is called <strong>immutability</strong>. A tuple is useful when the group represents one fixed unit, such as an (x, y) coordinate or a pair of dimensions.</p>
+  <pre><code>image_size = (1920, 1080)
+print(image_size[0])  # 1920
+print(image_size[1])  # 1080
+
+# This would raise TypeError:
+# image_size[0] = 1280</code></pre>
+  <p>Immutability is useful because it communicates that the sequence's positions should not be changed accidentally. It does not mean every object stored inside a tuple is deeply immutable. If a tuple contains a list, that inner list can still be changed:</p>
+  <pre><code>settings = ("review", ["cat", "dog"])
+settings[1].append("bird")
+print(settings)</code></pre>
+  <div class="expected-output"><b>Output</b><pre><code>('review', ['cat', 'dog', 'bird'])</code></pre></div>
+  <p>The tuple still points to the same inner list; the list itself changed. For now, remember the practical rule: a tuple prevents reassignment of its own positions, not every possible change to nested objects.</p>
+  <div class="note-block"><b>One-item tuple</b><p><code>(5)</code> is just the integer <code>5</code> inside parentheses. A one-item tuple needs a trailing comma: <code>(5,)</code>.</p></div>
+
+  <h2>5. Dictionaries: connect a key to a value</h2>
+  <p>A <strong>dictionary</strong> stores <strong>key-value pairs</strong>. A key identifies the value you want to retrieve. Think of a staff directory: you look up a person's record using an employee ID, rather than remembering the person's position in a list.</p>
+  <pre><code>record = {
+    "id": "A-101",
+    "label": "car",
+    "status": "approved"
+}
+
+print(record["label"])       # car
+record["status"] = "review"
+record["reviewer"] = "Riya"</code></pre>
+  <p>Keys are unique within one dictionary. Assigning a value to an existing key replaces the old value; it does not create a second entry with the same key. Values can be repeated, and they can be different types.</p>
+  <h3>Safe lookup when a key might be absent</h3>
+  <p><code>record["label"]</code> raises a <code>KeyError</code> if the key does not exist. When absence is expected, use <code>get()</code> and provide a default:</p>
+  <pre><code>print(record.get("confidence", 0.0))
+print(record.get("reviewer", "Unassigned"))</code></pre>
+  <div class="expected-output"><b>Output</b><pre><code>0.0
+Riya</code></pre></div>
+  <p>The default returned by <code>get()</code> is not automatically inserted into the dictionary. It is simply the value returned for that lookup.</p>
+  <h3>Counting with a dictionary</h3>
+  <p>Suppose every record has a label and you need a count for each label. A dictionary can map each label to the number seen so far. <code>counts.get(label, 0)</code> means: return the current count, or zero if this label has not appeared yet.</p>
+  <pre><code>counts = {}
+for label in ["car", "person", "car"]:
+    counts[label] = counts.get(label, 0) + 1
+
+print(counts)</code></pre>
+  <div class="expected-output"><b>Output</b><pre><code>{'car': 2, 'person': 1}</code></pre></div>
+
+  <h2>6. Sets: uniqueness and membership</h2>
+  <p>A <strong>set</strong> stores unique, hashable elements. If you add a value that is already present, the set remains unchanged. Sets are useful when the question is “Have I seen this value?” or “Which distinct values occur?” They are not the right structure when you need to preserve every occurrence or rely on a meaningful position.</p>
+  <pre><code>labels = {"car", "person", "car"}
+print(labels)
+print("car" in labels)
+print("bike" in labels)</code></pre>
+  <p>The printed order of a set is not a contract to rely on. The membership expressions return <code>True</code> or <code>False</code>.</p>
+  <div class="expected-output"><b>Output (set display order may vary)</b><pre><code>{'car', 'person'}
+True
+False</code></pre></div>
+  <p>To produce predictable display output, sort values that can be compared:</p>
+  <pre><code>print(sorted(labels))</code></pre>
+  <div class="expected-output"><b>Output</b><pre><code>['car', 'person']</code></pre></div>
+
+  <h2>7. What does “hashable” mean?</h2>
+  <p>Dictionary keys and set elements must be <strong>hashable</strong>. At a beginner level, think of a hash as a stable lookup value Python can calculate from an object. Python uses it to help find where a key or set element belongs. Equality is still checked when needed; a hash is not a unique ID and different objects can have the same hash.</p>
+  <p>Common immutable values such as strings, integers and many tuples are hashable. Lists and dictionaries are mutable and cannot be used as dictionary keys or set elements.</p>
+  <pre><code>seen_ids = {"A-01", "A-02"}  # strings are hashable
+
+# This raises TypeError: unhashable type: 'list'
+# seen_ids.add(["A-03"])</code></pre>
+  <p>Why does this restriction make sense? If a mutable object changed in a way that changed its hash after being stored, Python could have difficulty finding it in the location chosen during insertion. The practical rule is simple: use stable, hashable values as keys and set elements. A tuple is hashable only if all of its elements are hashable.</p>
+  <details class="advanced-content"><summary>Advanced: hash collisions and lookup cost</summary><div class="details-body"><p>A hash function maps an object to an integer. Different objects can produce the same integer; this is a <strong>collision</strong>. Python's dictionary and set implementations handle collisions and still check equality to distinguish keys. Average-case lookup, insertion and membership are typically close to O(1), but worst-case behaviour can be slower. Big-O notation describes how resource use grows as input size grows. You do not need to memorize implementation details yet; learn to choose the structure by its semantics first.</p></div></details>
+
+  <h2>8. Mutability, assignment and references</h2>
+  <p>When you assign a list to another variable, Python does not automatically make an independent copy. Both names can refer to the same list object.</p>
+  <pre><code>original = ["cat", "dog"]
+alias = original
+alias.append("bird")
+print(original)</code></pre>
+  <div class="expected-output"><b>Output</b><pre><code>['cat', 'dog', 'bird']</code></pre></div>
+  <p>This surprises beginners because the two variable names look separate. They are two references to the same object. If you need a separate shallow list, use <code>original.copy()</code> or <code>original[:]</code>. A shallow copy does not recursively copy nested objects.</p>
+  <pre><code>original = ["cat", "dog"]
+independent = original.copy()
+independent.append("bird")
+print(original)
+print(independent)</code></pre>
+  <div class="expected-output"><b>Output</b><pre><code>['cat', 'dog']
+['cat', 'dog', 'bird']</code></pre></div>
+  <p>This matters when a function receives a mutable object and changes it. Be clear about whether a function is expected to modify the caller's data or return a new result.</p>
+
+  <h2>9. Compare the operations you need</h2>
+  <table class="content-table">
+    <thead><tr><th>Requirement</th><th>Good starting choice</th><th>Reason / caution</th></tr></thead>
+    <tbody>
+      <tr><td>Keep records in arrival order, including duplicates</td><td>List</td><td>Preserves order and repeated records.</td></tr>
+      <tr><td>Represent a fixed pair such as (width, height)</td><td>Tuple</td><td>Communicates a fixed sequence.</td></tr>
+      <tr><td>Retrieve a record by a stable ID</td><td>Dictionary</td><td>Expresses a key-to-record mapping; decide how duplicate IDs are handled.</td></tr>
+      <tr><td>Count items by category</td><td>Dictionary or <code>collections.Counter</code></td><td>Maps each category to a count.</td></tr>
+      <tr><td>Check whether a label has appeared</td><td>Set</td><td>Stores unique hashable labels.</td></tr>
+      <tr><td>Keep unique values and display them alphabetically</td><td>Set, then <code>sorted()</code></td><td>Sorting creates an ordered list for display.</td></tr>
+    </tbody>
+  </table>
+  <p>Lists and tuples support positional indexing. Dictionaries use keys. Sets are designed around uniqueness and membership, not positions. Python dictionaries preserve insertion order in modern Python, but choose a list when the sequence itself is the central data model. Do not rely on set iteration order.</p>
+  <details class="advanced-content"><summary>Supporting: a first look at time complexity</summary><div class="details-body"><p>Suppose a list contains one million IDs. Searching for an ID by checking each item may require examining many entries. A set or dictionary is designed to make membership or key lookup efficient on average. This is why the choice matters at scale. Big-O notation is a way to describe growth: O(n) means work can grow in proportion to the number of items; average O(1) means the operation usually takes roughly constant time as the collection grows. Real performance also depends on memory, data shape and implementation.</p></div></details>
+
+  <h2>10. Apply the ideas to annotation data</h2>
+  <p>Consider five annotation events. Keep the original records in a list because each event matters. Use a dictionary to count labels. Use a set to represent the distinct labels. Use a dictionary keyed by record ID only after deciding what to do if an ID is repeated.</p>
+  <pre><code>records = [
     {"id": "A-01", "label": "car"},
     {"id": "A-02", "label": "person"},
     {"id": "A-03", "label": "car"},
     {"id": "A-04", "label": "bicycle"},
     {"id": "A-05", "label": "person"},
 ]
+
 counts = {}
 for record in records:
     label = record["label"]
     counts[label] = counts.get(label, 0) + 1
+
+unique_labels = set(counts)
+
 print("source records:", len(records))
 print("label counts:", counts)
-print("unique labels:", sorted(counts))</code></pre><div class="expected-output"><b>Expected output</b><pre><code>source records: 5
+print("unique labels:", sorted(unique_labels))</code></pre>
+  <div class="expected-output"><b>Output</b><pre><code>source records: 5
 label counts: {'car': 2, 'person': 2, 'bicycle': 1}
-unique labels: ['bicycle', 'car', 'person']</code></pre></div><p>Notice what each structure guarantees. The list still has five records. The dictionary has three keys because it aggregates by label. The set-like uniqueness comes from the dictionary keys; the sorted call is used only to make the output deterministic for display.</p><h2>10. Choose by operations, not by fashion</h2><p>Ask what you need to do most often: append, preserve duplicates, retrieve by key, test membership, or prevent mutation. Also ask what data must survive serialization. A Python set is not JSON-native; convert it deliberately (for example, to a sorted list) before exporting. Dictionaries preserve insertion order in modern Python, but if ordering is part of a business contract, document it rather than relying on an accidental side effect.</p><div class="takeaway-panel"><b>Today's engineering principle</b><p>Choose a collection by the guarantees and operations your program needs: lists preserve order and allow change, tuples are fixed sequences, dictionaries map unique keys to values, and sets hold unique hashable values.</p></div><h2>Further reading</h2><p><a href="https://docs.python.org/3/tutorial/datastructures.html" target="_blank" rel="noopener">https://docs.python.org/3/tutorial/datastructures.html</a></p></div><div class="lesson-section" data-section="practical" hidden><div class="chapter-intro"><span class="chapter-label">PRACTICAL APPLICATION · DAY 5</span><h2>Implement and inspect a working example</h2><p class="chapter-lede">Save the example as <code>day_05.py</code> in your learning repository. Run it, compare the output and then change one input deliberately.</p></div><h2>1. Prepare</h2><p>Use the Python environment created in the foundations phase. Install any package named in the comments only in your project environment. Keep test data synthetic and keep secrets out of source code.</p><h2>2. Implementation</h2><pre><code>records = [{&quot;label&quot;: &quot;cat&quot;}, {&quot;label&quot;: &quot;dog&quot;}, {&quot;label&quot;: &quot;cat&quot;}]
-counts = {}
-for row in records:
-    label = row[&quot;label&quot;]
-    counts[label] = counts.get(label, 0) + 1
-print(counts)
-print(sorted(set(counts)))</code></pre><h2>3. Expected result</h2><pre><code>{'cat': 2, 'dog': 1}
-['cat', 'dog']</code></pre><p>Some examples demonstrate a contract or local calculation rather than making a paid provider call. Where an external endpoint is shown, availability can vary; your task is to understand the request structure and failure behaviour, not assume the public service is guaranteed.</p><h2>4. Trace the execution</h2><ol><li>Point to the line where input enters the example.</li><li>Explain the central operation in plain language.</li><li>Identify the line that validates, filters or constrains the result.</li><li>Describe what would happen for an empty, malformed or unauthorized input.</li></ol><h2>5. Extend the example</h2><p>Adapt the code to the scenario: You receive repeated annotation labels and need both an ordered record list and counts by label.. Add one boundary case and one explicit failure path. Keep the original example intact in Git so you can compare the evolution of your solution.</p><h2>6. Debugging checklist</h2><p>Common risks today: Using a set when duplicates carry meaning; mutating a list while iterating; assuming a set provides meaningful order.. Confirm your interpreter, working directory and package environment. Read the traceback from the bottom upward. Reduce any failure to the smallest reproducible input before changing the code.</p><div class="note-block"><b>Safe engineering practice</b><p>Never commit API keys, access tokens, private documents or customer content. Use environment variables and synthetic fixtures. Do not send user-controlled data to external model providers unless the data handling and authorization requirements permit it.</p></div><div class="note-block"><b>Implementation lab — annotation label report</b><p>Create <code>label_report.py</code>. Add a sixth record with a repeated label. Then calculate counts, print the source count, and produce an alphabetically sorted list of labels. Add a duplicate record with a different ID and explain why it must remain in the source list.</p><pre><code>records = [
-    {"id": "A-01", "label": "car"},
-    {"id": "A-02", "label": "person"},
-    {"id": "A-03", "label": "car"},
-    {"id": "A-04", "label": "bicycle"},
-    {"id": "A-05", "label": "person"},
-    {"id": "A-06", "label": "car"},
-]
-counts = {}
-for record in records:
-    counts[record["label"]] = counts.get(record["label"], 0) + 1
-print(len(records))
-for label in sorted(counts):
-    print(label, counts[label])</code></pre><p><b>Expected check:</b> 6 source records; car 3, person 2, bicycle 1. Your program should still show six source records even though there are only three distinct labels.</p><p><b>Debugging challenge:</b> Replace the list with <code>set(records)</code>. Explain why Python raises an error (dictionaries are unhashable), and why converting records to tuples is not a safe substitute for a general record model.</p></div></div><div class="lesson-section" data-section="exercises" hidden><div class="chapter-intro"><span class="chapter-label">EXERCISES · DAY 5</span><h2>Practice, debug and build independently</h2><p class="chapter-lede">Complete each task and save the result. The last challenge should produce a small artefact you can demonstrate or discuss.</p></div><div class="exercise-list"><article class="exercise"><div class="exercise-top"><span class="exercise-level">FOUNDATION</span><span>15 min</span></div><h3>1. Explain the concept</h3><p>In your own words, explain: Choose a collection by the guarantees and operations your program needs: lists preserve order and allow change, tuples are fixed sequences, dictionaries map unique keys to values, and sets hold unique hashable values. Give one example and one case in which this rule alone is not enough.</p><label class="exercise-check"><input type="checkbox" data-task="d5e1"> I completed this task</label></article><article class="exercise"><div class="exercise-top"><span class="exercise-level">GUIDED PRACTICE</span><span>25 min</span></div><h3>2. Apply it to a realistic case</h3><p>Implement a solution for this situation: You receive repeated annotation labels and need both an ordered record list and counts by label.. Define inputs and outputs, add a validation step and write down the design decision: Keep the original records in a list and use a dictionary for counts; use a set only when uniqueness is the requirement.</p><label class="exercise-check"><input type="checkbox" data-task="d5e2"> I completed this task</label></article><article class="exercise"><div class="exercise-top"><span class="exercise-level">DEBUGGING</span><span>20 min</span></div><h3>3. Create and fix a defect</h3><p>Reproduce this risk: Using a set when duplicates carry meaning; mutating a list while iterating; assuming a set provides meaningful order.. Save a failing test or a repeatable set of steps, fix the root cause and verify that ordinary behaviour still works.</p><label class="exercise-check"><input type="checkbox" data-task="d5e3"> I completed this task</label></article><article class="exercise"><div class="exercise-top"><span class="exercise-level">INDEPENDENT</span><span>35 min</span></div><h3>4. Build a small independent solution</h3><p>Create a working program or design artefact using lists, tuples, dictionaries and sets. Include at least five test cases, clear naming, a README with run instructions and one known limitation.</p><label class="exercise-check"><input type="checkbox" data-task="d5e4"> I completed this task</label></article><article class="exercise"><div class="exercise-top"><span class="exercise-level">ENGINEERING CHALLENGE</span><span>40 min</span></div><h3>5. Connect it to an AI workflow</h3><p>Data pipelines use lists for ordered examples, dictionaries for JSON records and sets for de-duplication or membership checks. Sketch where this capability belongs in a document assistant. Identify its input, output, failure modes, permissions, logs and one automated test.</p><label class="exercise-check"><input type="checkbox" data-task="d5e5"> I completed this task</label></article></div><div class="reflection-box"><h3>Explain it without looking</h3><p>What problem does this solve? What trade-off did you choose? What evidence would convince another engineer that it works?</p><textarea rows="4" placeholder="Write your explanation here."></textarea></div></div><div class="lesson-section" data-section="quiz" hidden><div class="chapter-intro"><span class="chapter-label">QUIZ · DAY 5</span><h2>Check your understanding</h2><p class="chapter-lede">Choose an answer, check it and read the explanation. A correct guess is not enough: explain why the other approaches are weaker.</p></div><div class="quiz-list"><article class="quiz-question" data-answer="b"><span class="question-number">QUESTION 1</span><h3>What is the most useful mental model for lists, tuples, dictionaries and sets?</h3><label><input type="radio" name="d5q1" value="a"><span>Choose a tool first and adapt the requirement to it.</span></label><label><input type="radio" name="d5q1" value="b"><span>Choose a collection by the guarantees and operations your program needs: lists preserve order and allow change, tuples are fixed sequences, dictionaries map unique keys to values, and sets hold unique hashable values.</span></label><label><input type="radio" name="d5q1" value="c"><span>It removes the need for testing and validation.</span></label><label><input type="radio" name="d5q1" value="d"><span>It is useful only for a small tutorial.</span></label><button class="button button-outline quiz-check" type="button">Check answer</button><p class="quiz-feedback" aria-live="polite"></p><p class="quiz-explanation">Choose a collection by the guarantees and operations your program needs: lists preserve order and allow change, tuples are fixed sequences, dictionaries map unique keys to values, and sets hold unique hashable values. The key is to apply this principle to the stated context, then verify the behaviour with evidence.</p></article><article class="quiz-question" data-answer="b"><span class="question-number">QUESTION 2</span><h3>Given this situation — You receive repeated annotation labels and need both an ordered record list and counts by label. — which design is strongest?</h3><label><input type="radio" name="d5q2" value="a"><span>Skip the contract and rely on every caller behaving correctly.</span></label><label><input type="radio" name="d5q2" value="b"><span>Keep the original records in a list and use a dictionary for counts; use a set only when uniqueness is the requirement.</span></label><label><input type="radio" name="d5q2" value="c"><span>Combine all responsibilities in one large endpoint.</span></label><label><input type="radio" name="d5q2" value="d"><span>Hide failures so the user sees a successful-looking response.</span></label><button class="button button-outline quiz-check" type="button">Check answer</button><p class="quiz-feedback" aria-live="polite"></p><p class="quiz-explanation">Keep the original records in a list and use a dictionary for counts; use a set only when uniqueness is the requirement. The key is to apply this principle to the stated context, then verify the behaviour with evidence.</p></article><article class="quiz-question" data-answer="b"><span class="question-number">QUESTION 3</span><h3>Which risk should you actively guard against?</h3><label><input type="radio" name="d5q3" value="a"><span>Assume the edge case will never occur.</span></label><label><input type="radio" name="d5q3" value="b"><span>Using a set when duplicates carry meaning; mutating a list while iterating; assuming a set provides meaningful order.</span></label><label><input type="radio" name="d5q3" value="c"><span>Fix symptoms without reproducing the failure.</span></label><label><input type="radio" name="d5q3" value="d"><span>Remove validation because it adds code.</span></label><button class="button button-outline quiz-check" type="button">Check answer</button><p class="quiz-feedback" aria-live="polite"></p><p class="quiz-explanation">Using a set when duplicates carry meaning; mutating a list while iterating; assuming a set provides meaningful order. The key is to apply this principle to the stated context, then verify the behaviour with evidence.</p></article><article class="quiz-question" data-answer="b"><span class="question-number">QUESTION 4</span><h3>Which practice makes the implementation easier to maintain?</h3><label><input type="radio" name="d5q4" value="a"><span>Use undocumented global state to avoid passing dependencies.</span></label><label><input type="radio" name="d5q4" value="b"><span>Make inputs, outputs, ownership and failure behaviour explicit; test both normal and boundary cases.</span></label><label><input type="radio" name="d5q4" value="c"><span>Couple business rules tightly to one external service.</span></label><label><input type="radio" name="d5q4" value="d"><span>Rely only on a manual happy-path demo.</span></label><button class="button button-outline quiz-check" type="button">Check answer</button><p class="quiz-feedback" aria-live="polite"></p><p class="quiz-explanation">Make inputs, outputs, ownership and failure behaviour explicit; test both normal and boundary cases. The key is to apply this principle to the stated context, then verify the behaviour with evidence.</p></article><article class="quiz-question" data-answer="b"><span class="question-number">QUESTION 5</span><h3>Why does this matter in applied AI engineering?</h3><label><input type="radio" name="d5q5" value="a"><span>Model output can replace ordinary software engineering controls.</span></label><label><input type="radio" name="d5q5" value="b"><span>Data pipelines use lists for ordered examples, dictionaries for JSON records and sets for de-duplication or membership checks.</span></label><label><input type="radio" name="d5q5" value="c"><span>An AI feature is complete as soon as one prompt produces a fluent answer.</span></label><label><input type="radio" name="d5q5" value="d"><span>A production system does not need evidence of correctness.</span></label><button class="button button-outline quiz-check" type="button">Check answer</button><p class="quiz-feedback" aria-live="polite"></p><p class="quiz-explanation">Data pipelines use lists for ordered examples, dictionaries for JSON records and sets for de-duplication or membership checks. The key is to apply this principle to the stated context, then verify the behaviour with evidence.</p></article></div><div class="quiz-summary" id="quiz-summary"></div></div>
+unique labels: ['bicycle', 'car', 'person']</code></pre></div>
+  <p>Notice that there are five source records but only three distinct labels. The set does not replace the original list. It answers a different question. This distinction is important in data quality work: deduplication can be destructive if repeated events carry meaning.</p>
+
+  <h2>11. Common misconceptions</h2>
+  <ul>
+    <li><strong>“A set is just a list without duplicates.”</strong> Not quite: a set is not a positional sequence and does not promise useful iteration order.</li>
+    <li><strong>“A tuple makes everything inside it immutable.”</strong> No. A mutable object stored inside a tuple may still be changed.</li>
+    <li><strong>“A dictionary can contain the same key twice.”</strong> No. Assigning the same key again replaces its previous value.</li>
+    <li><strong>“A hash uniquely identifies an object.”</strong> No. Hash collisions are possible; equality is also used.</li>
+    <li><strong>“A copied list is always a deep copy.”</strong> No. <code>copy()</code> makes a shallow copy.</li>
+    <li><strong>“The most efficient collection is always best.”</strong> No. Correct semantics and preserving information come first; performance is one consideration.</li>
+  </ul>
+
+  <h2>12. Key takeaways and revision</h2>
+  <div class="takeaway-panel"><b>Remember this decision rule</b><p>Use a list for an ordered sequence that may contain duplicates; a tuple for a fixed sequence; a dictionary for key-to-value lookup; and a set for unique hashable values and membership. Preserve source data unless you have an explicit, tested reason to transform or discard it.</p></div>
+  <ul>
+    <li>Indexes start at zero; <code>len(items)</code> gives the number of items.</li>
+    <li>Lists and dictionaries are mutable; tuples cannot have their positions reassigned.</li>
+    <li>Dictionary keys and set elements must be hashable.</li>
+    <li>Use <code>dict.get()</code> when a key may be absent and a default is appropriate.</li>
+    <li>Test duplicates, empty inputs, missing keys and invalid records—not only the happy path.</li>
+  </ul>
+  <h2>Further reading</h2>
+  <p><a href="https://docs.python.org/3/tutorial/datastructures.html" target="_blank" rel="noopener">Python official tutorial: Data Structures</a> · <a href="https://docs.python.org/3/library/stdtypes.html#mapping-types-dict" target="_blank" rel="noopener">Python documentation: Mapping Types</a> · <a href="https://docs.python.org/3/library/stdtypes.html#set-types-set-frozenset" target="_blank" rel="noopener">Python documentation: Set Types</a></p>
+</div>
+
+<div class="lesson-section" data-section="practical" hidden>
+  <div class="chapter-intro">
+    <span class="chapter-label">PRACTICAL APPLICATION · DAY 5</span>
+    <h2>Build an annotation dataset processor</h2>
+    <p class="chapter-lede">You will process a small batch of annotation records, preserve every source event, count labels, detect duplicate record IDs and reject malformed input. The implementation uses only the Python standard library.</p>
+  </div>
+  <div class="learning-outcomes"><h3>Practical objective</h3><p>Build a reusable function that accepts annotation records and returns a deterministic summary. Learn to make collection choices visible in working code.</p></div>
+  <h2>1. Scenario and requirements</h2>
+  <p>An annotation team exports records from a review tool. A record has an ID, a label and a status. The report must show how many records were received, the number of unique labels, counts by status and a sorted list of labels. The source records must remain in their original order. Duplicate IDs are rejected because the report uses IDs as unique record identities.</p>
+  <h3>Input contract</h3>
+  <ul>
+    <li>The input must be a list of dictionaries.</li>
+    <li>Each record must contain non-empty string values for <code>id</code>, <code>label</code> and <code>status</code>.</li>
+    <li>Record IDs must be unique within one batch.</li>
+    <li>Repeated labels and repeated statuses are valid.</li>
+    <li>An empty list is valid and produces an empty report.</li>
+  </ul>
+  <h2>2. Prepare your environment</h2>
+  <p>Use the Python installation from Days 1–4. No third-party package is required. In PowerShell, from your academy repository root, create this folder:</p>
+  <pre><code>mkdir examples
+mkdir examples\day05</code></pre>
+  <p>Create two files inside <code>examples/day05/</code>: <code>label_report.py</code> and <code>test_label_report.py</code>. Run commands from the repository root.</p>
+  <h2>3. Stage 1 — Follow the implementation</h2>
+  <p>Save the following complete program as <code>examples/day05/label_report.py</code>.</p>
+  <pre><code>from collections.abc import Iterable
+from typing import Any
+
+
+REQUIRED_FIELDS = ("id", "label", "status")
+
+
+def build_report(records: list[dict[str, Any]]) -> dict[str, Any]:
+    """Validate annotation records and return a deterministic summary."""
+    if not isinstance(records, list):
+        raise TypeError("records must be a list")
+
+    seen_ids: set[str] = set()
+    counts_by_label: dict[str, int] = {}
+    counts_by_status: dict[str, int] = {}
+    labels: set[str] = set()
+
+    for index, record in enumerate(records):
+        if not isinstance(record, dict):
+            raise ValueError(f"record at index {index} must be a dictionary")
+
+        missing = [field for field in REQUIRED_FIELDS if field not in record]
+        if missing:
+            raise ValueError(
+                f"record at index {index} is missing: {', '.join(missing)}"
+            )
+
+        values: dict[str, str] = {}
+        for field in REQUIRED_FIELDS:
+            value = record[field]
+            if not isinstance(value, str) or not value.strip():
+                raise ValueError(
+                    f"record at index {index} has an invalid {field!r}"
+                )
+            values[field] = value.strip()
+
+        record_id = values["id"]
+        if record_id in seen_ids:
+            raise ValueError(f"duplicate record id: {record_id}")
+
+        seen_ids.add(record_id)
+        label = values["label"]
+        status = values["status"]
+        labels.add(label)
+        counts_by_label[label] = counts_by_label.get(label, 0) + 1
+        counts_by_status[status] = counts_by_status.get(status, 0) + 1
+
+    return {
+        "total_records": len(records),
+        "unique_label_count": len(labels),
+        "labels": sorted(labels),
+        "counts_by_label": dict(sorted(counts_by_label.items())),
+        "counts_by_status": dict(sorted(counts_by_status.items())),
+    }
+
+
+def print_report(report: dict[str, Any]) -> None:
+    """Print the report in a stable, human-readable format."""
+    print(f"Total records: {report['total_records']}")
+    print(f"Unique labels: {report['unique_label_count']}")
+    print("Counts by label:")
+    for label, count in report["counts_by_label"].items():
+        print(f"  {label}: {count}")
+    print("Counts by status:")
+    for status, count in report["counts_by_status"].items():
+        print(f"  {status}: {count}")
+
+
+def main() -> None:
+    records = [
+        {"id": "A01", "label": "cat", "status": "approved"},
+        {"id": "A02", "label": "dog", "status": "pending"},
+        {"id": "A03", "label": "cat", "status": "approved"},
+        {"id": "A04", "label": "bird", "status": "rejected"},
+    ]
+    print_report(build_report(records))
+
+
+if __name__ == "__main__":
+    main()</code></pre>
+  <h2>4. Stage 2 — Understand the implementation</h2>
+  <table class="content-table">
+    <thead><tr><th>Code element</th><th>Why it is used</th></tr></thead>
+    <tbody>
+      <tr><td><code>records: list</code></td><td>The input preserves arrival order and allows repeated labels.</td></tr>
+      <tr><td><code>seen_ids: set</code></td><td>Membership checks detect whether an ID has already appeared.</td></tr>
+      <tr><td><code>counts_by_label: dict</code></td><td>Maps each label to the number of records carrying it.</td></tr>
+      <tr><td><code>counts_by_status: dict</code></td><td>Maps each status to its count.</td></tr>
+      <tr><td><code>labels: set</code></td><td>Tracks distinct labels without storing duplicates.</td></tr>
+      <tr><td><code>enumerate(records)</code></td><td>Provides both the record's position and the record itself for useful validation errors.</td></tr>
+      <tr><td><code>sorted(...)</code></td><td>Produces deterministic output for display and tests; a set itself has no promised display order.</td></tr>
+    </tbody>
+  </table>
+  <p>Notice the different roles: the input list is never replaced by a set. The set is only a helper for uniqueness and membership. The dictionaries accumulate counts. The report returns new summary data rather than mutating the caller's records.</p>
+  <h3>Run the program</h3>
+  <pre><code>py examples/day05/label_report.py</code></pre>
+  <div class="expected-output"><b>Expected output</b><pre><code>Total records: 4
+Unique labels: 3
+Counts by label:
+  bird: 1
+  cat: 2
+  dog: 1
+Counts by status:
+  approved: 2
+  pending: 1
+  rejected: 1</code></pre></div>
+  <h2>5. Test the behaviour</h2>
+  <p>Save this test file as <code>examples/day05/test_label_report.py</code>. It uses Python's built-in <code>unittest</code> framework, so no installation is needed.</p>
+  <pre><code>import unittest
+
+from label_report import build_report
+
+
+class BuildReportTests(unittest.TestCase):
+    def setUp(self):
+        self.records = [
+            {"id": "A01", "label": "cat", "status": "approved"},
+            {"id": "A02", "label": "dog", "status": "pending"},
+            {"id": "A03", "label": "cat", "status": "approved"},
+        ]
+
+    def test_counts_repeated_labels(self):
+        report = build_report(self.records)
+        self.assertEqual(report["counts_by_label"], {"cat": 2, "dog": 1})
+
+    def test_preserves_total_record_count(self):
+        report = build_report(self.records)
+        self.assertEqual(report["total_records"], 3)
+
+    def test_returns_sorted_unique_labels(self):
+        report = build_report(self.records)
+        self.assertEqual(report["labels"], ["cat", "dog"])
+        self.assertEqual(report["unique_label_count"], 2)
+
+    def test_empty_input_is_valid(self):
+        report = build_report([])
+        self.assertEqual(report["total_records"], 0)
+        self.assertEqual(report["labels"], [])
+        self.assertEqual(report["counts_by_status"], {})
+
+    def test_duplicate_ids_are_rejected(self):
+        duplicate = self.records + [dict(self.records[0])]
+        with self.assertRaisesRegex(ValueError, "duplicate record id"):
+            build_report(duplicate)
+
+    def test_missing_field_is_rejected(self):
+        invalid = [{"id": "A04", "label": "bird"}]
+        with self.assertRaisesRegex(ValueError, "missing"):
+            build_report(invalid)
+
+    def test_blank_label_is_rejected(self):
+        invalid = [{"id": "A04", "label": "  ", "status": "approved"}]
+        with self.assertRaisesRegex(ValueError, "invalid 'label'"):
+            build_report(invalid)
+
+    def test_non_list_input_is_rejected(self):
+        with self.assertRaises(TypeError):
+            build_report("not a list")
+
+
+if __name__ == "__main__":
+    unittest.main()</code></pre>
+  <p>Run the tests from the <code>examples/day05</code> directory:</p>
+  <pre><code>py -m unittest -v</code></pre>
+  <div class="expected-output"><b>Expected test result</b><pre><code>Ran 8 tests
+OK</code></pre></div>
+  <h2>6. Stage 3 — Modify independently</h2>
+  <p>Make these changes one at a time, running the tests after each change:</p>
+  <ol>
+    <li>Add a <code>reviewer</code> field to the records and report counts by reviewer. Decide how an unassigned reviewer should be represented.</li>
+    <li>Add a filter that returns only records with status <code>"approved"</code>. Preserve the original input list.</li>
+    <li>Change one record so its ID duplicates an earlier ID. Confirm that the program rejects the batch and that the error identifies the duplicate.</li>
+    <li>Try an empty input list. Explain why an empty report is a valid result rather than an error.</li>
+  </ol>
+  <div class="note-block"><b>Debugging prompts</b><p>If you see <code>KeyError</code>, check whether a required key was validated before access. If you see <code>TypeError: unhashable type</code>, inspect what you are adding to a set. If counts are too low, check whether you accidentally discarded duplicate source records.</p></div>
+  <h2>7. Engineering observations and limitations</h2>
+  <ul>
+    <li>This is an in-memory batch processor. It does not read a file, connect to a database or call an AI model.</li>
+    <li>Duplicate IDs are rejected as a deliberate data contract. Another system might need to retain duplicate events and report them instead.</li>
+    <li>Counts are calculated in one pass through the records. The program stores helper sets and dictionaries in memory.</li>
+    <li>The example validates required fields and types, but a production system would also define allowed status values, maximum batch sizes, logging policy and a versioned input schema.</li>
+    <li>Input records are not modified. This makes the function easier to test and reuse.</li>
+  </ul>
+  <details class="advanced-content"><summary>Advanced extension: use Counter</summary><div class="details-body"><p>Python's <code>collections.Counter</code> is a specialized dictionary-like tool for counting hashable values. After you understand the explicit dictionary loop, compare it with:</p><pre><code>from collections import Counter
+
+labels = [record["label"] for record in records]
+counts = Counter(labels)
+print(dict(sorted(counts.items())))</code></pre><p>The explicit loop remains valuable because it teaches the update rule and gives you a natural place to validate each record. A library abstraction is useful when it makes intent clearer, not when it hides reasoning you have not learned yet.</p></div></details>
+</div>
+
+<div class="lesson-section" data-section="exercises" hidden>
+  <div class="chapter-intro">
+    <span class="chapter-label">EXERCISES · DAY 5</span>
+    <h2>Apply, debug and design independently</h2>
+    <p class="chapter-lede">Attempt each problem before opening its hints or reference solution. Use the practical implementation as a starting point, not as a script to copy unchanged.</p>
+  </div>
+  <div class="note-block"><b>How to work</b><p>Write your own code in the repository. Run it with the supplied cases. A checked box records that you completed the task; it does not automatically verify your solution.</p></div>
+  <div class="exercise-list">
+    <article class="exercise">
+      <div class="exercise-top"><span class="exercise-level">LEVEL 1 · FOUNDATION</span><span>15–20 min</span></div>
+      <h3>1. Choose the collection</h3>
+      <p><b>Objective:</b> Match a data requirement to a collection's guarantees.</p>
+      <p>For each requirement, choose list, tuple, dictionary or set and write one sentence explaining why:</p>
+      <ol><li>Keep every submitted annotation event in arrival order, including repeated labels.</li><li>Represent the fixed width and height of an image.</li><li>Retrieve an annotation record using its unique ID.</li><li>Track which labels have appeared at least once.</li><li>Count how many records have each status.</li></ol>
+      <p><b>Constraints:</b> Do not choose a set if you must preserve repeated events. Do not use list indexes as record identities.</p>
+      <details class="hint"><summary>Hint 1</summary><p>Ask whether order, duplicates, fixed positions, key-based lookup or uniqueness is the main requirement.</p></details>
+      <details class="hint"><summary>Hint 2</summary><p>Several requirements can use dictionaries, but the reason differs: one maps IDs to records; another maps labels or statuses to counts.</p></details>
+      <details class="advanced-content"><summary>Reference solution and explanation</summary><div class="details-body"><ol><li>List: preserves order and duplicate events.</li><li>Tuple: fixed two-item sequence.</li><li>Dictionary: maps each stable ID to its record.</li><li>Set: stores distinct hashable labels.</li><li>Dictionary: maps each status to an accumulated integer count.</li></ol><p>There can be alternative designs, but each must preserve the stated requirements. The best structure is determined by the operations and guarantees, not by personal preference.</p></div></details>
+      <label class="exercise-check"><input type="checkbox" data-task="d5e1"> I completed and explained all five choices</label>
+    </article>
+
+    <article class="exercise">
+      <div class="exercise-top"><span class="exercise-level">LEVEL 2 · APPLICATION</span><span>25–35 min</span></div>
+      <h3>2. Build a status summary</h3>
+      <p><b>Objective:</b> Use a list and dictionaries to process a new dataset.</p>
+      <p>Given the records below, write <code>summarize_status(records)</code>. Return the total number of records and a dictionary counting records by status. Do not modify the input.</p>
+      <pre><code>records = [
+    {"id": "T01", "status": "approved"},
+    {"id": "T02", "status": "pending"},
+    {"id": "T03", "status": "approved"},
+    {"id": "T04", "status": "rejected"},
+    {"id": "T05", "status": "pending"},
+]</code></pre>
+      <p><b>Acceptance criteria:</b> total is 5; approved is 2; pending is 2; rejected is 1; the input remains unchanged. Your function must also work for an empty list.</p>
+      <details class="hint"><summary>Hint 1</summary><p>Start with an empty dictionary. For each record, read its status and update the count using <code>counts.get(status, 0) + 1</code>.</p></details>
+      <details class="hint"><summary>Hint 2</summary><p>Return a dictionary with keys such as <code>total</code> and <code>counts_by_status</code>. Do not print from inside the function.</p></details>
+      <details class="advanced-content"><summary>Reference solution and explanation</summary><div class="details-body"><pre><code>def summarize_status(records):
+    counts = {}
+    for record in records:
+        status = record["status"]
+        counts[status] = counts.get(status, 0) + 1
+    return {
+        "total": len(records),
+        "counts_by_status": dict(sorted(counts.items())),
+    }</code></pre><p>The list remains the source of truth. The dictionary is a derived summary. Returning a value rather than printing it makes the function reusable and easy to test. A production version should validate each record before indexing its status field.</p></div></details>
+      <label class="exercise-check"><input type="checkbox" data-task="d5e2"> I implemented and tested the function</label>
+    </article>
+
+    <article class="exercise">
+      <div class="exercise-top"><span class="exercise-level">LEVEL 3 · PROBLEM-SOLVING</span><span>30–40 min</span></div>
+      <h3>3. Debug a lossy processor</h3>
+      <p><b>Objective:</b> Identify how an incorrect collection choice destroys information.</p>
+      <p>Study this intentionally flawed function:</p>
+      <pre><code>def count_labels(records):
+    unique_records = set(
+        record["label"] for record in records
+    )
+    return {label: 1 for label in unique_records}</code></pre>
+      <p>It is given three records with labels <code>cat</code>, <code>dog</code>, <code>cat</code>. The expected counts are cat: 2 and dog: 1.</p>
+      <p><b>Requirements:</b> Explain the defect, correct the function, and add tests for repeated labels, one label, and empty input. Do not change the expected output to fit the flawed code.</p>
+      <details class="hint"><summary>Hint 1</summary><p>The set intentionally removes repeated labels. That is useful for distinct values, but it loses the frequency information needed for counting.</p></details>
+      <details class="hint"><summary>Hint 2</summary><p>Use a dictionary accumulator. For every record, increment the existing count or start at zero.</p></details>
+      <details class="advanced-content"><summary>Reference solution and explanation</summary><div class="details-body"><pre><code>def count_labels(records):
+    counts = {}
+    for record in records:
+        label = record["label"]
+        counts[label] = counts.get(label, 0) + 1
+    return dict(sorted(counts.items()))</code></pre><p>The bug is not a syntax error; it is a mismatch between the data structure and the requirement. A set answers “which labels exist?” A count dictionary answers “how many times did each label occur?” These are different questions.</p></div></details>
+      <label class="exercise-check"><input type="checkbox" data-task="d5e3"> I fixed the defect and added the three tests</label>
+    </article>
+
+    <article class="exercise exercise-capstone">
+      <div class="exercise-top"><span class="exercise-level">LEVEL 4 · ENGINEERING CHALLENGE</span><span>45–60 min</span></div>
+      <h3>4. Design a duplicate-aware batch validator</h3>
+      <p><b>Objective:</b> Make and justify collection choices in an unfamiliar data-quality problem.</p>
+      <p>Build a function <code>validate_batch(records)</code> that returns a report containing:</p>
+      <ul><li>Total input records.</li><li>Distinct labels, sorted alphabetically.</li><li>Counts by status.</li><li>A list of invalid record positions and reasons.</li><li>A list of duplicate IDs and the positions where they occur.</li></ul>
+      <p><b>Requirements and constraints:</b> Preserve every source record; do not stop at the first invalid row; missing or blank IDs are invalid; duplicate IDs must be reported, not silently overwritten; repeated labels are valid; empty input returns an empty report. Use only built-in collections.</p>
+      <p><b>Evaluation (10 points):</b> correct collection choices (2), preserves all input records (2), reports multiple errors (2), accurate counts (2), tests empty/duplicate/malformed cases (2).</p>
+      <details class="hint"><summary>Hint 1 — plan your structures</summary><p>Use a list for source rows and error reports, a set for IDs already seen, a dictionary for counts, and a set for unique labels.</p></details>
+      <details class="hint"><summary>Hint 2 — handle duplicates without losing positions</summary><p>Map each ID to its first position in a dictionary. When it appears again, append a duplicate report containing both the first and current positions. Do not replace the original record.</p></details>
+      <details class="advanced-content"><summary>Reference approach and explanation</summary><div class="details-body"><p>Iterate with <code>enumerate(records)</code>. For each row, validate that it is a dictionary, then validate required fields before reading them. Keep an <code>id_to_first_position</code> dictionary. If an ID is already present, append a duplicate entry; otherwise store its position. Only count a row when the fields required for that count are valid. Keep invalid rows in the input list and record problems separately.</p><p>There is more than one defensible policy for whether partially valid rows contribute to counts. State your policy in the function documentation and tests. This is an engineering contract decision, not something Python chooses for you.</p></div></details>
+      <label class="exercise-check"><input type="checkbox" data-task="d5e4"> I built the validator and evaluated it against the rubric</label>
+    </article>
+  </div>
+  <div class="reflection-box"><h3>Engineering reflection</h3><p>Which collection choice mattered most in your solution? What information could have been lost by choosing differently? What test gave you the strongest evidence that your program works?</p><textarea rows="4" placeholder="Write your explanation here..."></textarea></div>
+</div>
+
+<div class="lesson-section" data-section="quiz" hidden>
+  <div class="chapter-intro">
+    <span class="chapter-label">QUIZ · DAY 5</span>
+    <h2>Test your understanding and engineering judgement</h2>
+    <p class="chapter-lede">Ten questions assess recall, conceptual understanding, application, debugging and design decisions. Select an answer and check it. Read the explanation even when your answer is correct.</p>
+  </div>
+  <div class="quiz-list">
+    <article class="quiz-question" data-answer="b"><span class="question-number">QUESTION 1 · RECALL</span><h3>Which statement best describes a Python list?</h3>
+      <label><input type="radio" name="d5q1" value="a"><span>An unordered collection that automatically removes duplicate values.</span></label>
+      <label><input type="radio" name="d5q1" value="b"><span>An ordered, mutable sequence that can contain duplicate values.</span></label>
+      <label><input type="radio" name="d5q1" value="c"><span>A mapping that retrieves values using unique keys.</span></label>
+      <label><input type="radio" name="d5q1" value="d"><span>An immutable sequence whose elements must all be strings.</span></label>
+      <button class="button button-outline quiz-check" type="button">Check answer</button><p class="quiz-feedback" aria-live="polite"></p>
+      <p class="quiz-explanation"><b>Correct: B.</b> A list preserves item order, allows duplicates and can be changed. A is closer to a set's uniqueness behaviour, C describes a dictionary, and D incorrectly describes both tuple mutability and element-type restrictions. See Theory §3.</p>
+    </article>
+    <article class="quiz-question" data-answer="c"><span class="question-number">QUESTION 2 · CONCEPTUAL</span><h3>What happens when you assign a new value to an existing dictionary key?</h3>
+      <label><input type="radio" name="d5q2" value="a"><span>The dictionary stores a second copy of the same key.</span></label>
+      <label><input type="radio" name="d5q2" value="b"><span>Python converts the dictionary into a list.</span></label>
+      <label><input type="radio" name="d5q2" value="c"><span>The value associated with that key is replaced.</span></label>
+      <label><input type="radio" name="d5q2" value="d"><span>Python always raises a KeyError.</span></label>
+      <button class="button button-outline quiz-check" type="button">Check answer</button><p class="quiz-feedback" aria-live="polite"></p>
+      <p class="quiz-explanation"><b>Correct: C.</b> Dictionary keys are unique. Assigning to an existing key updates its value. A is wrong because duplicate keys are not retained as separate entries; B is unrelated; D confuses assignment with looking up a missing key. See Theory §5.</p>
+    </article>
+    <article class="quiz-question" data-answer="a"><span class="question-number">QUESTION 3 · CONCEPTUAL</span><h3>Why can a list not normally be used as a dictionary key?</h3>
+      <label><input type="radio" name="d5q3" value="a"><span>A list is mutable and therefore unhashable.</span></label>
+      <label><input type="radio" name="d5q3" value="b"><span>A list can contain only one item.</span></label>
+      <label><input type="radio" name="d5q3" value="c"><span>Dictionary keys must always be integers.</span></label>
+      <label><input type="radio" name="d5q3" value="d"><span>Lists do not support equality comparisons.</span></label>
+      <button class="button button-outline quiz-check" type="button">Check answer</button><p class="quiz-feedback" aria-live="polite"></p>
+      <p class="quiz-explanation"><b>Correct: A.</b> Lists can change, so they are unhashable and cannot be dictionary keys or set elements. B is false because lists can contain many items; C is false because strings and other hashable values can be keys; D is false because lists support equality comparisons. See Theory §7.</p>
+    </article>
+    <article class="quiz-question" data-answer="d"><span class="question-number">QUESTION 4 · APPLICATION</span><h3>You must preserve every annotation event in arrival order, even when two events have the same label. Which structure should hold the source events?</h3>
+      <label><input type="radio" name="d5q4" value="a"><span>A set, because it automatically removes repeated labels.</span></label>
+      <label><input type="radio" name="d5q4" value="b"><span>A dictionary keyed only by label, because labels identify events.</span></label>
+      <label><input type="radio" name="d5q4" value="c"><span>A tuple, because source events can never be changed.</span></label>
+      <label><input type="radio" name="d5q4" value="d"><span>A list, because it preserves order and allows repeated records.</span></label>
+      <button class="button button-outline quiz-check" type="button">Check answer</button><p class="quiz-feedback" aria-live="polite"></p>
+      <p class="quiz-explanation"><b>Correct: D.</b> A list is the direct fit for an ordered sequence where duplicates matter. A set discards duplicate values; a dictionary keyed by label would overwrite earlier values for repeated labels; a tuple is not the natural choice for a growing event sequence. See Theory §3 and §10.</p>
+    </article>
+    <article class="quiz-question" data-answer="b"><span class="question-number">QUESTION 5 · APPLICATION</span><h3>A record may not contain a <code>confidence</code> key. You want to use 0.0 when it is absent without changing the dictionary. Which expression is appropriate?</h3>
+      <label><input type="radio" name="d5q5" value="a"><span><code>record["confidence"] = 0.0</code></span></label>
+      <label><input type="radio" name="d5q5" value="b"><span><code>record.get("confidence", 0.0)</code></span></label>
+      <label><input type="radio" name="d5q5" value="c"><span><code>record.remove("confidence")</code></span></label>
+      <label><input type="radio" name="d5q5" value="d"><span><code>set(record["confidence"])</code></span></label>
+      <button class="button button-outline quiz-check" type="button">Check answer</button><p class="quiz-feedback" aria-live="polite"></p>
+      <p class="quiz-explanation"><b>Correct: B.</b> <code>get()</code> returns the stored value or the supplied default, without inserting the default into the dictionary. A mutates the dictionary; C is not a dictionary method; D attempts to read the key and may raise KeyError. See Theory §5.</p>
+    </article>
+    <article class="quiz-question" data-answer="c"><span class="question-number">QUESTION 6 · ANALYSIS</span><h3>A developer converts a list of 100 annotation records into a set to count the distinct labels. The report now says there are only 8 records. What is the most likely design error?</h3>
+      <label><input type="radio" name="d5q6" value="a"><span>Sets automatically multiply the number of records by the number of labels.</span></label>
+      <label><input type="radio" name="d5q6" value="b"><span>Lists cannot store dictionaries.</span></label>
+      <label><input type="radio" name="d5q6" value="c"><span>The set was used as a replacement for the source records, discarding duplicates or collapsing values.</span></label>
+      <label><input type="radio" name="d5q6" value="d"><span>Python dictionaries always sort records by label.</span></label>
+      <button class="button button-outline quiz-check" type="button">Check answer</button><p class="quiz-feedback" aria-live="polite"></p>
+      <p class="quiz-explanation"><b>Correct: C.</b> A set is appropriate for distinct labels, not as a replacement for event records when repeated events matter. Keep the original list and derive a separate set of labels. A and D are false; B is false because lists can contain dictionaries. See Theory §6 and §10.</p>
+    </article>
+    <article class="quiz-question" data-answer="a"><span class="question-number">QUESTION 7 · DEBUGGING</span><h3>This code raises <code>TypeError: unhashable type: 'list'</code>. Which change addresses the underlying problem?</h3>
+      <pre><code>seen = set()
+seen.add(["A01", "A02"])</code></pre>
+      <label><input type="radio" name="d5q7" value="a"><span>Use a tuple of hashable strings if the pair itself must be one set element: <code>seen.add(("A01", "A02"))</code>.</span></label>
+      <label><input type="radio" name="d5q7" value="b"><span>Call <code>len()</code> on the list before adding it.</span></label>
+      <label><input type="radio" name="d5q7" value="c"><span>Rename the set variable to <code>list</code>.</span></label>
+      <label><input type="radio" name="d5q7" value="d"><span>Wrap the list in another list.</span></label>
+      <button class="button button-outline quiz-check" type="button">Check answer</button><p class="quiz-feedback" aria-live="polite"></p>
+      <p class="quiz-explanation"><b>Correct: A.</b> A tuple containing hashable strings can itself be hashable, so it can be a set element. B does not change the object's hashability; C only changes a variable name; D creates another mutable list. A tuple containing a mutable list would still be unhashable. See Theory §7.</p>
+    </article>
+    <article class="quiz-question" data-answer="d"><span class="question-number">QUESTION 8 · ENGINEERING JUDGEMENT</span><h3>You need to check whether each incoming label has appeared before. You do not need its position or frequency. Which structure is the clearest fit?</h3>
+      <label><input type="radio" name="d5q8" value="a"><span>A tuple, because it prevents values from changing.</span></label>
+      <label><input type="radio" name="d5q8" value="b"><span>A list, because searching every prior item is always the best design.</span></label>
+      <label><input type="radio" name="d5q8" value="c"><span>A dictionary mapping every label to a full copy of the dataset.</span></label>
+      <label><input type="radio" name="d5q8" value="d"><span>A set, because it represents distinct labels and supports membership checks.</span></label>
+      <button class="button button-outline quiz-check" type="button">Check answer</button><p class="quiz-feedback" aria-live="polite"></p>
+      <p class="quiz-explanation"><b>Correct: D.</b> A set directly models “which distinct labels have appeared?” and supports membership tests. A tuple's immutability does not solve the membership requirement by itself; a list is possible but less directly expresses uniqueness; C stores unnecessary data. See Theory §6 and §9.</p>
+    </article>
+    <article class="quiz-question" data-answer="b"><span class="question-number">QUESTION 9 · ENGINEERING JUDGEMENT</span><h3>A tuple contains a list: <code>settings = ("review", ["cat", "dog"])</code>. Which statement is correct?</h3>
+      <label><input type="radio" name="d5q9" value="a"><span>Neither the tuple nor the inner list can ever change.</span></label>
+      <label><input type="radio" name="d5q9" value="b"><span>The tuple's positions cannot be reassigned, but the inner list can still be mutated.</span></label>
+      <label><input type="radio" name="d5q9" value="c"><span>The tuple automatically converts the inner list into a set.</span></label>
+      <label><input type="radio" name="d5q9" value="d"><span>The tuple becomes a dictionary when the list is changed.</span></label>
+      <button class="button button-outline quiz-check" type="button">Check answer</button><p class="quiz-feedback" aria-live="polite"></p>
+      <p class="quiz-explanation"><b>Correct: B.</b> Tuple immutability prevents replacing its own positions; it does not make nested mutable objects immutable. A overstates immutability, while C and D describe conversions that do not happen. See Theory §4 and §8.</p>
+    </article>
+    <article class="quiz-question" data-answer="c"><span class="question-number">QUESTION 10 · INTEGRATED REASONING</span><h3>You are designing a report that must preserve all input records, count labels and list distinct labels alphabetically. Which design best meets all three requirements?</h3>
+      <label><input type="radio" name="d5q10" value="a"><span>Convert the records to a set and use its length for the total and its iteration order for the report.</span></label>
+      <label><input type="radio" name="d5q10" value="b"><span>Store only the last record for each label in a dictionary and infer the original total.</span></label>
+      <label><input type="radio" name="d5q10" value="c"><span>Keep records in a list, accumulate counts in a dictionary, and sort the distinct labels for display.</span></label>
+      <label><input type="radio" name="d5q10" value="d"><span>Store all records in a tuple and assume it will calculate the counts automatically.</span></label>
+      <button class="button button-outline quiz-check" type="button">Check answer</button><p class="quiz-feedback" aria-live="polite"></p>
+      <p class="quiz-explanation"><b>Correct: C.</b> Each structure has one clear responsibility: list for source events, dictionary for frequencies, and sorted distinct labels for predictable display. A loses source information; B overwrites records and cannot reconstruct the total; D confuses storage with computation. See Theory §9–10 and Practical.</p>
+    </article>
+  </div>
+  <div class="quiz-summary" id="quiz-summary" aria-live="polite">0 of 10 checked · Read each explanation and revisit the relevant theory when needed.</div>
+  <div class="note-block"><b>Interpreting your result</b><p>A quiz score is a signal about concepts to revisit, not proof of practical mastery. Your stronger evidence is whether you can complete the dataset processor, explain the collection choices and adapt the program to new requirements.</p></div>
+  <div class="takeaway-panel"><b>Final competency</b><p>Given an unfamiliar collection of structured records, you can preserve the source data, select appropriate Python collections, calculate summaries, validate assumptions and explain the trade-offs behind your design.</p></div>
+</div>
