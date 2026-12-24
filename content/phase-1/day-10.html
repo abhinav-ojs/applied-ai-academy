@@ -46,7 +46,7 @@ for row in csv.DictReader(io.StringIO(source)):
         "confidence": float(row["confidence"]),
     })
 print(len(records), records[0]["label"], records[0]["confidence"])
-print(json.dumps(records, indent=2))<h2>3. Expected result</h2><pre><code>2 car 0.92
+print(json.dumps(records, indent=2))</code></pre><h2>3. Expected result</h2><pre><code>2 car 0.92
 [
   {
     "record_id": "A-01",
