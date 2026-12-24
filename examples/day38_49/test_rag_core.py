@@ -1,6 +1,6 @@
 import unittest
 
-from rag_core import (
+from examples.day38_49.rag_core import (
     authorized_documents, chunk_text, cosine_similarity, grounded_response,
     lexical_search, recall_at_k, reciprocal_rank, reciprocal_rank_fusion,
     vector_search,
