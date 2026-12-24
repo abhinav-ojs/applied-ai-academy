@@ -1,6 +1,6 @@
 import unittest
-from labels import normalize_label, validate_label
-from report import count_labels, format_report
+from examples.day07.labels import normalize_label, validate_label
+from examples.day07.report import count_labels, format_report
 
 class ModuleTests(unittest.TestCase):
     def test_normalization(self):
