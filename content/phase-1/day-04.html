@@ -7,7 +7,7 @@
   <p>Most beginner bugs in control flow come from misunderstanding which block runs, how a condition evaluates or when a loop stops. Trace execution with a concrete example rather than trying to reason about the code all at once.</p>
   <h2>2. Decisions with <code>if</code>, <code>elif</code> and <code>else</code></h2>
   <p>An <code>if</code> statement evaluates a condition. If the condition is truthy, Python executes the indented block. An optional <code>elif</code> checks another condition only if earlier branches did not run. An optional <code>else</code> is the fallback when no earlier branch is selected.</p>
-  <pre><code>score = 78
+  <div class="note-block"><b>Before you use this pattern — the Python main guard</b><p>Python gives each module a special variable named <code>__name__</code>. When you run a file directly with <code>py filename.py</code>, Python sets that file's value to <code>"__main__"</code>. When another file imports it, the value is the module name instead. Therefore <code>if __name__ == "__main__":</code> is true only for direct execution. The indented code runs when this file is the program entry point, but not merely because another module imports its reusable functions. This convention is called the <b>main guard</b>.</p><p>Without the guard, top-level startup code runs during import too. That can unexpectedly prompt for input, print a report, parse command-line arguments or start a job when a test only wanted to import one function. Keep definitions at module level and put startup calls behind the guard.</p></div><pre><code>score = 78
 
 if score >= 85:
     grade = "excellent"
