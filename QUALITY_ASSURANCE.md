@@ -83,6 +83,14 @@ A lesson is fully QA-approved only when it satisfies all of these:
 7. **Sources:** trustworthy primary references that support the specific material and API version.
 8. **Verification:** examples run or are clearly marked illustrative; navigation, progress and quiz interactions are smoke-tested.
 
+### P1 — Unexplained constructs in worked code
+
+**Standard added:** every syntax feature, framework convention, API, shell command and configuration pattern must be explained before or immediately alongside its first use. Explanations must state what it means, what happens at runtime, why it is needed, what changes without it, and relevant alternatives/limitations. Advanced techniques are encouraged, but they cannot be used as unexplained shorthand.
+
+**Initial targeted corrections:** added/strengthened main-guard explanations in Days 4–7 and 14, and concept notes for decorators/route registration, Pydantic models and validators, dependency injection, generator-based FastAPI dependencies, lambda callbacks, dataclasses, contextmanager/yield, UUID generation and UTC timestamps in selected lessons. This is a targeted pass, not yet a complete certification of every construct in all 90 lessons.
+
+**Remaining work:** audit each code block and command across all phases, including imports, package assumptions, framework versions, environment variables, incomplete snippets, and APIs. Automated keyword checks can flag likely gaps but cannot prove an explanation is pedagogically sufficient; human content review remains required.
+
 ## Current verification status
 
 - Repository contains all 90 lesson files and the course metadata connects all 90 days.
