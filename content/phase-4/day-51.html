@@ -7,7 +7,7 @@
   "required_facts": ["after manager approval"],
   "risk_tags": ["policy-fact"],
   "dataset_version": "1.0"
-}</code></pre><h2>2. Validate with Pydantic</h2><pre><code>from pydantic import BaseModel, Field
+}</code></pre><h2>2. Validate with Pydantic</h2><div class="note-block"><b>Advanced syntax unpacked — Pydantic models and Field</b><p><code>class EvalCase(BaseModel)</code> defines a Pydantic model: a class whose annotated fields describe and validate structured data. <code>BaseModel</code> supplies parsing, validation and conversion methods. A field annotation such as <code>case_id: str</code> says the expected type; <code>Field(min_length=3)</code> adds a constraint. When external JSON is parsed into this model, Pydantic reports invalid or missing values instead of leaving every check to handwritten code. The annotation alone is not a complete domain rule: cross-field rules, allowed vocabularies and whether referenced chunk IDs exist still need explicit validation. Pydantic v2 uses <code>model_validate()</code> and <code>model_dump()</code>; older examples may use different method names.</p></div><pre><code>from pydantic import BaseModel, Field
 class EvalCase(BaseModel):
     case_id: str
     question: str = Field(min_length=3)
