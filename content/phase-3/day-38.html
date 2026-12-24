@@ -10,7 +10,7 @@ cancellation fee 0.88</code></pre><p>Some examples demonstrate a contract or loc
 expected = {"S1", "S2"}
 top_k = results[:2]
 found = {item["id"] for item in top_k}
-recall = len(found & expected) / len(expected)
+recall = len(found & expected) / len(expected) if expected else 0.0
 print("retrieved:", sorted(found))
 print("recall@2:", round(recall, 2))
 for item in top_k:
