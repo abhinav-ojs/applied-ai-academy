@@ -3,7 +3,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from data_exchange import load_csv, load_json, save_csv, save_json, validate_record
+from examples.day10.data_exchange import load_csv, load_json, save_csv, save_json, validate_record
 
 class ExchangeTests(unittest.TestCase):
     def setUp(self):
