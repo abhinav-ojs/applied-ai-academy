@@ -8,6 +8,8 @@ ALLOWED_TOOLS = {"lookup_order"}
 def execute_tool(name, arguments, authenticated_user):
     if name not in ALLOWED_TOOLS:
         raise PermissionError("tool is not exposed")
+    if not isinstance(arguments, dict) or set(arguments) != {"order_id"}:
+        raise ValueError("arguments must contain only order_id")
     order_id = arguments.get("order_id")
     if not isinstance(order_id, str) or not order_id.strip():
         raise ValueError("order_id is required")
