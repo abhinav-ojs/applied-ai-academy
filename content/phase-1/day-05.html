@@ -313,6 +313,7 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()</code></pre>
+  <div class="note-block"><b>Why the main guard is here</b><p>Python gives every module a special variable named <code>__name__</code>. When you run this file directly, its value is <code>"__main__"</code>; when another file imports it, the value is the module's import name. The condition therefore calls <code>main()</code> only during direct execution. Importing the file to reuse <code>build_report()</code> or <code>print_report()</code> does not unexpectedly print a report or start the command-line workflow. This convention is called the <b>main guard</b>.</p><p>Try importing the file from a second script. The function definitions become available, but the report does not print until you explicitly call <code>main()</code>. The test file uses the same idea with <code>unittest.main()</code>: the test runner starts when that test file is executed, not when another module imports its test class.</p></div>
   <h2>4. Stage 2 — Understand the implementation</h2>
   <table class="content-table">
     <thead><tr><th>Code element</th><th>Why it is used</th></tr></thead>
