@@ -1,7 +1,7 @@
 import tempfile
 import unittest
 from pathlib import Path
-from safe_files import read_text, resolve_inside, write_text_atomically
+from examples.day09.safe_files import read_text, resolve_inside, write_text_atomically
 
 class SafeFileTests(unittest.TestCase):
     def test_resolves_path_inside_root(self):
