@@ -83,6 +83,14 @@ A lesson is fully QA-approved only when it satisfies all of these:
 7. **Sources:** trustworthy primary references that support the specific material and API version.
 8. **Verification:** examples run or are clearly marked illustrative; navigation, progress and quiz interactions are smoke-tested.
 
+### P1 — Unexplained constructs in worked code
+
+**Standard added:** every syntax feature, framework convention, API, shell command and configuration pattern must be explained before or immediately alongside its first use. Explanations must state what it means, what happens at runtime, why it is needed, what changes without it, and relevant alternatives/limitations. Advanced techniques are encouraged, but they cannot be used as unexplained shorthand.
+
+**Initial targeted corrections:** added/strengthened main-guard explanations in Days 4–7 and 14, and concept notes for decorators/route registration, Pydantic models and validators, dependency injection, generator-based FastAPI dependencies, lambda callbacks, dataclasses, contextmanager/yield, UUID generation and UTC timestamps in selected lessons. This is a targeted pass, not yet a complete certification of every construct in all 90 lessons.
+
+**Remaining work:** audit each code block and command across all phases, including imports, package assumptions, framework versions, environment variables, incomplete snippets, and APIs. Automated keyword checks can flag likely gaps but cannot prove an explanation is pedagogically sufficient; human content review remains required.
+
 ## Current verification status
 
 - Repository contains all 90 lesson files and the course metadata connects all 90 days.
@@ -93,3 +101,23 @@ A lesson is fully QA-approved only when it satisfies all of these:
 ## Verification limits
 
 Publishing coverage and selected sample structures were checked against the repository. A complete rendered-browser test and independent execution of all code examples have not yet been performed. The curriculum must not be described as fully quality-certified until those checks and the remaining lesson rewrites are complete.
+
+## Progress update — 2026-12-24
+
+The following targeted corrections have since been committed on the active implementation branch:
+
+- Replaced generic quiz-explanation boilerplate with lesson-specific feedback for Days 6–28, 29, 31–33, 39–40, 44, 46–48, 54, 56 and 61. These explanations now refer to the exact concept, a practical verification method and its engineering relevance.
+- Added explicit shared document-assistant capstone milestones to Days 78–90, including the project charter, acceptance criteria, architecture, contracts, backend vertical slice, ingestion/retrieval, evaluation, deployment, operations, handover, portfolio, interview walkthrough and release assessment.
+- Reworked the applied exercises in Days 78–90 so they produce named, reviewable capstone artefacts and include realistic test, security, evaluation and defence tasks rather than generic “build a program” instructions.
+- The latest CI run before this update passed on commit `ce17890f1371a33ca6e9e13dc3e9c0a3ac09dd09`; a new run is required for the latest commit.
+
+### Still not certified
+
+This targeted pass does not equal full instructional certification. Remaining acceptance work is:
+1. Review all 378 quiz answer-length warnings; remove cases where option length or specificity reveals the key.
+2. Audit all 90 lessons' code blocks, commands, imports, dependency versions and setup assumptions against the explain-every-construct standard.
+3. Execute local examples and tests from a clean Windows 11 setup; label provider/managed-service exercises that cannot run offline.
+4. Validate primary references and test the rendered site in a real browser, including responsive layout, keyboard navigation, progress persistence and quiz interaction.
+5. Re-run the complete curriculum audit and example test suite on the final head commit.
+
+The pull request must remain unmerged until the release gate is satisfied. A green structural CI run alone is not evidence that all 90 lessons are pedagogically or operationally certified.

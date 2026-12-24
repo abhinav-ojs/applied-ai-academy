@@ -43,7 +43,7 @@
 
   <h2>3. Lists: an ordered sequence you can change</h2>
   <p>A <strong>list</strong> stores items in a particular order. Each item has a position called an <strong>index</strong>. Python starts counting indexes at zero, so the first item is at index <code>0</code>, the second at index <code>1</code>, and so on. A list can contain repeated values and can be changed after it is created; this is called <strong>mutability</strong>.</p>
-  <pre><code>labels = ["car", "person", "car"]
+  <div class="note-block"><b>Before you use this pattern — the Python main guard</b><p>Python gives each module a special variable named <code>__name__</code>. When you run a file directly with <code>py filename.py</code>, Python sets that file's value to <code>"__main__"</code>. When another file imports it, the value is the module name instead. Therefore <code>if __name__ == "__main__":</code> is true only for direct execution. The indented code runs when this file is the program entry point, but not merely because another module imports its reusable functions. This convention is called the <b>main guard</b>.</p><p>Without the guard, top-level startup code runs during import too. That can unexpectedly prompt for input, print a report, parse command-line arguments or start a job when a test only wanted to import one function. Keep definitions at module level and put startup calls behind the guard.</p></div><pre><code>labels = ["car", "person", "car"]
 print(labels[0])       # car
 print(len(labels))     # 3
 
@@ -228,7 +228,7 @@ unique labels: ['bicycle', 'car', 'person']</code></pre></div>
   </ul>
   <h2>2. Prepare your environment</h2>
   <p>Use the Python installation from Days 1–4. No third-party package is required. In PowerShell, from your academy repository root, create this folder:</p>
-  <pre><code>mkdir examples
+  <div class="note-block"><b>Advanced syntax unpacked — comprehensions and test context managers</b><p><code>[field for field in REQUIRED_FIELDS if field not in record]</code> is a list comprehension. Read it as: visit each field in <code>REQUIRED_FIELDS</code>, keep it only when the condition is true, and collect the kept values into a new list. The equivalent longer form is an empty list followed by a <code>for</code> loop and an <code>if</code> that appends matching fields. Comprehensions are concise, but use a normal loop when the logic has multiple steps or needs debugging.</p><p>In the tests, <code>with self.assertRaisesRegex(...):</code> uses a context manager supplied by <code>unittest</code>. It temporarily checks that the indented block raises the expected exception type and that its message matches the pattern. If no matching exception is raised, the test fails. This is different from a normal <code>with open(...)</code> block, but both use Python's context-manager protocol to manage behaviour around a block.</p></div><pre><code>mkdir examples
 mkdir examples\day05</code></pre>
   <p>Create two files inside <code>examples/day05/</code>: <code>label_report.py</code> and <code>test_label_report.py</code>. Run commands from the repository root.</p>
   <h2>3. Stage 1 — Follow the implementation</h2>
@@ -313,6 +313,7 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()</code></pre>
+  <div class="note-block"><b>Why the main guard is here</b><p>Python gives every module a special variable named <code>__name__</code>. When you run this file directly, its value is <code>"__main__"</code>; when another file imports it, the value is the module's import name. The condition therefore calls <code>main()</code> only during direct execution. Importing the file to reuse <code>build_report()</code> or <code>print_report()</code> does not unexpectedly print a report or start the command-line workflow. This convention is called the <b>main guard</b>.</p><p>Try importing the file from a second script. The function definitions become available, but the report does not print until you explicitly call <code>main()</code>. The test file uses the same idea with <code>unittest.main()</code>: the test runner starts when that test file is executed, not when another module imports its test class.</p></div>
   <h2>4. Stage 2 — Understand the implementation</h2>
   <table class="content-table">
     <thead><tr><th>Code element</th><th>Why it is used</th></tr></thead>
@@ -328,7 +329,7 @@ if __name__ == "__main__":
   </table>
   <p>Notice the different roles: the input list is never replaced by a set. The set is only a helper for uniqueness and membership. The dictionaries accumulate counts. The report returns new summary data rather than mutating the caller's records.</p>
   <h3>Run the program</h3>
-  <pre><code>py examples/day05/label_report.py</code></pre>
+  <div class="note-block"><b>Why the test file has its own main guard</b><p><code>unittest.main()</code> discovers and runs tests in this file. Keeping it inside the main guard means the test runner starts when you execute this test file directly, but not when another test module imports its test class. Run it with <code>py -m unittest -v</code> to let Python's test discovery mechanism find tests in the current directory.</p></div><pre><code>py examples/day05/label_report.py</code></pre>
   <div class="expected-output"><b>Expected output</b><pre><code>Total records: 4
 Unique labels: 3
 Counts by label:

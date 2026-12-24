@@ -35,6 +35,19 @@ Write for a beginner, but do not make the treatment superficial. Explain prerequ
 - quizzes with explanations for each answer;
 - reliable documentation and further-reading links.
 
+## Explain-every-construct rule
+
+A code example is not teachable merely because it runs. Before a learner is asked to use a construct, explain it in the lesson's Theory or immediately before its first appearance in Practical application. The explanation must answer:
+- What is this syntax or API, in plain language?
+- What does Python/the framework do when it runs?
+- Why is it used here, and what would happen without it?
+- What is the simplest equivalent or alternative?
+- What are the relevant limitations, failure modes or version assumptions?
+
+Apply this to language features, standard-library tools, framework syntax, decorators, type annotations, command-line conventions, shell commands and configuration. Examples include (not limited to) main guards, decorators, lambdas, comprehensions, generators and `yield`, context managers, dataclasses, protocols, dependency injection, Pydantic models/validators, `SystemExit`, async/await, type aliases, exception chaining and SQLAlchemy session patterns.
+
+Do not hide a new construct in a code block and explain it several sections later. If a concept is advanced, teach its mental model first, show a minimal example, then use it in the realistic implementation. Define unfamiliar abbreviations and framework-specific terms before relying on them. If a snippet is intentionally incomplete or illustrative, label it and identify omitted imports, dependencies, services and execution assumptions.
+
 ## Append procedure
 
 1. Confirm the requested day number and its phase.

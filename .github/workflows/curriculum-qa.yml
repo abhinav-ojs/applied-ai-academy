@@ -25,3 +25,5 @@ jobs:
         run: node --check assets/js/course.js
       - name: Audit curriculum and lesson structure
         run: python tools/audit_curriculum.py
+      - name: Run standard-library example tests
+        run: python -m unittest discover -s examples -p "test_*.py" -v
