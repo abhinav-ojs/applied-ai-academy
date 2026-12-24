@@ -47,6 +47,14 @@ def inspect_lesson(day: dict) -> tuple[list[str], list[str]]:
 
     html = path.read_text(encoding="utf-8")
     d = day["day"]
+    # Catch malformed examples that can cause the browser to swallow following lesson text.
+    opened_code_blocks = len(re.findall(r"<pre><code>", html))
+    closed_code_blocks = len(re.findall(r"</code></pre>", html))
+    if opened_code_blocks != closed_code_blocks:
+        errors.append(
+            f"Day {d}: unbalanced preformatted code blocks "
+            f"({opened_code_blocks} opened, {closed_code_blocks} closed)"
+        )
     for section in SECTIONS:
         count = len(re.findall(rf'data-section="{section}"', html))
         if count != 1:
