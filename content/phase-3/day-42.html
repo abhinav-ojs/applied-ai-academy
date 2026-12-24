@@ -8,7 +8,7 @@ def load_history(authenticated_user, session_id):
     key = (authenticated_user, session_id)
     if key not in sessions:
         raise LookupError("session not found or not accessible")
-    return sessions[key][-4:]
+    return list(sessions[key][-4:])
 print(load_history("user-A", "session-1"))
 try:
     print(load_history("user-A", "session-2"))
