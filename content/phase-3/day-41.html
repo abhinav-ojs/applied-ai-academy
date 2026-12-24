@@ -6,6 +6,7 @@ print([name for name, score in reranked if score &gt;= .5])</code></pre><h2>3. E
     {"id": "S3", "vector": 0.81, "lexical": 0.10},
 ]
 for item in candidates:
+    # Demonstration only: real scores may need normalization/calibration first.
     item["hybrid"] = 0.6 * item["vector"] + 0.4 * item["lexical"]
 ranked = sorted(candidates, key=lambda x: x["hybrid"], reverse=True)
 for item in ranked:
