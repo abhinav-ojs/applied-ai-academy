@@ -1,5 +1,5 @@
 import unittest
-from validation import DataValidationError, parse_confidence, validate_batch
+from examples.day08.validation import DataValidationError, parse_confidence, validate_batch
 
 class ConfidenceTests(unittest.TestCase):
     def test_parses_numeric_string(self):
