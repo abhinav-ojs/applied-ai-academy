@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10121a"><meta name="description" content="A practical 90-day path from Python foundations to Applied AI Engineering.">
+<title>Applied AI Engineering Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+<a class="brand" href="#home"><span class="brand-mark">A<span>AI</span></span><span class="brand-copy"><strong>APPLIED AI</strong><small>ENGINEERING ACADEMY</small></span></a>
+<div class="side-label">WORKSPACE</div>
+<nav class="side-nav" aria-label="Main navigation">
+<a class="nav-link active" href="#home" data-route="home"><span>▦</span> Overview</a>
+<a class="nav-link" href="#curriculum" data-route="curriculum"><span>◫</span> Curriculum <i>90d</i></a>
+<a class="nav-link" href="#glossary" data-route="glossary"><span>⌘</span> Glossary</a>
+</nav>
+<div class="side-label phase-label">YOUR LEARNING PATH</div><div id="side-phases" class="side-phases"></div>
+<div class="sidebar-bottom">
+<div class="streak-card"><span class="streak-icon">✳</span><div><strong id="streak-value">0 day streak</strong><small>Consistency compounds.</small></div></div>
+<div class="profile-row"><div class="avatar">A</div><div><strong>Learning workspace</strong><small>Personal progress</small></div><span class="online-dot"></span></div>
+</div>
+</aside>
+<main class="main-area">
+<header class="topbar"><button class="icon-button menu-toggle" id="menu-toggle" aria-label="Open navigation">☰</button><div class="breadcrumb"><span>ACADEMY</span><b>/</b><strong id="crumb-current">OVERVIEW</strong></div><div class="top-actions"><span class="sync-status"><i></i> Saved locally</span><button class="icon-button" id="reset-progress" title="Reset learning progress" aria-label="Reset learning progress">↺</button></div></header>
+<section id="view-home" class="view active">
+<div class="welcome-row">
+<div><div class="eyebrow"><span class="eyebrow-dot"></span> YOUR ENGINEERING JOURNEY STARTS HERE</div><h1>Build skills.<br><em>Ship intelligence.</em></h1><p class="hero-copy">A focused 90-day path from foundational Python to building, evaluating and deploying useful AI systems.</p><div class="hero-actions"><a class="button button-primary" href="#lesson/day-1">Continue learning <span>↗</span></a><a class="text-link" href="#curriculum">Explore curriculum <span>→</span></a></div></div>
+<div class="hero-visual" aria-label="Connected engineering blocks"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="visual-core"><span>AI</span><small>ENGINEERING</small></div><div class="orbit-node node-a">PY</div><div class="orbit-node node-b">API</div><div class="orbit-node node-c">LLM</div><div class="orbit-node node-d">↗</div><div class="visual-caption">LEARN → BUILD → EVALUATE → SHIP</div></div>
+</div>
+<div class="section-heading"><div><div class="eyebrow">YOUR DASHBOARD</div><h2>Learning at a glance</h2></div><span class="muted-label">90-DAY PROGRAM</span></div>
+<div class="stats-grid">
+<article class="stat-card stat-progress"><div class="stat-top"><span>Course progress</span><span class="stat-icon">◔</span></div><div class="stat-number"><strong id="overall-percent">0%</strong><span>completed</span></div><div class="progress-track"><i id="overall-bar"></i></div><small id="completed-count">0 of 90 learning days completed</small></article>
+<article class="stat-card"><div class="stat-top"><span>Current phase</span><span class="stat-icon violet">⌁</span></div><div class="stat-number"><strong class="stat-word" id="current-phase">01</strong></div><small id="current-phase-name">Foundations</small><div class="mini-tags"><span>Python</span><span>Core skills</span></div></article>
+<article class="stat-card"><div class="stat-top"><span>Learning rhythm</span><span class="stat-icon orange">✳</span></div><div class="stat-number"><strong id="streak-number">0</strong><span>day streak</span></div><small>Small steps, consistently.</small><div class="streak-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+</div>
+<div class="section-heading roadmap-heading"><div><div class="eyebrow">THE BIG PICTURE</div><h2>Your 90-day roadmap</h2></div><a class="text-link" href="#curriculum">View all phases →</a></div>
+<div class="phase-grid" id="phase-grid"></div>
+<div class="bottom-grid">
+<article class="panel continue-panel"><div class="panel-kicker">PICK UP WHERE YOU LEFT OFF</div><div class="continue-content"><div class="continue-icon">⌘</div><div><h3 id="continue-title">Start with the foundations</h3><p id="continue-description">Build a reliable base in Python, files, data and functions.</p></div></div><a class="button button-dark" id="continue-link" href="#lesson/day-1">Open next lesson <span>→</span></a></article>
+<article class="panel principles-panel"><div class="panel-kicker">THE ACADEMY METHOD</div><h3>Understand it.<br><em>Build it yourself.</em></h3><div class="method-steps"><span><b>01</b> Concept</span><i>→</i><span><b>02</b> Application</span><i>→</i><span><b>03</b> Exercise</span><i>→</i><span><b>04</b> Quiz</span></div></article>
+</div>
+<footer class="footer"><span>APPLIED AI ENGINEERING ACADEMY</span><span>LEARN WITH INTENT. BUILD WITH CONFIDENCE.</span></footer>
+</section>
+<section id="view-curriculum" class="view"><div class="page-intro"><div class="eyebrow">THE LEARNING PATH</div><h1>90 days. <em>One capability at a time.</em></h1><p>Move from core programming foundations to production-minded AI engineering. Each phase builds on the previous one.</p></div><div id="curriculum-list" class="curriculum-list"></div></section>
+<section id="view-lesson" class="view"><div id="lesson-content"></div></section>
+<section id="view-glossary" class="view"><div class="page-intro"><div class="eyebrow">REFERENCE LIBRARY</div><h1>Words worth <em>knowing.</em></h1><p>A growing glossary of concepts used throughout the academy.</p></div><div id="glossary-list" class="glossary-grid"></div></section>
+</main></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="data/curriculum.js"></script><script src="app.js"></script>
+</body></html>
