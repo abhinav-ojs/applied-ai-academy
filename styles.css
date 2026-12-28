@@ -1084,3 +1084,36 @@ body.compact-mode .view{padding-top:28px}
   .lesson-row .availability-badge { grid-column:2; grid-row:2; margin-left:0; }
   .lesson-row .lesson-state { grid-column:3; grid-row:1; }
 }
+
+/* Phase 4 — Learning Studio workflow and study controls */
+.lesson-sidebar { min-width:0; }
+.lesson-rail-kicker { color:var(--mint); font:10px 'DM Mono',monospace; letter-spacing:.1em; }
+.lesson-rail-title { margin:2px 0 4px; color:var(--text); font-size:20px; font-weight:800; letter-spacing:-.03em; }
+.lesson-rail-progress { height:5px; overflow:hidden; border-radius:99px; background:var(--surface-raised); }
+.lesson-rail-progress span { display:block; height:100%; border-radius:inherit; background:var(--mint); transition:width .2s ease; }
+.lesson-rail-count { color:var(--muted); font:10px 'DM Mono',monospace; }
+.lesson-sidebar h4 { margin-top:16px; }
+.lesson-side-link { display:flex; align-items:center; gap:9px; min-width:0; }
+.lesson-side-link .rail-step { color:var(--subtle); font:10px 'DM Mono',monospace; }
+.lesson-side-link > span:nth-child(2) { flex:1; }
+.lesson-side-link .rail-status { color:var(--mint); font-weight:900; }
+.lesson-rail-note { display:grid; gap:6px; margin-top:14px; padding:12px; border-top:1px solid var(--line); }
+.lesson-rail-note strong { font-size:11px; }
+.lesson-rail-note span { color:var(--muted); font-size:10px; line-height:1.5; }
+.section-actions { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-top:20px; }
+.section-actions .section-complete { margin-top:0; }
+.section-next { min-height:42px; padding:0 14px; border:1px solid var(--line); border-radius:9px; background:transparent; color:var(--text); cursor:pointer; font-size:12px; font-weight:750; }
+.section-next:hover { border-color:var(--mint); color:var(--mint); }
+.lesson-section .section-complete.completed { border-color:var(--mint); color:var(--mint); }
+.competency-proof { align-items:flex-start; }
+.competency-proof textarea { display:block; width:min(100%,620px); min-height:88px; margin-top:8px; padding:12px; border:1px solid var(--line); border-radius:9px; background:var(--bg); color:var(--text); font:14px/1.6 inherit; resize:vertical; }
+.evidence-label { display:block; margin-top:14px; color:var(--muted); font-size:12px; font-weight:750; }
+.competency-proof > div { flex:1; }
+@media(max-width:760px) {
+  .lesson-sidebar { position:static; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
+  .lesson-sidebar .lesson-rail-kicker,.lesson-sidebar .lesson-rail-title,.lesson-sidebar .lesson-rail-progress,.lesson-sidebar .lesson-rail-count,.lesson-sidebar h4,.lesson-rail-note { grid-column:1/-1; }
+  .lesson-sidebar .lesson-side-link { padding:8px; }
+  .lesson-tabs { top:68px; overflow-x:auto; }
+  .section-actions { align-items:stretch; flex-direction:column; }
+  .section-actions button { width:100%; }
+}
