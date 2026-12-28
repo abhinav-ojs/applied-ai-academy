@@ -342,3 +342,31 @@ body.course-started .app-shell > .main-area { margin-left: 260px; }
   body.course-started .app-shell > .main-area { margin-left:0; }
   body.course-started .menu-toggle { display:inline-grid; }
 }
+
+/* Readability floor for navigation and supporting interface text. */
+.side-phase-copy strong { font-size:17px; }
+.side-phase-copy small { font-size:14px; }
+.side-lesson strong { font-size:15px; }
+.side-lesson > span:first-child { font-size:13px; }
+.side-phase-note { font-size:15px; }
+.side-label { font-size:14px; }
+.brand-copy strong { font-size:15px; }
+.brand-copy small { font-size:12px; }
+.top-nav-link { font-size:16px; }
+.sync-status { font-size:14px; }
+.settings-title { font-size:13px; }
+.settings-note { font-size:13px; }
+.setting-row strong { font-size:15px; }
+.setting-row small { font-size:13px; }
+.settings-reset { font-size:14px; }
+@media (max-width:760px) {
+  .side-phase-copy strong { font-size:17px; }
+  .side-phase-copy small { font-size:14px; }
+  .side-lesson strong { font-size:15px; }
+  .top-nav-link { font-size:13px; }
+  .top-start-course { font-size:13px; }
+}
+@media (max-width:480px) {
+  .top-nav-link { font-size:12px; }
+  .top-start-course { font-size:12px; }
+}
