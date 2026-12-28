@@ -49,7 +49,8 @@
   function savePrefs(){localStorage.setItem(PREF_KEY,JSON.stringify(prefs));applyPrefs();}
   $('#theme-toggle').addEventListener('click',()=>{prefs.theme=prefs.theme==='dark'?'light':'dark';savePrefs();});
   $('#settings-toggle').addEventListener('click',()=>{const menu=$('#settings-menu');menu.hidden=!menu.hidden;$('#settings-toggle').setAttribute('aria-expanded',String(!menu.hidden));});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'){const menu=$('#settings-menu');menu.hidden=true;$('#settings-toggle').setAttribute('aria-expanded','false');$('#settings-toggle').focus();$('#sidebar').classList.remove('open');}});\n  document.addEventListener('click',e=>{if(!e.target.closest('.settings-wrap')){$('#settings-menu').hidden=true;$('#settings-toggle').setAttribute('aria-expanded','false');}});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){const menu=$('#settings-menu');menu.hidden=true;$('#settings-toggle').setAttribute('aria-expanded','false');$('#settings-toggle').focus();$('#sidebar').classList.remove('open');}});
+  document.addEventListener('click',e=>{if(!e.target.closest('.settings-wrap')){$('#settings-menu').hidden=true;$('#settings-toggle').setAttribute('aria-expanded','false');}});
   $('#large-text-toggle').addEventListener('change',e=>{prefs.largeText=e.target.checked;savePrefs();});
   $('#motion-toggle').addEventListener('change',e=>{prefs.reduceMotion=e.target.checked;savePrefs();});
   $('#compact-toggle').addEventListener('change',e=>{prefs.compact=e.target.checked;savePrefs();});
