@@ -1233,3 +1233,47 @@ body { overflow-x: clip; }
   .lesson-main, .lesson-section, .competency-proof { min-width: 0; }
   .code-block pre { max-width: 100%; overflow-x: auto; }
 }
+
+/* Accessibility and final interface polish */
+:where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--mint);
+  outline-offset: 3px;
+}
+.skip-link:focus-visible { z-index: 1000; }
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  border: 0;
+  background: rgb(7 12 20 / 52%);
+  cursor: pointer;
+}
+.sidebar-backdrop[hidden] { display: none; }
+.sidebar { z-index: 30; }
+.settings-data-heading {
+  margin-top: 4px;
+  color: var(--subtle);
+  font: 11px 'DM Mono', monospace;
+  letter-spacing: .09em;
+}
+.settings-reset {
+  min-height: 42px;
+  padding-inline: 12px;
+}
+.settings-note { font-size: 13px; line-height: 1.6; }
+.eyebrow, .outcome-index, .journey-card > span,
+.preview-top, .preview-foot > span, .panel-kicker,
+.stat-top, .muted-label, .lesson-meta, .portfolio-kicker {
+  font-size: max(10px, .72em);
+}
+.top-nav-link, .icon-button, .button, .text-link,
+.settings-menu, .setting-row, .lesson-side-link {
+  -webkit-tap-highlight-color: transparent;
+}
+@media (max-width: 900px) {
+  .sidebar-backdrop:not([hidden]) { display: block; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within { scroll-behavior: auto; }
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}
