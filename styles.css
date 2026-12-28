@@ -881,3 +881,33 @@ body.course-started .main-area {
   .build-section { padding:22px; }
   .finish-section { padding:24px; }
 }
+
+
+/* Homepage learning loop: keep the four stages in a deliberate 2×2 flow. */
+.landing-details .learning-loop {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-items: center;
+  justify-content: stretch;
+  column-gap: 12px;
+  row-gap: 34px;
+  padding: 26px 22px;
+}
+.landing-details .learning-loop > div { min-width: 0; gap: 7px; }
+.landing-details .learning-loop > div:nth-of-type(1) { grid-column: 1; grid-row: 1; }
+.landing-details .learning-loop > i:nth-of-type(1) { grid-column: 2; grid-row: 1; justify-self: center; }
+.landing-details .learning-loop > div:nth-of-type(2) { grid-column: 3; grid-row: 1; }
+.landing-details .learning-loop > i:nth-of-type(2) { grid-column: 2; grid-row: 2; justify-self: center; }
+.landing-details .learning-loop > div:nth-of-type(3) { grid-column: 1; grid-row: 2; }
+.landing-details .learning-loop > i:nth-of-type(3) { display: none; }
+.landing-details .learning-loop > div:nth-of-type(4) { grid-column: 3; grid-row: 2; }
+.landing-details .learning-loop b { font-size: 12px; }
+.landing-details .learning-loop strong { font-size: 15px; }
+.landing-details .learning-loop small { font-size: 12px; line-height: 1.5; }
+.landing-details .learning-loop > i { color: var(--mint); font-size: 17px; }
+@media (max-width: 480px) {
+  .landing-details .learning-loop { column-gap: 7px; row-gap: 25px; padding: 20px 15px; }
+  .landing-details .learning-loop strong { font-size: 13px; }
+  .landing-details .learning-loop small { font-size: 11px; }
+}
