@@ -54,3 +54,15 @@ The earlier Pages permission failure recorded in the initial implementation log 
 - Added a coherent final breakpoint layer for desktop, tablet and mobile layouts, including navigation, homepage grids, lesson reading and portfolio forms. Historical media rules remain earlier in the stylesheet; final rules take precedence where they overlap.
 - Preserved existing routes, local progress model (aaea-progress-v1), theme controls, settings and all lesson data.
 - This is a source-level implementation. Real-browser viewport, zoom, keyboard and screen-reader validation remains outstanding.
+
+
+## Shared layout and navigation overhaul — 2026-12-29
+- Source audit identified a primary width defect: the main content was assigned a permanent `calc(100% - 272px)` width even while the learning sidebar was hidden. This left an unused right-side strip on the public/home views.
+- The main application shell now uses the full available viewport when the sidebar is hidden, and reserves the sidebar width only while the course workspace is active.
+- Removed the unconditional legacy width subtraction and unified the page-view container around a shared responsive maximum width of 1760px.
+- Removed the narrower page-specific content caps as the final shared container now governs Home, Overview, Curriculum, Glossary, Portfolio and Learning Studio.
+- Rebuilt the global header layout with a consistent grid, larger brand mark, 15–16px desktop navigation, larger utility controls and a dedicated tablet/mobile navigation row.
+- Expanded Glossary and Portfolio grids to use available desktop width, and standardized the full-width Curriculum and Overview content regions.
+- Kept lesson reading measure constrained independently from the wide application shell.
+- Preserved `app.js`, `data/curriculum.js`, lesson content, route behavior and local progress key `aaea-progress-v1`; no lesson or application logic files were modified.
+- Automated browser viewport, 200% zoom, keyboard, screen-reader and visual rendering checks have not been run in this environment. These remain required before describing the redesign as visually verified.
