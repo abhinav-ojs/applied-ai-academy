@@ -685,3 +685,93 @@ body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after 
   .home-next-step { align-items: flex-start; flex-direction: column; }
   #view-overview .stats-grid, #view-overview .phase-grid, #view-overview .bottom-grid { grid-template-columns: minmax(0,1fr); }
 }
+/* Responsive width and alignment correction — fluid workspace */\n
+/* Fluid workspace layout — final layout tokens and viewport behaviour */
+:root {
+  --content: 100%;
+  --reading: 70ch;
+}
+.main-area {
+  width: auto;
+  max-width: none;
+  min-width: 0;
+  margin-left: 0;
+  padding-inline: clamp(20px, 3.2vw, 56px);
+}
+body.course-started .main-area {
+  margin-left: 260px;
+  width: calc(100% - 260px);
+}
+.view {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin-inline: 0;
+  padding-block: clamp(30px, 3.2vw, 52px) 40px;
+}
+#view-home, #view-overview {
+  width: 100%;
+  max-width: none;
+}
+#view-home .welcome-row,
+#view-overview .page-intro,
+#view-curriculum .page-intro,
+#view-glossary .page-intro {
+  max-width: none;
+}
+#view-home .welcome-row > div:first-child { max-width: 980px; }
+#view-home .hero-copy { max-width: 64ch; }
+#view-home .landing-details { width: 100%; }
+#view-overview .stats-grid { grid-template-columns: minmax(0,1.25fr) repeat(2,minmax(0,1fr)); }
+#view-overview .phase-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+#view-overview .bottom-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.lesson-layout { grid-template-columns: 205px minmax(0,1fr); }
+.lesson-main { min-width: 0; }
+.lesson-section { max-width: 92ch; }
+.lesson-header > p { max-width: var(--reading); }
+#view-curriculum .curriculum-list { width: 100%; }
+#view-glossary .glossary-grid { width: 100%; }
+.topbar { min-width: 0; }
+.top-nav { min-width: 0; }
+.top-actions { min-width: 0; }
+@media (min-width: 1600px) {
+  .main-area { padding-inline: clamp(48px, 4vw, 76px); }
+  .view { padding-top: 58px; }
+}
+@media (max-width: 1250px) and (min-width: 761px) {
+  .main-area { padding-inline: 26px; }
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding-block: 12px;
+  }
+  .top-brand { margin-right: auto; }
+  .top-nav { position: static; order: 3; width: 100%; justify-content: center; }
+  .top-actions { margin-left: auto; }
+  .sync-status { display: none; }
+}
+@media (max-width: 1050px) and (min-width: 761px) {
+  body.course-started .main-area { margin-left: 260px; width: calc(100% - 260px); }
+  .lesson-layout { grid-template-columns: 170px minmax(0,1fr); gap: 20px; }
+  #view-overview .stats-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #view-overview .stat-progress { grid-column: 1 / -1; }
+  #view-overview .phase-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 760px) {
+  .main-area { width: 100%; margin-left: 0; padding-inline: 18px; }
+  body.course-started .main-area { width: 100%; margin-left: 0; }
+  .view { padding-top: 28px; }
+  .lesson-layout { grid-template-columns: minmax(0,1fr); }
+  .lesson-sidebar { position: static; grid-template-columns: repeat(4,minmax(0,1fr)); align-items: center; }
+  .lesson-sidebar h4 { grid-column: 1 / -1; }
+  #view-overview .stats-grid,
+  #view-overview .phase-grid,
+  #view-overview .bottom-grid { grid-template-columns: minmax(0,1fr); }
+  .page-intro { max-width: none; }
+}
+@media (max-width: 480px) {
+  .main-area { padding-inline: 14px; }
+  .lesson-sidebar { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
