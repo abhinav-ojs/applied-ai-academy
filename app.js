@@ -135,6 +135,7 @@
     const activate=id=>{
       if(!sectionOrder.includes(id)) return;
       state.activeSection[day]=id;
+      save();
       $('.lesson-tab').forEach(t=>{const active=t.dataset.tab===id;t.classList.toggle('active',active);t.setAttribute('aria-pressed',String(active));});
       $('[data-tab-link]').forEach(link=>{const active=link.dataset.tabLink===id;link.classList.toggle('active',active);link.setAttribute('aria-current',active?'step':'false');});
       $('.lesson-section').forEach(section=>section.classList.toggle('active',section.id==='section-'+id));
