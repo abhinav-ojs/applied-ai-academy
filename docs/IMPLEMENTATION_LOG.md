@@ -17,7 +17,7 @@
 - Added a GitHub Pages deployment workflow.
 
 ## Deployment handoff
-The deployment workflow reached `actions/configure-pages` but could not create the Pages site because the connected GitHub integration's workflow token lacks permission to create a Pages site (`Resource not accessible by integration`). In repository Settings → Pages, set **Build and deployment → Source** to **GitHub Actions**. Then rerun the `Deploy academy to GitHub Pages` workflow or push a new commit to `main`.
+The earlier Pages permission failure recorded in the initial implementation log is stale. A later GitHub Pages workflow completed successfully for the Phase 5 portfolio release. Each subsequent change must still be checked against its own Actions run before it is described as deployed. The live site is published at https://abhinav-ojs.github.io/applied-ai-academy/.
 
 ## Pilot boundary and remaining work
 - Day 1 is the only fully authored pilot lesson at this point.
@@ -34,3 +34,14 @@ The deployment workflow reached `actions/configure-pages` but could not create t
 - Confirmed the current GitHub Actions quality workflow checks JavaScript syntax and required site files.
 - Confirmed the Phase 5 portfolio commit's quality checks and GitHub Pages deployment succeeded.
 - Browser-based desktop/mobile and assistive-technology testing remain a manual verification item; automated checks are not represented as a substitute.
+
+
+## Interface refinement and responsive/accessibility pass
+- Added a labelled, keyboard-operable learning-path drawer with an explicit backdrop, expanded state, Escape handling and focus return to the main content after route changes.
+- Improved theme-toggle accessible name/title so it announces the action available in the newly selected theme.
+- Separated destructive learning-data reset from display preferences and clarified exactly which local data is erased; display preferences remain separate.
+- Added consistent visible keyboard focus styling, increased the legibility floor for small technical labels, and added reduced-motion-aware route scrolling.
+- Stabilised desktop/tablet/mobile shell widths and navigation wrapping in the final responsive CSS layer.
+- Corrected route rendering to use collection selectors for all multi-view, navigation and phase-group updates.
+- Curriculum authoring was intentionally not changed in this pass. Day 1 remains the only fully authored lesson; the remaining roadmap is still planned/unpublished.
+- Automated syntax/required-file checks and Pages deployment for the latest commit must pass before release confirmation. Browser viewport and assistive-technology checks remain outstanding and must be performed in a real browser.
