@@ -14,7 +14,7 @@ A beginner-friendly, industry-oriented 90-day learning platform for Applied AI E
 Open `index.html` in a browser, or run `python -m http.server 8000` and visit http://localhost:8000.
 
 ## GitHub Pages
-Settings → Pages → Deploy from a branch → `main` → `/ (root)`.
+A deployment workflow is included at `.github/workflows/deploy.yml`. In repository Settings → Pages, set the build and deployment source to **GitHub Actions**. A push to `main` then publishes the static site; the workflow can also be started manually.
 
 ## Structure
 - `index.html` — academy dashboard
