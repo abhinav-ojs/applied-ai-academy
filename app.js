@@ -241,7 +241,7 @@
   window.addEventListener('hashchange',navigate);
   $('#menu-toggle').addEventListener('click',()=>$('#sidebar').classList.contains('open')?closeSidebar(true):openSidebar());
   $('#sidebar-backdrop').addEventListener('click',()=>closeSidebar(true));
-  $('#sidebar').addEventListener('keydown',e=>{if(e.key==='Tab' && $('#sidebar').classList.contains('open')){const items=Array.from($('#sidebar').querySelectorAll('a,button,summary,[tabindex]:not([tabindex=\"-1\"])')).filter(el=>!el.hasAttribute('disabled'));if(!items.length)return;const first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
+  $('#sidebar').addEventListener('keydown',e=>{if(e.key==='Tab' && $('#sidebar').classList.contains('open')){const items=Array.from($('#sidebar').querySelectorAll('a,button,summary,[tabindex]:not([tabindex=\"-1\"])')).filter(el=>!el.hasAttribute('disabled')&&el.offsetParent!==null);if(!items.length)return;const first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
   $('#reset-progress').addEventListener('click',()=>{if(confirm('Reset all learning progress saved in this browser? This cannot be undone. Your display preferences will be kept.')){state.completed=[];state.visited=[];state.activityDates=[];state.sectionDone={};state.demonstrated=[];state.demonstrationEvidence={};state.quizResults={};state.activeSection={};state.portfolioProjects=[];state.lastDay=1;save();navigate();toast('Progress reset');}});
 
   const PREF_KEY='aaea-display-prefs-v1';
