@@ -1048,3 +1048,39 @@ body.compact-mode .view{padding-top:28px}
   }
   body.course-started .menu-toggle { display: inline-grid !important; }
 }
+
+/* Phase 3 — Overview and Curriculum information hierarchy */
+.competency-strip { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin:18px 0 42px; }
+.competency-strip article { display:grid; gap:8px; min-width:0; padding:18px 20px; border:1px solid var(--line); border-radius:var(--radius-md); background:var(--surface); }
+.competency-strip article > span { color:var(--subtle); font:10px 'DM Mono',monospace; letter-spacing:.09em; }
+.competency-strip article > strong { font-size:28px; line-height:1; letter-spacing:-.04em; }
+.competency-strip article > small { color:var(--muted); font-size:12px; line-height:1.5; }
+.phase-availability { display:flex; align-items:center; gap:12px; padding:0 22px 12px; color:var(--muted); font-size:12px; }
+.availability-badge { display:inline-flex; align-items:center; width:max-content; padding:4px 7px; border:1px solid var(--line); border-radius:6px; color:var(--muted); font:9px 'DM Mono',monospace; letter-spacing:.06em; white-space:nowrap; }
+.availability-badge.published { border-color:color-mix(in srgb,var(--cyan) 45%,var(--line)); color:var(--cyan); }
+.availability-badge.in-development { border-color:color-mix(in srgb,var(--violet) 45%,var(--line)); color:var(--violet); }
+.availability-badge.planned { color:var(--subtle); }
+.lesson-row { min-width:0; }
+.lesson-row-copy { display:block; min-width:0; }
+.lesson-row-copy strong { display:block; }
+.lesson-row .availability-badge { margin-left:auto; }
+.lesson-row.coming-soon { cursor:default; }
+.lesson-row.coming-soon:hover { background:transparent; }
+.competency-proof { display:flex; align-items:center; justify-content:space-between; gap:24px; margin-top:24px; padding:22px; border:1px solid var(--line); border-radius:var(--radius-md); background:var(--surface); }
+.competency-proof > div { min-width:0; }
+.competency-proof strong { display:block; margin:8px 0; font-size:16px; }
+.competency-proof p { margin:0; color:var(--muted); font-size:14px; line-height:1.65; }
+.competency-proof small { display:block; margin-top:8px; color:var(--subtle); font-size:12px; line-height:1.5; }
+.competency-proof button:disabled { opacity:.7; cursor:default; }
+@media(max-width:900px) { .competency-strip { grid-template-columns:1fr; } }
+@media(max-width:760px) {
+  .phase-availability { align-items:flex-start; flex-direction:column; gap:6px; padding:0 16px 12px; }
+  .lesson-row { grid-template-columns:52px minmax(0,1fr) auto 16px; gap:7px; }
+  .lesson-row .availability-badge { font-size:8px; }
+  .competency-proof { align-items:flex-start; flex-direction:column; }
+}
+@media(max-width:480px) {
+  .lesson-row { grid-template-columns:46px minmax(0,1fr) 14px; }
+  .lesson-row .availability-badge { grid-column:2; grid-row:2; margin-left:0; }
+  .lesson-row .lesson-state { grid-column:3; grid-row:1; }
+}
