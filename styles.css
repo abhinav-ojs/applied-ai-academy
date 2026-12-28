@@ -276,46 +276,65 @@ body.large-text{font-size:18px}body.large-text .lesson-section p,body.large-text
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 
-/* Responsive fit + restrained amber contrast refinement */
+/* Final responsive sidebar and restrained accent refinement */
 :root {
   --accent: #f2c879;
-  --accent-soft: rgba(242, 200, 121, .13);
-  --accent-line: rgba(242, 200, 121, .42);
+  --accent-soft: rgba(242, 200, 121, .08);
+  --accent-line: rgba(242, 200, 121, .24);
   --orange: #f2c879;
 }
 :root[data-theme="light"] {
   --accent: #a66c22;
-  --accent-soft: rgba(166, 108, 34, .10);
-  --accent-line: rgba(166, 108, 34, .34);
+  --accent-soft: rgba(166, 108, 34, .07);
+  --accent-line: rgba(166, 108, 34, .20);
   --orange: #a66c22;
 }
+
+/* Keep amber to small, intentional highlights. */
+.eyebrow, .outcome-index, .panel-kicker, .preview-top,
+.hero-visual-top, .hero-visual-foot { color: var(--accent); }
+.eyebrow-dot, .hero-live-dot, .preview-top i { background: var(--accent); }
+.journey-card:hover, .outcome-card:hover { border-color: var(--accent-line); }
+.journey-card:focus-visible, .outcome-card:focus-visible { outline-color: var(--accent); }
+.detail-pills span, .outcome-tag { background: transparent; border-color: var(--line); }
+.landing-details em, .build-copy h2 em, .finish-section h2 em,
+.home-section-heading h2 em, .page-intro h1 em { color: var(--mint); }
+.stat-icon.orange, .outcome-icon.orange { color: var(--accent); background: var(--accent-soft); }
+.settings-title { color: var(--subtle); }
+
+/* Sidebar phase labels: title and day range must stack, never collide. */
+.side-phase-group { min-width: 0; }
+.side-phase-group > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  padding: 11px 10px;
+  border-radius: 9px;
+  cursor: pointer;
+  list-style: none;
+}
+.side-phase-group > summary::-webkit-details-marker { display: none; }
+.side-phase-copy { display: grid; min-width: 0; gap: 4px; }
+.side-phase-copy strong { display: block; font-size: 12px; line-height: 1.45; overflow-wrap: anywhere; }
+.side-phase-copy small { display: block; margin: 0; color: var(--subtle); font: 10px 'DM Mono', monospace; letter-spacing: .04em; line-height: 1.4; }
+.side-phase-chevron { flex: none; color: var(--subtle); transition: transform .2s ease; }
+.side-phase-group[open] > summary .side-phase-chevron { transform: rotate(45deg); }
+.side-phase-group[open] > summary, .side-phase-group > summary:hover { background: var(--surface-soft); }
+.side-phase-group[open] > summary .side-phase-copy strong { color: var(--text); }
+.side-phase-lessons { padding: 2px 0 8px 8px; }
+.side-phase-note { margin: 5px 10px 10px; color: var(--muted); font-size: 10px; line-height: 1.5; }
+
+/* Sidebar and content fit on small desktop screens. */
 html, body { max-width: 100%; overflow-x: clip; }
 .app-shell, .main-area, .view { min-width: 0; }
 .main-area { width: calc(100% - 272px); max-width: none; margin-left: 272px; padding-inline: clamp(18px, 2.4vw, 38px); }
 .view { width: 100%; max-width: 1480px; margin-inline: auto; }
-.topbar { min-width: 0; }
-.top-nav { min-width: 0; }
+.topbar, .top-nav { min-width: 0; }
 .top-nav-link { white-space: nowrap; }
 .top-actions { min-width: max-content; }
-.button-primary { background: var(--mint); }
-.eyebrow, .outcome-index, .panel-kicker, .preview-top, .hero-visual-top,
-.hero-visual-foot, .journey-card > span { color: var(--accent); }
-.eyebrow-dot, .hero-live-dot, .preview-top i { background: var(--accent); }
-.hero-proof b, .journey-card > b { color: var(--accent); }
-.journey-card:hover, .outcome-card:hover { border-color: var(--accent-line); }
-.journey-card:focus-visible, .outcome-card:focus-visible { outline-color: var(--accent); }
-.detail-pills span, .outcome-tag { background: var(--accent-soft); border-color: var(--accent-line); }
-.landing-details em, .build-copy h2 em, .finish-section h2 em,
-.home-section-heading h2 em, .page-intro h1 em { color: var(--accent); }
-.progress-track i { background: var(--mint); }
-.stat-icon.orange, .outcome-icon.orange { color: var(--accent); background: var(--accent-soft); }
-.settings-title { color: var(--accent); }
-:root[data-theme="light"] .landing-details em,
-:root[data-theme="light"] .build-copy h2 em,
-:root[data-theme="light"] .finish-section h2 em,
-:root[data-theme="light"] .home-section-heading h2 em,
-:root[data-theme="light"] .page-intro h1 em { color: var(--accent); }
-
 @media (min-width: 821px) and (max-width: 1180px) {
   .main-area { width: calc(100% - 240px); margin-left: 240px; padding-inline: 20px; }
   .topbar { display: flex; flex-wrap: wrap; min-height: 0; padding: 12px 0 8px; gap: 8px 12px; }
@@ -332,8 +351,7 @@ html, body { max-width: 100%; overflow-x: clip; }
 }
 @media (max-width: 820px) {
   .main-area { width: 100%; margin-left: 0; padding-inline: clamp(14px, 4vw, 22px); }
-  .topbar { max-width: 100%; }
-  .top-nav { max-width: 100%; }
+  .topbar, .top-nav { max-width: 100%; }
   .welcome-row, .landing-details, .build-section, .finish-section,
   .outcome-grid, .journey-grid, .phase-grid, .stats-grid, .bottom-grid,
   .glossary-grid { min-width: 0; }
