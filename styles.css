@@ -309,3 +309,36 @@ body.course-started .menu-toggle { display: none; }
   .phase-days { font-size: 10px; }
   .phase-expand-icon { width: 31px; height: 31px; }
 }
+
+
+/* Accessibility correction: course navigation is hidden until a lesson is opened. */
+.app-shell > #sidebar { display: none !important; }
+body.course-started .app-shell > #sidebar { display: flex !important; }
+body.course-started .app-shell > .main-area { margin-left: 260px; }
+.side-phases { gap: 8px; }
+.side-phase-group { border-bottom: 1px solid var(--line); padding: 3px 0 8px; }
+.side-phase-group > summary { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 9px; cursor:pointer; list-style:none; border-radius:9px; color:var(--text); }
+.side-phase-group > summary::-webkit-details-marker { display:none; }
+.side-phase-group > summary::marker { content:""; }
+.side-phase-group > summary:hover, .side-phase-group.active > summary { background:var(--surface-soft); }
+.side-phase-copy { display:grid; gap:5px; min-width:0; }
+.side-phase-copy strong { font-size:16px; line-height:1.4; font-weight:700; }
+.side-phase-copy small { color:var(--muted); font:13px/1.4 'DM Mono',monospace; }
+.side-phase-chevron { display:grid; place-items:center; width:30px; height:30px; flex:none; border:1px solid var(--line); border-radius:50%; color:var(--mint); font-size:20px; transition:transform .18s ease; }
+.side-phase-group[open] .side-phase-chevron { transform:rotate(45deg); }
+.side-phase-lessons { display:grid; gap:3px; padding:4px 0 5px 9px; }
+.side-lesson { display:grid; grid-template-columns:55px minmax(0,1fr) 16px; align-items:start; gap:7px; padding:9px 7px; border-radius:7px; color:var(--muted); }
+.side-lesson:hover { background:var(--surface-raised); color:var(--text); }
+.side-lesson > span:first-child { color:var(--mint); font:12px/1.5 'DM Mono',monospace; }
+.side-lesson strong { font-size:14px; line-height:1.45; font-weight:600; }
+.side-lesson-state { color:var(--mint); font-size:15px; }
+.side-phase-note { margin:5px 8px 8px; color:var(--muted); font-size:14px; line-height:1.55; }
+.side-label { font-size:13px; letter-spacing:.1em; }
+.brand-copy strong { font-size:14px; }
+.brand-copy small { font-size:11px; }
+@media (max-width:760px) {
+  body.course-started .app-shell > #sidebar { display:flex !important; transform:translateX(-105%); }
+  body.course-started .app-shell > #sidebar.open { transform:translateX(0); }
+  body.course-started .app-shell > .main-area { margin-left:0; }
+  body.course-started .menu-toggle { display:inline-grid; }
+}
