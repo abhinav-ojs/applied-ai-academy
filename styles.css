@@ -436,3 +436,21 @@ body.course-started .app-shell > .main-area { margin-left: 260px; }
   .landing-details { grid-template-columns: minmax(0, 1fr); }
   .learning-loop { display: flex; }
 }
+
+/* Header alignment: brand left, navigation centered, actions right */
+@media (min-width: 761px) {
+  .topbar { position: sticky; }
+  .top-brand { margin-right: 0; }
+  .top-nav {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    z-index: 1;
+  }
+  .top-actions {
+    margin-left: auto;
+    flex: none;
+  }
+}
