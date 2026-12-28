@@ -4,17 +4,34 @@
   const state = loadState();
   state.sectionDone = state.sectionDone || {};
   state.demonstrated = state.demonstrated || [];
+  state.demonstrationEvidence = state.demonstrationEvidence || {};
+  state.quizResults = state.quizResults || {};
+  state.activeSection = state.activeSection || {};
   state.activityDates = state.activityDates || [];
   const $ = (s, root=document) => root.querySelector(s);
   const $$ = (s, root=document) => Array.from(root.querySelectorAll(s));
   const esc = value => String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\"/g,'&quot;');
+  const sectionOrder = ['concept','application','exercises','quiz'];
+  const sectionLabels = {concept:'Concept',application:'Application',exercises:'Exercises',quiz:'Quiz'};
   function loadState() { try { return JSON.parse(localStorage.getItem(KEY)) || {completed:[], lastDay:1, visited:[], activityDates:[], sectionDone:{}}; } catch (_) { return {completed:[],lastDay:1,visited:[],activityDates:[],sectionDone:{}}; } }
   function save() { localStorage.setItem(KEY, JSON.stringify(state)); renderProgress(); }
   function allLessons() { return ACADEMY.phases.flatMap(p => p.lessons || []); }
   function getLesson(day) { return allLessons().find(l => l.day === Number(day)); }
   function getPhase(day) { return ACADEMY.phases.find(p => day >= p.start && day <= p.end) || ACADEMY.phases[0]; }
   function sectionKey(day, id) { return String(day) + '-' + id; }
-  function updateSectionProgress(day) { const ids=tabs.map(t=>t[0]); const done=ids.filter(id=>state.sectionDone[sectionKey(day,id)]).length; Array.from(document.querySelectorAll('.lesson-tab')).forEach(t=>{const label=t.dataset.tab.toUpperCase();t.textContent=label+(state.sectionDone[sectionKey(day,t.dataset.tab)]?' ✓':'');}); Array.from(document.querySelectorAll('.section-complete')).forEach(b=>{const complete=!!state.sectionDone[sectionKey(day,b.dataset.completeSection)];b.textContent=complete?'✓ Section completed':'Mark section complete';b.classList.toggle('completed',complete);}); const button=$('#mark-complete'); if(button){button.disabled=done!==ids.length&&!state.completed.includes(day);button.textContent=state.completed.includes(day)?'✓ Lesson completed':done===ids.length?'Mark lesson complete →':'Complete all 4 sections first';button.classList.toggle('completed',state.completed.includes(day));} const indicator=$('#section-progress'); if(indicator) indicator.innerHTML=ids.map(id=>'<span class="'+(state.sectionDone[sectionKey(day,id)]?'done':'')+'">'+id+'</span>').join('')+'<small>'+done+' / 4 sections complete</small>'; }
+  function updateSectionProgress(day) {
+    const ids=sectionOrder;
+    const done=ids.filter(id=>state.sectionDone[sectionKey(day,id)]).length;
+    $$('.lesson-tab').forEach(t=>{const id=t.dataset.tab;const complete=!!state.sectionDone[sectionKey(day,id)];t.textContent=sectionLabels[id].toUpperCase()+(complete?' ✓':'');});
+    $$('.lesson-side-link').forEach(link=>{const complete=!!state.sectionDone[sectionKey(day,link.dataset.tabLink)];const status=$('.rail-status',link);if(status)status.textContent=complete?'✓':'';});
+    $$('.section-complete').forEach(button=>{const complete=!!state.sectionDone[sectionKey(day,button.dataset.completeSection)];button.textContent=complete?'✓ Section completed':'Mark section complete';button.classList.toggle('completed',complete);});
+    const button=$('#mark-complete');
+    if(button){button.disabled=done!==ids.length&&!state.completed.includes(day);button.textContent=state.completed.includes(day)?'✓ Lesson completed':done===ids.length?'Mark lesson complete →':'Complete all 4 sections first';button.classList.toggle('completed',state.completed.includes(day));}
+    const indicator=$('#section-progress');
+    if(indicator)indicator.innerHTML=ids.map(id=>'<span class="'+(state.sectionDone[sectionKey(day,id)]?'done':'')+'">'+sectionLabels[id]+'</span>').join('')+'<small>'+done+' / 4 sections complete</small>';
+    const fill=$('#rail-progress-fill');if(fill)fill.style.width=(done/4*100)+'%';
+    const label=$('#rail-progress-label');if(label)label.textContent=done+' of 4 sections complete';
+  }
   function toast(message) { const el=$('#toast'); el.textContent=message; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 1900); }
   function currentStreak() { const dates=Array.from(new Set(state.activityDates || [])).sort().reverse(); if (!dates.length) return 0; const today=new Date(); const fmt=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); const yesterday=new Date(today); yesterday.setDate(today.getDate()-1); let cursor=dates.includes(fmt(today))?today:yesterday; if (!dates.includes(fmt(cursor))) return 0; let count=0; while (dates.includes(fmt(cursor))) { count++; cursor.setDate(cursor.getDate()-1); } return count; }
   function navigate() { const hash=location.hash || '#home'; const match=hash.match(/^#lesson\/day-(\d+)/); let route='home'; if (match) { route='lesson'; renderLesson(Number(match[1])); } else if (hash==='#overview') { route='overview'; } else if (hash==='#curriculum') { route='curriculum'; renderCurriculum(); } else if (hash==='#glossary') { route='glossary'; renderGlossary(); } $$('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+route)); document.body.classList.toggle('course-started',route==='lesson'); $$('.top-nav-link').forEach(a=>{const active=a.dataset.route===route;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}); const crumb=$('#crumb-current');if(crumb)crumb.textContent=route==='lesson'?'LESSON':route.toUpperCase(); $$('.side-phase-group').forEach(group=>{const active=route==='lesson' && Number(group.dataset.phase)===getPhase(state.lastDay).id;group.classList.toggle('active',active);if(active)group.open=true;}); $('#sidebar').classList.remove('open'); window.scrollTo({top:0,behavior:'smooth'}); }
@@ -95,29 +112,95 @@
   function renderApplication(l) { if (!l.application) return '<h2>Guided implementation</h2><p>Practical implementation will be released with this lesson.</p>'; const a=l.application; return '<div class="eyebrow">FROM CONCEPT TO WORKING SOFTWARE</div><h2>Build it step by step</h2><div class="callout"><strong>PRACTICAL OBJECTIVE</strong><p>'+esc(a.scenario)+'</p></div><h3>Tools and setup</h3><ol>'+a.setup.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>'+a.steps.map((item,i)=>'<h3>Stage '+(i+1)+': '+esc(item[0])+'</h3><p>'+esc(item[1])+'</p>').join('')+'<div class="code-block"><div class="code-head"><span>hello.py · PYTHON</span><button class="copy-code">Copy code</button></div><pre><code>'+esc(a.code)+'</code></pre></div><h3>Expected output</h3><div class="code-block"><div class="code-head"><span>TERMINAL OUTPUT</span></div><pre>'+esc(a.output)+'</pre></div><h3>Why this works</h3><p>'+esc(a.explanation)+'</p><h3>Save your work with Git</h3><div class="code-block"><div class="code-head"><span>TERMINAL · COMMANDS</span><button class="copy-code">Copy commands</button></div><pre><code>'+esc(a.commands)+'</code></pre></div><h3>Experiment and observe</h3><ul>'+a.experiments.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><div class="callout"><strong>THREE-STAGE PRACTICE</strong><p>1. Follow the steps. 2. Explain what each line does. 3. Modify the program without looking at the original.</p></div>'; }
   function renderExercises(l) { if (!l.exercises) return '<h2>Exercises</h2><p>Exercises are being prepared.</p>'; return '<div class="eyebrow">PRACTISE INDEPENDENTLY</div><h2>Progressive exercises</h2><p>Attempt each challenge before opening its hints or reference solution. The goal is to develop reasoning, not to copy code.</p>'+l.exercises.map(e=>'<article class="exercise-card"><div class="level">'+esc(e.level)+'</div><h3>'+esc(e.title)+'</h3><p>'+esc(e.problem)+'</p><h4>Learning objective</h4><p>'+esc(e.objective)+'</p><h4>Requirements</h4><ul>'+e.requirements.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><h4>Expected behaviour</h4><p>'+esc(e.expected)+'</p><button class="details-toggle" data-kind="hint">Show hint</button><div class="details-content"><p>'+esc(e.hint)+'</p></div><button class="details-toggle" data-kind="solution">Reveal reference solution</button><div class="details-content"><div class="code-block"><div class="code-head"><span>REFERENCE SOLUTION</span><button class="copy-code">Copy code</button></div><pre><code>'+esc(e.solution)+'</code></pre></div><p>'+esc(e.explanation)+'</p></div></article>').join(''); }
   function renderQuiz(l) { if (!l.quiz) return '<h2>Knowledge check</h2><p>Quiz is being prepared.</p>'; return '<div class="eyebrow">CHECK YOUR UNDERSTANDING</div><h2>Knowledge check</h2><p>Choose an answer for each question, then check your responses. Read the explanation even when you answer correctly.</p><form id="quiz-form">'+l.quiz.map((q,i)=>'<article class="quiz-card" data-question="'+i+'"><h3>'+(i+1)+'. '+esc(q.q)+'</h3>'+q.options.map((o,j)=>'<label class="quiz-option"><input type="radio" name="q'+i+'" value="'+j+'">'+esc(o)+'</label>').join('')+'<div class="quiz-feedback" role="status" aria-live="polite"></div></article>').join('')+'<div class="quiz-actions"><button class="button button-primary" type="submit">Check answers →</button><span class="quiz-score" id="quiz-score"></span></div></form>'; }
-  function renderLesson(day) { const l=getLesson(day); if (!l || lessonAvailability(l)!=='published') { $('#lesson-content').innerHTML='<div class="page-intro"><div class="eyebrow">LESSON NOT AVAILABLE</div><h1>This lesson is <em>not published yet.</em></h1><p>Only published lessons can be opened. This lesson is in development or planned. Visit the curriculum to see its current status.</p><a class="button button-primary" href="#curriculum">Back to curriculum →</a></div>'; return; } state.lastDay=day; if (!state.visited.includes(day)) state.visited.push(day); save(); const p=getPhase(day); $('#lesson-content').innerHTML='<div class="lesson-layout"><aside class="lesson-sidebar"><h4>IN THIS LESSON</h4>'+tabs.map(pair=>'<a class="lesson-side-link" href="#'+pair[0]+'" data-tab-link="'+pair[0]+'">'+pair[1]+'</a>').join('')+'</aside><div class="lesson-main"><header class="lesson-header"><div class="lesson-meta">PHASE 0'+p.id+' · DAY '+String(day).padStart(2,'0')+' / '+p.days+'</div><h1>'+esc(l.title)+'</h1><p>'+esc(l.subtitle)+'</p><div class="lesson-badges"><span>'+esc(l.level)+'</span><span>◷ '+esc(l.duration)+'</span><span>4 learning sections</span></div><div class="section-progress" id="section-progress"></div></header><nav class="lesson-tabs" aria-label="Lesson sections">'+tabs.map((pair,i)=>'<button class="lesson-tab '+(i===0?'active':'')+'" data-tab="'+pair[0]+'">'+pair[1]+'</button>').join('')+'</nav><section class="lesson-section active" id="section-concept">'+renderConcept(l)+'<button class="section-complete" data-complete-section="concept">Mark section complete</button></section><section class="lesson-section" id="section-application">'+renderApplication(l)+'<button class="section-complete" data-complete-section="application">Mark section complete</button></section><section class="lesson-section" id="section-exercises">'+renderExercises(l)+'<button class="section-complete" data-complete-section="exercises">Mark section complete</button></section><section class="lesson-section" id="section-quiz">'+renderQuiz(l)+'<button class="section-complete" data-complete-section="quiz">Mark section complete</button></section><div class="competency-proof"><div><div class="panel-kicker">COMPETENCY EVIDENCE</div><strong>Studying is not the same as demonstrating.</strong><p>'+esc(l.competency || "Independently apply the lesson skills in a working task.")+'</p><small>Mark this only after you can complete the task independently and explain your decisions.</small></div><button class="button button-dark" id="mark-demonstrated" '+(state.demonstrated.includes(day)||!state.completed.includes(day)?'disabled':'')+'>'+(state.demonstrated.includes(day)?'✓ Competency demonstrated':state.completed.includes(day)?'Record demonstrated skill':'Complete the lesson first')+'</button></div><div class="lesson-nav"><a href="'+(day>1&&getLesson(day-1)?'#lesson/day-'+(day-1):'#curriculum')+'"><span>PREVIOUS</span>← '+(day>1&&getLesson(day-1)?'Previous lesson':'Curriculum')+'</a><button class="complete-button '+(state.completed.includes(day)?'completed':'')+'" id="mark-complete">'+(state.completed.includes(day)?'✓ Lesson completed':'Mark lesson complete →')+'</button><a href="'+(getLesson(day+1)?'#lesson/day-'+(day+1):'#curriculum')+'" style="text-align:right"><span>NEXT</span>'+(getLesson(day+1)?'Next lesson →':'Phase overview →')+'</a></div></div></div>'; wireLesson(day); updateSectionProgress(day); }
+  function renderLesson(day) {
+    const l=getLesson(day);
+    if (!l || lessonAvailability(l)!=='published') {
+      $('#lesson-content').innerHTML='<div class="page-intro"><div class="eyebrow">LESSON NOT AVAILABLE</div><h1>This lesson is <em>not published yet.</em></h1><p>Only published lessons can be opened. This lesson is in development or planned. Visit the curriculum to see its current status.</p><a class="button button-primary" href="#curriculum">Back to curriculum →</a></div>';
+      return;
+    }
+    state.lastDay=day;
+    if (!state.visited.includes(day)) state.visited.push(day);
+    save();
+    const p=getPhase(day);
+    const active=sectionOrder.includes(state.activeSection[day])?state.activeSection[day]:'concept';
+    const done=sectionOrder.filter(id=>state.sectionDone[sectionKey(day,id)]).length;
+    const quiz=state.quizResults[String(day)];
+    const evidence=state.demonstrationEvidence[String(day)]||'';
+    const nav=sectionOrder.map((id,i)=>'<a class="lesson-side-link '+(active===id?'active':'')+'" href="#'+id+'" data-tab-link="'+id+'" aria-current="'+(active===id?'step':'false')+'"><span class="rail-step">'+String(i+1).padStart(2,'0')+'</span><span>'+sectionLabels[id]+'</span><span class="rail-status">'+(state.sectionDone[sectionKey(day,id)]?'✓':'')+'</span></a>').join('');
+    $('#lesson-content').innerHTML='<div class="lesson-layout"><aside class="lesson-sidebar"><div class="lesson-rail-kicker">LEARNING STUDIO</div><div class="lesson-rail-title">Day '+String(day).padStart(2,'0')+'</div><div class="lesson-rail-progress"><span id="rail-progress-fill" style="width:'+(done/4*100)+'%"></span></div><small class="lesson-rail-count" id="rail-progress-label">'+done+' of 4 sections complete</small><h4>LESSON MAP</h4>'+nav+'<div class="lesson-rail-note"><strong>Learning rhythm</strong><span>Understand → Apply → Practise → Validate</span></div></aside><div class="lesson-main"><header class="lesson-header"><div class="lesson-meta">PHASE 0'+p.id+' · DAY '+String(day).padStart(2,'0')+' / '+p.days+'</div><h1>'+esc(l.title)+'</h1><p>'+esc(l.subtitle)+'</p><div class="lesson-badges"><span>'+esc(l.level)+'</span><span>◷ '+esc(l.duration)+'</span><span>4 learning sections</span></div><div class="section-progress" id="section-progress"></div></header><nav class="lesson-tabs" aria-label="Lesson sections">'+sectionOrder.map((id,i)=>'<button class="lesson-tab '+(active===id?'active':'')+'" data-tab="'+id+'" aria-pressed="'+(active===id?'true':'false')+'">'+sectionLabels[id].toUpperCase()+'</button>').join('')+'</nav><section class="lesson-section '+(active==='concept'?'active':'')+'" id="section-concept">'+renderConcept(l)+'<div class="section-actions"><button class="section-complete" data-complete-section="concept">Mark section complete</button><button class="section-next" data-next-section="application">Continue to application →</button></div></section><section class="lesson-section '+(active==='application'?'active':'')+'" id="section-application">'+renderApplication(l)+'<div class="section-actions"><button class="section-complete" data-complete-section="application">Mark section complete</button><button class="section-next" data-next-section="exercises">Continue to exercises →</button></div></section><section class="lesson-section '+(active==='exercises'?'active':'')+'" id="section-exercises">'+renderExercises(l)+'<div class="section-actions"><button class="section-complete" data-complete-section="exercises">Mark section complete</button><button class="section-next" data-next-section="quiz">Continue to knowledge check →</button></div></section><section class="lesson-section '+(active==='quiz'?'active':'')+'" id="section-quiz">'+renderQuiz(l)+'<div class="section-actions"><button class="section-complete" data-complete-section="quiz">Mark section complete</button><button class="section-next" data-next-section="concept">Back to concept ↑</button></div></section><div class="competency-proof"><div><div class="panel-kicker">COMPETENCY EVIDENCE</div><strong>Studying is not the same as demonstrating.</strong><p>'+esc(l.competency || "Independently apply the lesson skills in a working task.")+'</p><small>Describe what you built, what you tested and what you can now do independently. Save at least 20 characters of evidence.</small><label class="evidence-label" for="competency-evidence">Your evidence</label><textarea id="competency-evidence" rows="3" placeholder="Example: I created..., tested..., and resolved...">'+esc(evidence)+'</textarea></div><button class="button button-dark" id="mark-demonstrated" '+(state.demonstrated.includes(day)||!state.completed.includes(day)?'disabled':'')+'>'+(state.demonstrated.includes(day)?'✓ Competency demonstrated':state.completed.includes(day)?'Record demonstrated skill':'Complete the lesson first')+'</button></div><div class="lesson-nav"><a href="'+(day>1&&getLesson(day-1)&&lessonAvailability(getLesson(day-1))==='published'?'#lesson/day-'+(day-1):'#curriculum')+'"><span>PREVIOUS</span>← '+(day>1&&getLesson(day-1)&&lessonAvailability(getLesson(day-1))==='published'?'Previous lesson':'Curriculum')+'</a><button class="complete-button '+(state.completed.includes(day)?'completed':'')+'" id="mark-complete">'+(state.completed.includes(day)?'✓ Lesson completed':'Mark lesson complete →')+'</button><a href="'+(getLesson(day+1)&&lessonAvailability(getLesson(day+1))==='published'?'#lesson/day-'+(day+1):'#curriculum')+'" style="text-align:right"><span>NEXT</span>'+(getLesson(day+1)&&lessonAvailability(getLesson(day+1))==='published'?'Next lesson →':'Phase overview →')+'</a></div></div></div>';
+    wireLesson(day);
+    updateSectionProgress(day);
+  }
   function wireLesson(day) {
-    const activate=id=>{$('.lesson-tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===id));$('[data-tab-link]').forEach(a=>a.classList.toggle('active',a.dataset.tabLink===id));$('.lesson-section').forEach(s=>s.classList.toggle('active',s.id==='section-'+id));};
+    const activate=id=>{
+      if(!sectionOrder.includes(id)) return;
+      state.activeSection[day]=id;
+      $('.lesson-tab').forEach(t=>{const active=t.dataset.tab===id;t.classList.toggle('active',active);t.setAttribute('aria-pressed',String(active));});
+      $('[data-tab-link]').forEach(link=>{const active=link.dataset.tabLink===id;link.classList.toggle('active',active);link.setAttribute('aria-current',active?'step':'false');});
+      $('.lesson-section').forEach(section=>section.classList.toggle('active',section.id==='section-'+id));
+    };
     $('.lesson-tab').forEach(t=>t.addEventListener('click',()=>activate(t.dataset.tab)));
-    $('[data-tab-link]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();activate(a.dataset.tabLink);}));
-    $('.details-toggle').forEach(b=>b.addEventListener('click',()=>{const c=b.nextElementSibling;c.classList.toggle('open');b.textContent=c.classList.contains('open')?(b.dataset.kind==='hint'?'Hide hint':'Hide solution'):(b.dataset.kind==='hint'?'Show hint':'Reveal reference solution');}));
-    $('.copy-code').forEach(b=>b.addEventListener('click',async()=>{const text=b.closest('.code-block').querySelector('code,pre')?.innerText||'';try{await navigator.clipboard.writeText(text);toast('Copied to clipboard');}catch(_){toast('Clipboard access unavailable');}}));
+    $('[data-tab-link]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();activate(link.dataset.tabLink);}));
+    $$('[data-next-section]').forEach(button=>button.addEventListener('click',()=>{activate(button.dataset.nextSection);$('.lesson-tabs').scrollIntoView({behavior:prefs.reduceMotion?'auto':'smooth',block:'start'});}));
+    $('.details-toggle').forEach(b=>b.addEventListener('click',()=>{const content=b.nextElementSibling;content.classList.toggle('open');b.textContent=content.classList.contains('open')?(b.dataset.kind==='hint'?'Hide hint':'Hide solution'):(b.dataset.kind==='hint'?'Show hint':'Reveal solution');}));
+    $('.copy-code').forEach(b=>b.addEventListener('click',async()=>{const code=b.closest('.code-block').querySelector('code,pre')?.innerText||'';try{await navigator.clipboard.writeText(code);toast('Copied to clipboard');}catch(_){toast('Clipboard access unavailable');}}));
     $$('.section-complete').forEach(b=>b.addEventListener('click',()=>{state.sectionDone[sectionKey(day,b.dataset.completeSection)]=true;save();updateSectionProgress(day);toast('Section progress saved');}));
-    const form=$('#quiz-form'); if(form) form.addEventListener('submit',e=>{e.preventDefault();let score=0;getLesson(day).quiz.forEach((q,i)=>{const chosen=form.querySelector('input[name="q'+i+'"]:checked');const card=form.querySelector('[data-question="'+i+'"]');const box=$('.quiz-feedback',card);const correct=!!chosen&&Number(chosen.value)===q.answer;if(correct)score++;box.className='quiz-feedback show '+(correct?'correct':'incorrect');box.textContent=(correct?'Correct. ':'Not quite. ')+q.why;});$('#quiz-score').textContent=score+' / '+getLesson(day).quiz.length+' correct';});
-    $('#mark-complete').addEventListener('click',()=>{if(tabs.some(t=>!state.sectionDone[sectionKey(day,t[0])] )){toast('Complete all four sections first');return;} if(!state.completed.includes(day))state.completed.push(day);state.completed.sort((a,b)=>a-b);const now=new Date();const today=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');state.activityDates=state.activityDates||[];if(!state.activityDates.includes(today))state.activityDates.push(today);save();updateSectionProgress(day);$('#mark-complete').textContent='✓ Lesson completed';$('#mark-complete').classList.add('completed');const proof=$('#mark-demonstrated');if(proof){proof.disabled=false;proof.textContent='Record demonstrated skill';}toast('Lesson marked complete');});
+    const form=$('#quiz-form');
+    if(form) form.addEventListener('submit',e=>{
+      e.preventDefault();
+      let score=0;
+      getLesson(day).quiz.forEach((q,i)=>{
+        const chosen=form.querySelector('input[name="q'+i+'"]:checked');
+        const card=form.querySelector('[data-question="'+i+'"]');
+        const box=$('.quiz-feedback',card);
+        const correct=!!chosen&&Number(chosen.value)===q.answer;
+        if(correct) score++;
+        box.className='quiz-feedback show '+(correct?'correct':'incorrect');
+        box.textContent=(correct?'Correct. ':'Not quite. ')+q.why;
+      });
+      const total=getLesson(day).quiz.length;
+      const previous=state.quizResults[String(day)];
+      const best=Math.max(previous?.best||0,score);
+      state.quizResults[String(day)]={latest:score,best,total,attempts:(previous?.attempts||0)+1};
+      save();
+      $('#quiz-score').textContent=score+' / '+total+' correct · best '+best+'/'+total;
+      toast('Quiz result saved');
+    });
+    const existing=state.quizResults[String(day)];
+    if(existing){const score=$('#quiz-score');if(score)score.textContent='Last attempt '+existing.latest+'/'+existing.total+' · best '+existing.best+'/'+existing.total+' · '+existing.attempts+' attempts';}
+    $('#mark-complete').addEventListener('click',()=>{
+      if(sectionOrder.some(id=>!state.sectionDone[sectionKey(day,id)])){toast('Complete all four sections first');return;}
+      if(!state.completed.includes(day))state.completed.push(day);
+      state.completed.sort((x,y)=>x-y);
+      const now=new Date();
+      const today=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+      state.activityDates=state.activityDates||[];
+      if(!state.activityDates.includes(today))state.activityDates.push(today);
+      save();
+      updateSectionProgress(day);
+      $('#mark-complete').textContent='✓ Lesson completed';
+      $('#mark-complete').classList.add('completed');
+      const proof=$('#mark-demonstrated');
+      if(proof){proof.disabled=false;proof.textContent='Record demonstrated skill';}
+      toast('Lesson marked complete');
+    });
     const demonstratedButton=$('#mark-demonstrated');
     if(demonstratedButton) demonstratedButton.addEventListener('click',()=>{
       if(!state.completed.includes(day)){toast('Complete the lesson before recording competency');return;}
-      if(!state.demonstrated.includes(day)) state.demonstrated.push(day);
+      const evidence=$('#competency-evidence').value.trim();
+      if(evidence.length<20){toast('Add at least 20 characters of competency evidence');$('#competency-evidence').focus();return;}
+      state.demonstrationEvidence[String(day)]=evidence;
+      if(!state.demonstrated.includes(day))state.demonstrated.push(day);
       save();
       demonstratedButton.disabled=true;
       demonstratedButton.textContent='✓ Competency demonstrated';
       toast('Competency evidence recorded');
     });
   }
+
   window.addEventListener('hashchange',navigate);
   $('#menu-toggle').addEventListener('click',()=>$('#sidebar').classList.toggle('open'));
-  $('#reset-progress').addEventListener('click',()=>{if(confirm('Reset all learning progress saved in this browser? This cannot be undone. Your display preferences will be kept.')){state.completed=[];state.visited=[];state.activityDates=[];state.sectionDone={};state.demonstrated=[];state.lastDay=1;save();navigate();toast('Progress reset');}});
+  $('#reset-progress').addEventListener('click',()=>{if(confirm('Reset all learning progress saved in this browser? This cannot be undone. Your display preferences will be kept.')){state.completed=[];state.visited=[];state.activityDates=[];state.sectionDone={};state.demonstrated=[];state.demonstrationEvidence={};state.quizResults={};state.activeSection={};state.lastDay=1;save();navigate();toast('Progress reset');}});
 
   const PREF_KEY='aaea-display-prefs-v1';
   function readPrefs(){try{return Object.assign({theme:'dark',largeText:true,reduceMotion:false,compact:false},JSON.parse(localStorage.getItem(PREF_KEY)||'{}'));}catch(_){return {theme:'dark',largeText:true,reduceMotion:false,compact:false};}}
