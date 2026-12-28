@@ -23,7 +23,7 @@
   function updateSectionProgress(day) {
     const ids=sectionOrder;
     const done=ids.filter(id=>state.sectionDone[sectionKey(day,id)]).length;
-    $$$('.lesson-tab').forEach(t=>{const id=t.dataset.tab;const complete=!!state.sectionDone[sectionKey(day,id)];t.textContent=sectionLabels[id].toUpperCase()+(complete?' ✓':'');});
+    $$('.lesson-tab').forEach(t=>{const id=t.dataset.tab;const complete=!!state.sectionDone[sectionKey(day,id)];t.textContent=sectionLabels[id].toUpperCase()+(complete?' ✓':'');});
     $$('.lesson-side-link').forEach(link=>{const complete=!!state.sectionDone[sectionKey(day,link.dataset.tabLink)];const status=$('.rail-status',link);if(status)status.textContent=complete?'✓':'';});
     $$('.section-complete').forEach(button=>{const complete=!!state.sectionDone[sectionKey(day,button.dataset.completeSection)];button.textContent=complete?'✓ Section completed':'Mark section complete';button.classList.toggle('completed',complete);});
     const button=$('#mark-complete');
