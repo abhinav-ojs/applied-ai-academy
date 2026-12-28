@@ -37,7 +37,32 @@
   function currentStreak() { const dates=Array.from(new Set(state.activityDates || [])).sort().reverse(); if (!dates.length) return 0; const today=new Date(); const fmt=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); const yesterday=new Date(today); yesterday.setDate(today.getDate()-1); let cursor=dates.includes(fmt(today))?today:yesterday; if (!dates.includes(fmt(cursor))) return 0; let count=0; while (dates.includes(fmt(cursor))) { count++; cursor.setDate(cursor.getDate()-1); } return count; }
   function closeSidebar(returnFocus=false) { const sidebar=$('#sidebar'),toggle=$('#menu-toggle'),backdrop=$('#sidebar-backdrop'); sidebar.classList.remove('open'); toggle.setAttribute('aria-expanded','false'); toggle.setAttribute('aria-label','Open learning path'); backdrop.hidden=true; if(returnFocus)toggle.focus(); }
   function openSidebar() { const sidebar=$('#sidebar'),toggle=$('#menu-toggle'),backdrop=$('#sidebar-backdrop'); sidebar.classList.add('open'); toggle.setAttribute('aria-expanded','true'); toggle.setAttribute('aria-label','Close learning path'); backdrop.hidden=false; const first=sidebar.querySelector('a,button,summary,[tabindex]:not([tabindex=\"-1\"])'); if(first)first.focus(); }
-  function navigate() { const hash=location.hash || '#home'; const match=hash.match(/^#lesson\/day-(\d+)/); let route='home'; if (match) { route='lesson'; renderLesson(Number(match[1])); } else if (hash==='#overview') { route='overview'; } else if (hash==='#curriculum') { route='curriculum'; renderCurriculum(); } else if (hash==='#glossary') { route='glossary'; renderGlossary(); } else if (hash==='#portfolio') { route='portfolio'; renderPortfolio(); } $('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+route)); document.body.classList.toggle('course-started',route==='lesson'); $('.top-nav-link').forEach(a=>{const active=a.dataset.route===route;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}); const crumb=$('#crumb-current');if(crumb)crumb.textContent=route==='lesson'?'LESSON':route.toUpperCase(); $('.side-phase-group').forEach(group=>{const active=route==='lesson' && Number(group.dataset.phase)===getPhase(state.lastDay).id;group.classList.toggle('active',active);if(active)group.open=true;}); closeSidebar(false); window.scrollTo({top:0,behavior:prefs.reduceMotion?'auto':'smooth'}); }
+  function navigate() {
+    const focusWasInSidebar=$('#sidebar').contains(document.activeElement);
+    const hash=location.hash || '#home';
+    const match=hash.match(/^#lesson\/day-(\d+)/);
+    let route='home';
+    if (match) { route='lesson'; renderLesson(Number(match[1])); }
+    else if (hash==='#overview') route='overview';
+    else if (hash==='#curriculum') { route='curriculum'; renderCurriculum(); }
+    else if (hash==='#glossary') { route='glossary'; renderGlossary(); }
+    else if (hash==='#portfolio') { route='portfolio'; renderPortfolio(); }
+    $$('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+route));
+    document.body.classList.toggle('course-started',route==='lesson');
+    $$('.top-nav-link').forEach(a=>{
+      const active=a.dataset.route===route;
+      a.classList.toggle('active',active);
+      if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+    });
+    const crumb=$('#crumb-current');if(crumb)crumb.textContent=route==='lesson'?'LESSON':route.toUpperCase();
+    $$('.side-phase-group').forEach(group=>{
+      const active=route==='lesson' && Number(group.dataset.phase)===getPhase(state.lastDay).id;
+      group.classList.toggle('active',active);if(active)group.open=true;
+    });
+    closeSidebar(false);
+    if(focusWasInSidebar)$('#main-content').focus();
+    window.scrollTo({top:0,behavior:prefs.reduceMotion?'auto':'smooth'});
+  }
   function renderSidebar() {
     $('#side-phases').innerHTML=ACADEMY.phases.map(p=>{
       const lessons=p.lessons||[];
