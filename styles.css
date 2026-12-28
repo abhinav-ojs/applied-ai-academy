@@ -1117,3 +1117,21 @@ body.compact-mode .view{padding-top:28px}
   .section-actions { align-items:stretch; flex-direction:column; }
   .section-actions button { width:100%; }
 }
+
+/* Phase 5 — Portfolio and demonstrable engineering evidence */
+.portfolio-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0 38px}
+.portfolio-summary article,.portfolio-evidence,.portfolio-project,.portfolio-form{padding:20px;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--surface)}
+.portfolio-summary article{display:grid;gap:8px}.portfolio-summary span,.portfolio-kicker{color:var(--subtle);font:10px 'DM Mono',monospace;letter-spacing:.08em}
+.portfolio-summary strong{font-size:30px}.portfolio-summary small,.portfolio-evidence p,.portfolio-project p,.portfolio-footnote{color:var(--muted);font-size:13px;line-height:1.7}
+.portfolio-section{margin:38px 0}.portfolio-section h2{margin:8px 0 18px;font-size:clamp(23px,3vw,30px)}
+.portfolio-evidence-list,.portfolio-project-list{display:grid;gap:12px}.portfolio-evidence{display:flex;justify-content:space-between;gap:16px}
+.portfolio-evidence h3,.portfolio-project h3{margin:8px 0}.portfolio-evidence p,.portfolio-project p{white-space:pre-wrap;margin:0}
+.portfolio-project-head,.portfolio-section-head{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.portfolio-project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:18px}.portfolio-project-grid strong{font-size:12px}
+.portfolio-links{display:flex;gap:16px;margin-top:16px;font-size:13px}.portfolio-links a{color:var(--mint)}
+.portfolio-empty{padding:20px;border:1px dashed var(--line);border-radius:var(--radius-md);color:var(--muted);font-size:14px;line-height:1.7}
+.portfolio-form{margin-top:22px}.portfolio-form h3{margin:8px 0 18px}.portfolio-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.portfolio-form label{display:grid;gap:7px;color:var(--muted);font-size:12px;font-weight:750}.portfolio-form .wide{grid-column:1/-1}
+.portfolio-form input,.portfolio-form textarea,.portfolio-form select{width:100%;min-width:0;padding:11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:inherit;font-size:14px}
+.portfolio-form textarea{resize:vertical}.portfolio-delete{border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--muted);padding:7px 10px;cursor:pointer}
+@media(max-width:760px){.portfolio-summary,.portfolio-project-grid,.portfolio-form-grid{grid-template-columns:1fr}.portfolio-form .wide{grid-column:auto}.portfolio-project-head,.portfolio-section-head{align-items:flex-start;flex-direction:column}}
