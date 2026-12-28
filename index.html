@@ -23,50 +23,28 @@
 <button class="sidebar-backdrop" id="sidebar-backdrop" type="button" aria-label="Close learning path" hidden></button>
 <main class="main-area" id="main-content" tabindex="-1">
 <header class="topbar"><button class="icon-button menu-toggle" id="menu-toggle" aria-label="Open learning path" aria-controls="sidebar" aria-expanded="false">☰</button><a class="top-brand" href="#home" aria-label="Applied AI Engineering Academy home"><span class="top-brand-mark">A<span>AI</span></span><span class="top-brand-copy">APPLIED AI <em>ACADEMY</em><small>ENGINEERING, BUILT STEP BY STEP</small></span></a><nav class="top-nav" aria-label="Main navigation"><a class="top-nav-link active" href="#home" data-route="home" aria-current="page">Home</a><a class="top-nav-link" href="#overview" data-route="overview">Overview</a><a class="top-nav-link" href="#curriculum" data-route="curriculum">Curriculum</a><a class="top-nav-link" href="#glossary" data-route="glossary">Glossary</a><a class="top-nav-link" href="#portfolio" data-route="portfolio">Portfolio</a></nav><div class="top-actions"><a class="button button-primary top-start-course" id="top-start-course" href="#lesson/day-1">Start course <span aria-hidden="true">↗</span></a><span class="sync-status"><i></i> Saved locally</span><button class="icon-button" id="theme-toggle" title="Switch to light theme" aria-label="Switch to light theme">☼</button><div class="settings-wrap"><button class="icon-button" id="settings-toggle" aria-expanded="false" aria-controls="settings-menu" aria-label="Settings">⚙</button><div class="settings-menu" id="settings-menu" hidden><div class="settings-title">DISPLAY SETTINGS</div><p class="settings-note">These preferences are saved on this device. Learning progress is stored separately in this browser.</p><label class="setting-row"><span><strong>Comfortable text</strong><small>Increase reading size</small></span><input type="checkbox" id="large-text-toggle" checked></label><label class="setting-row"><span><strong>Reduce motion</strong><small>Limit interface animations</small></span><input type="checkbox" id="motion-toggle"></label><label class="setting-row"><span><strong>Compact layout</strong><small>Reduce spacing</small></span><input type="checkbox" id="compact-toggle"></label><div class="settings-divider"></div><div class="settings-data-heading">LEARNING DATA</div><p class="settings-note">Reset removes completed lessons, quiz history, competency evidence and saved portfolio projects from this browser. Display preferences are kept.</p><button class="settings-reset" id="reset-progress">Reset learning progress</button></div></div></div></header>
-<section id="view-home" class="view active">
+<section id="view-home" class="view">
 <div class="welcome-row landing-hero">
-<div class="hero-copy-column"><div class="eyebrow"><span class="eyebrow-dot"></span> YOUR ENGINEERING JOURNEY STARTS HERE</div><h1>Build the engineering<br><em>behind useful AI.</em></h1><p class="hero-copy">A focused 90-day path from foundational Python to building, evaluating and deploying useful AI systems.</p><div class="hero-actions"><a class="button button-primary" href="#lesson/day-1">Start course <span>↗</span></a><a class="text-link" href="#curriculum">Explore curriculum <span>→</span></a></div><div class="hero-proof"><span><b>90</b> days</span><i></i><span><b>06</b> phases</span><i></i><span><b>01</b> portfolio outcome</span></div></div>
-<div class="hero-visual" aria-label="A visual map connecting Python, backend systems, language models and reliable deployment"><div class="hero-visual-top"><span>THE ENGINEERING STACK</span><span>01 — 06</span></div><div class="stack-map"><div class="stack-node stack-node-python"><b>PY</b><span>Python</span></div><div class="stack-connector"></div><div class="stack-node stack-node-api"><b>API</b><span>Backend</span></div><div class="stack-connector"></div><div class="stack-node stack-node-llm"><b>LLM</b><span>AI systems</span></div><div class="stack-connector"></div><div class="stack-node stack-node-check"><b>✓</b><span>Reliable</span></div></div><div class="hero-visual-foot"><span>UNDERSTAND → BUILD → EVALUATE → DEPLOY</span><span class="hero-live-dot">● LEARNING PATH</span></div></div>
+  <div class="hero-copy-column">
+    <div class="eyebrow"><span class="eyebrow-dot"></span> APPLIED AI ENGINEERING · 90-DAY ACADEMY</div>
+    <h1>Build the engineering<br><em>behind useful AI.</em></h1>
+    <p class="hero-copy">A structured path from Python foundations to building, evaluating and deploying reliable AI applications. Learn the systems behind the models—not just the tools.</p>
+    <div class="hero-actions"><a class="button button-primary" href="#lesson/day-1">Start Day 1 <span aria-hidden="true">↗</span></a><a class="text-link" href="#curriculum">Explore the roadmap <span aria-hidden="true">→</span></a></div>
+    <div class="hero-proof"><span><b>90</b> days</span><i></i><span><b>06</b> phases</span><i></i><span><b>01</b> published lesson</span></div>
+    <p class="availability-note"><span class="availability-indicator"></span> Day 1 pilot is available now. Remaining lessons are being developed.</p>
+  </div>
+  <div class="hero-visual" aria-label="Learning path from Python through backend and AI systems to reliable deployment">
+    <div class="hero-visual-top"><span>THE ENGINEERING STACK</span><span>01 — 06</span></div>
+    <div class="stack-map"><div class="stack-node stack-node-python"><b>PY</b><span>Python</span></div><div class="stack-connector"></div><div class="stack-node stack-node-api"><b>API</b><span>Backend</span></div><div class="stack-connector"></div><div class="stack-node stack-node-llm"><b>LLM</b><span>AI systems</span></div><div class="stack-connector"></div><div class="stack-node stack-node-check"><b>✓</b><span>Reliable</span></div></div>
+    <div class="hero-visual-foot"><span>UNDERSTAND → BUILD → EVALUATE → DEPLOY</span><span class="hero-live-dot">LEARNING PATH</span></div>
+  </div>
 </div>
-<section class="landing-details" aria-labelledby="program-heading"><div class="landing-detail-copy"><div class="eyebrow">THE PROGRAM</div><h2 id="program-heading">From Python foundations to <em>production-ready AI.</em></h2><p>Learn the engineering behind useful AI products: backend services, model integration, retrieval, evaluation, deployment and technical communication. Each phase builds toward a portfolio project you can explain and demonstrate.</p><div class="detail-pills"><span>90 days</span><span>6 phases</span><span>4-part lessons</span><span>Build-first learning</span></div></div><div class="learning-loop"><div><b>01</b><strong>Understand</strong><small>Learn the concept</small></div><div><b>02</b><strong>Apply</strong><small>Build a working example</small></div><div><b>03</b><strong>Practise</strong><small>Solve progressively harder tasks</small></div><div><b>04</b><strong>Validate</strong><small>Check your understanding</small></div></div></section>
-<div class="home-next-step"><p>Ready to begin? Start with Day 1 and build your foundation one lesson at a time.</p><a class="button button-primary" href="#lesson/day-1">Start course <span>↗</span></a></div>
-<section class="home-section outcomes-section" aria-labelledby="outcomes-heading">
-  <div class="home-section-heading">
-    <div><div class="eyebrow">WHAT YOU WILL LEARN</div><h2 id="outcomes-heading">The skills behind <em>real AI applications.</em></h2></div>
-    <p>Move beyond using AI tools. Learn to connect models, data and software into systems that solve useful problems.</p>
-  </div>
-  <div class="outcome-grid">
-    <article class="outcome-card"><span class="outcome-index">01 / FOUNDATIONS</span><div class="outcome-icon">⌘</div><h3>Write dependable Python</h3><p>Work confidently with functions, data structures, files, errors, packages and clean project structure.</p><span class="outcome-tag">Python · Git · Debugging</span></article>
-    <article class="outcome-card"><span class="outcome-index">02 / APPLICATIONS</span><div class="outcome-icon violet">⌁</div><h3>Build useful AI features</h3><p>Integrate model APIs, design prompts, handle structured outputs and connect AI capabilities to backend services.</p><span class="outcome-tag">APIs · LLMs · FastAPI</span></article>
-    <article class="outcome-card"><span class="outcome-index">03 / ENGINEERING</span><div class="outcome-icon orange">◈</div><h3>Make systems reliable</h3><p>Work with retrieval, evaluation, testing, observability and deployment so applications can be trusted and improved.</p><span class="outcome-tag">RAG · Evaluation · Deployment</span></article>
-  </div>
-</section>
-<section class="home-section build-section" aria-labelledby="build-heading">
-  <div class="build-copy">
-    <div class="eyebrow">LEARN BY MAKING</div>
-    <h2 id="build-heading">Turn concepts into <em>working projects.</em></h2>
-    <p>Every major topic should lead to something you can run, inspect, test and explain. The goal is not to collect notes; it is to develop engineering judgement through deliberate practice.</p>
-    <ul class="build-list">
-      <li><span>✓</span><div><strong>Small, focused implementations</strong><small>Understand one moving part before combining systems.</small></div></li>
-      <li><span>✓</span><div><strong>Exercises with increasing difficulty</strong><small>Practise recall, problem-solving and independent implementation.</small></div></li>
-      <li><span>✓</span><div><strong>Portfolio-ready outcomes</strong><small>Document decisions, trade-offs, tests and what you would improve.</small></div></li>
-    </ul>
-    <a class="text-link" href="#curriculum">See the complete learning path <span>→</span></a>
-  </div>
-  <div class="build-preview">
-    <div class="preview-top"><span><i></i> PROJECT WORKFLOW</span><span>BUILD / TEST / IMPROVE</span></div>
-    <div class="preview-step"><b>01</b><div><strong>Understand the problem</strong><small>Define inputs, outputs and constraints.</small></div><span>↘</span></div>
-    <div class="preview-step"><b>02</b><div><strong>Design the solution</strong><small>Choose components and data flow.</small></div><span>↘</span></div>
-    <div class="preview-step"><b>03</b><div><strong>Implement and test</strong><small>Build incrementally and verify behaviour.</small></div><span>↘</span></div>
-    <div class="preview-step"><b>04</b><div><strong>Explain your decisions</strong><small>Communicate limitations and next steps.</small></div><span>✓</span></div>
-    <div class="preview-foot"><span>ENGINEERING HABIT</span><strong>Make it work. Make it clear. Make it reliable.</strong></div>
-  </div>
+<section class="landing-details" aria-labelledby="program-heading">
+  <div class="landing-detail-copy"><div class="eyebrow">HOW THE ACADEMY WORKS</div><h2 id="program-heading">A connected path to <em>applied capability.</em></h2><p>Each topic moves through a deliberate cycle: understand the underlying idea, follow a working implementation, practise independently and validate your understanding. Your progress distinguishes studying, practising and demonstrating a skill.</p><div class="detail-pills"><span>First principles</span><span>Guided builds</span><span>Progressive practice</span><span>Evidence of skill</span></div></div>
+  <div class="learning-loop"><div><b>01</b><strong>Understand</strong><small>Build a mental model</small></div><div><b>02</b><strong>Apply</strong><small>Follow a real build</small></div><div><b>03</b><strong>Practise</strong><small>Solve independently</small></div><div><b>04</b><strong>Validate</strong><small>Check and explain</small></div></div>
 </section>
 <section class="home-section journey-section" aria-labelledby="journey-heading">
-  <div class="home-section-heading">
-    <div><div class="eyebrow">THE 90-DAY JOURNEY</div><h2 id="journey-heading">Six phases. <em>A connected skill set.</em></h2></div>
-    <a class="text-link" href="#curriculum">View all lessons <span>→</span></a>
-  </div>
+  <div class="home-section-heading"><div><div class="eyebrow">THE 90-DAY ROADMAP</div><h2 id="journey-heading">Six phases. <em>One connected skill set.</em></h2></div><a class="text-link" href="#curriculum">Open curriculum <span aria-hidden="true">→</span></a></div>
   <div class="journey-grid">
     <a class="journey-card" href="#curriculum"><span>PHASE 01 · DAYS 01–14</span><strong>Foundations</strong><small>Python, files, data, functions, testing and a small CLI project</small><b>01</b></a>
     <a class="journey-card" href="#curriculum"><span>PHASE 02 · DAYS 15–28</span><strong>Backend engineering</strong><small>HTTP, REST, FastAPI, validation, SQL and service architecture</small><b>02</b></a>
@@ -75,10 +53,10 @@
     <a class="journey-card" href="#curriculum"><span>PHASE 05 · DAYS 64–77</span><strong>Deployment &amp; automation</strong><small>Environments, Docker, CI, hosting, workers, MLOps and launch operations</small><b>05</b></a>
     <a class="journey-card" href="#curriculum"><span>PHASE 06 · DAYS 78–90</span><strong>Portfolio &amp; interviews</strong><small>Project scoping, architecture, implementation, deployment and interview preparation</small><b>06</b></a>
   </div>
-  <p class="journey-note">The phase cards are a high-level preview. The Curriculum page is the source of truth for lesson titles, sequence and availability.</p>
+  <p class="journey-note">Roadmap describes the full programme. Lesson availability is shown separately in the Curriculum; unpublished lessons cannot be opened yet.</p>
 </section>
 <section class="home-section finish-section" aria-labelledby="finish-heading">
-  <div><div class="eyebrow">THE OUTCOME</div><h2 id="finish-heading">Be ready to explain <em>what you built and why.</em></h2><p>By the end, aim to have more than a collection of completed lessons: a working application, a clear technical walkthrough, evidence of testing and a grounded understanding of the trade-offs you made.</p></div>
+  <div><div class="eyebrow">THE OUTCOME</div><h2 id="finish-heading">Build it. Test it. <em>Explain why it works.</em></h2><p>The goal is an AI-enabled application you can run, evaluate and discuss with confidence—supported by engineering decisions, tests and a clear technical walkthrough.</p></div>
   <div class="finish-points"><div><strong>Build</strong><span>A working AI-enabled application</span></div><div><strong>Evaluate</strong><span>Tests and quality checks you can explain</span></div><div><strong>Present</strong><span>A concise project story and technical demo</span></div></div>
 </section>
 <footer class="footer"><span>APPLIED AI ENGINEERING ACADEMY</span><span>LEARN WITH INTENT. BUILD WITH CONFIDENCE.</span></footer>
