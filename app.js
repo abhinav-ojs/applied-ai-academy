@@ -4,7 +4,7 @@
   const state = loadState();
   const $ = (s, root=document) => root.querySelector(s);
   const $$ = (s, root=document) => Array.from(root.querySelectorAll(s));
-  const esc = value => String(value).replace(/[&<>\"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[c]));
+  const esc = value => String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\"/g,'&quot;');
   function loadState() { try { return JSON.parse(localStorage.getItem(KEY)) || {completed:[], lastDay:1, visited:[], activityDates:[]}; } catch (_) { return {completed:[],lastDay:1,visited:[],activityDates:[]}; } }
   function save() { localStorage.setItem(KEY, JSON.stringify(state)); renderProgress(); }
   function allLessons() { return ACADEMY.phases.flatMap(p => p.lessons || []); }
