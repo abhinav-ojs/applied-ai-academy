@@ -645,3 +645,10 @@ body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after 
   .detail-pills { gap: 7px; }
   .detail-pills span { font-size: 12px; }
 }
+
+@media (max-width: 900px) and (min-width: 761px) {
+  .topbar { grid-template-columns: minmax(0,1fr) auto; grid-template-rows: 52px 44px; row-gap: 0; min-height: 96px; }
+  .top-nav { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
+  .top-actions { grid-column: 2; grid-row: 1; }
+  .top-nav-link { min-height: 40px; }
+}
