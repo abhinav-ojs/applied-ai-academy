@@ -45,3 +45,12 @@ The earlier Pages permission failure recorded in the initial implementation log 
 - Corrected route rendering to use collection selectors for all multi-view, navigation and phase-group updates.
 - Curriculum authoring was intentionally not changed in this pass. Day 1 remains the only fully authored lesson; the remaining roadmap is still planned/unpublished.
 - Automated syntax/required-file checks and Pages deployment for the latest commit must pass before release confirmation. Browser viewport and assistive-technology checks remain outstanding and must be performed in a real browser.
+
+
+## Taste design refinement — 2026-12-29
+- Reworked the homepage information hierarchy: removed duplicated promotional sections and repeated calls to action; retained the programme explanation, learning method, six-phase roadmap and intended outcomes.
+- Added explicit availability messaging: Day 1 is the published pilot and the remaining roadmap lessons are in development/planned. This is a presentation clarification; curriculum data and lesson content were not changed.
+- Refined the shared visual system with consistent spacing, typography, surfaces, controls and a restrained blue-led accent hierarchy.
+- Added a coherent final breakpoint layer for desktop, tablet and mobile layouts, including navigation, homepage grids, lesson reading and portfolio forms. Historical media rules remain earlier in the stylesheet; final rules take precedence where they overlap.
+- Preserved existing routes, local progress model (aaea-progress-v1), theme controls, settings and all lesson data.
+- This is a source-level implementation. Real-browser viewport, zoom, keyboard and screen-reader validation remains outstanding.
