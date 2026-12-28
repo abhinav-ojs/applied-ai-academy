@@ -398,3 +398,10 @@ body.course-started .app-shell > .main-area { margin-left: 260px; }
   }
   .landing-hero { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Keep the learning-method diagram in the program overview */
+.landing-details { grid-template-columns: 1.05fr 1fr; align-items: stretch; }
+.learning-loop { min-height: 190px; }
+@media (max-width: 1050px) {
+  .landing-details { grid-template-columns: minmax(0, 1fr); }
+}
