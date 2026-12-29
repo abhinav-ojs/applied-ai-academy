@@ -1879,3 +1879,6 @@ body.course-started .main-area {
 
 /* Quiet underline for bold teaching terms; existing == highlight rules remain unchanged. */
 .lesson-section .term-emphasis,.concept-section .term-emphasis{ text-decoration-line:underline; text-decoration-thickness:1px; text-decoration-color:color-mix(in srgb,var(--mint) 48%,transparent); text-underline-offset:0.18em; text-decoration-skip-ink:auto; }
+
+/* Python string tokens are syntax, not focus highlights. Keep code tokens free of highlight backgrounds. */
+.reference-code-panel .token.string{background:transparent!important;box-shadow:none!important;color:#f0ca7a!important}
