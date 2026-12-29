@@ -214,3 +214,13 @@ The earlier Pages permission failure recorded in the initial implementation log 
 - Bumped both CSS and JavaScript cache tokens so mobile browsers fetch the corrected assets rather than reusing the previous mobile layout and startup code.
 - Preserved curriculum order, lesson content, availability rules, four-section lesson structure and progress key `aaea-progress-v1`.
 - Validation: source-level selector audit reports no collection methods called on the single-element selector helper. Responsive browser rendering, physical-device touch tests and Pages deployment remain pending.
+
+
+## 2026-12-30 — Mobile Learning Studio and navigation redesign
+- Replaced the crowded three-row mobile header composition with a compact two-row shell: one identity/actions row and one five-destination navigation row. All five destinations remain visible, including Portfolio, without a horizontally scrolling nav.
+- Rebuilt the mobile Learning Studio progress panel as a compact progress summary with a two-column, two-row section map. Desktop lesson-map layout is unchanged.
+- Corrected the sticky lesson-title observer to use the current CSS navigation-height token instead of a fixed 92px offset. The mobile sticky title now sits directly below the compact global header, uses a readable 18px treatment and remains above lesson content.
+- Increased mobile lesson section scroll offsets so selecting Concept, Application, Exercises or Quiz positions the heading below the persistent header and title bar.
+- Refined mobile lesson title and introduction typography while preserving the lesson body reading hierarchy, curriculum data, four-section order, lesson content and local progress key `aaea-progress-v1`.
+- Bumped CSS and JavaScript cache tokens to `mobile-studio-refine-20261230-1`.
+- Validation status: source-level review of layout, selector targeting, observer offset and preserved lesson structure completed. Automated workflow, 320px/390px browser rendering, light-theme checks, touch interaction and Pages deployment are pending; no visual verification is claimed.
