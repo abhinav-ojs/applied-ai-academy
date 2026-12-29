@@ -1882,3 +1882,64 @@ body.course-started .main-area {
 
 /* Python string tokens are syntax, not focus highlights. Keep code tokens free of highlight backgrounds. */
 .reference-code-panel .token.string{background:transparent!important;box-shadow:none!important;color:#f0ca7a!important}
+
+
+/* Learning Studio navigation and reading focus — 2026-12-30 */
+.lesson-layout {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 238px;
+  align-items:start;
+  gap:clamp(24px,3vw,44px);
+}
+.lesson-main { grid-column:1; grid-row:1; min-width:0; width:100%; max-width:none; }
+.lesson-sidebar {
+  grid-column:2; grid-row:1;
+  position:sticky; top:96px;
+  align-self:start;
+  max-height:calc(100vh - 116px);
+  overflow-y:auto;
+  padding:18px 16px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:var(--surface);
+}
+.lesson-sidebar .lesson-side-link { min-height:44px; padding:9px 10px; border-radius:8px; }
+.lesson-sidebar .lesson-side-link.active { background:var(--surface-raised); color:var(--text); }
+.lesson-header { margin-bottom:28px; }
+.lesson-header h1 { max-width:28ch; }
+.lesson-title-pin {
+  position:sticky; top:76px; z-index:24;
+  display:flex; align-items:center;
+  height:0; min-height:0; overflow:visible;
+  pointer-events:none;
+}
+.lesson-title-pin span {
+  display:block; width:100%;
+  padding:11px 16px;
+  border:1px solid var(--line);
+  border-radius:0 0 10px 10px;
+  background:var(--surface);
+  color:var(--text);
+  font-size:15px; font-weight:800; line-height:1.35;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  opacity:0; transform:translateY(-110%);
+  transition:opacity .16s ease,transform .16s ease;
+}
+#lesson-content.is-title-pinned .lesson-title-pin span { opacity:1; transform:translateY(0); }
+.lesson-section { scroll-margin-top:142px; }
+.lesson-sidebar h4 { margin-bottom:8px; }
+.lesson-rail-note { margin-top:18px; }
+@media (max-width:1100px) and (min-width:761px) {
+  .lesson-layout { grid-template-columns:minmax(0,1fr) 210px; gap:20px; }
+  .lesson-sidebar { top:90px; padding:14px 11px; }
+}
+@media (max-width:760px) {
+  .lesson-layout { display:flex; flex-direction:column; gap:18px; }
+  .lesson-main { order:1; }
+  .lesson-sidebar { order:2; position:static; width:100%; max-height:none; overflow:visible; }
+  .lesson-title-pin { top:68px; }
+  .lesson-section { scroll-margin-top:124px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .lesson-title-pin span { transition:none; }
+}
