@@ -2177,9 +2177,9 @@ body.course-started .main-area {
 /* Calm learning-path rail and aligned page canvas — 2026-12-30 */
 :root {
   --rail-width:272px;
-  --rail-bg: #eef1f7;
+  --rail-bg: #172235;
 }
-:root[data-theme="dark"] { --rail-bg:#172235; }
+:root[data-theme="light"] { --rail-bg:#eef1f7; }
 .sidebar {
   width:var(--rail-width);
   background:var(--rail-bg);
