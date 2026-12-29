@@ -250,3 +250,10 @@ The earlier Pages permission failure recorded in the initial implementation log 
 - Desktop continues to use the full lesson sidebar/section navigation in its intended layout; mobile sticky navigation remains available after the lesson introduction scrolls away.
 - Updated asset cache token to `desktop-hide-mobile-tabs-20261230-1`.
 - Validation: source-level responsive-rule inspection only; no browser visual test performed.
+
+
+## 2026-12-30 — Explicit desktop guard for mobile section rail
+- Added a high-specificity desktop media-query guard (min-width 761px) that force-hides `#lesson-content nav.lesson-mobile-tabs`, including any inherited display rules.
+- The desktop lesson map in the right Learning Studio panel remains the only section navigation in desktop layouts; the compact sticky rail remains reserved for mobile.
+- Bumped CSS/JS cache token to `desktop-section-rail-guard-20261230-2`.
+- Validation: inspected generated lesson markup and responsive selectors; browser visual test remains unavailable.
