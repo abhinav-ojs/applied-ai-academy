@@ -3151,6 +3151,9 @@ body.course-started .main-area {
 }
 
 
+/* Compact section navigation is mobile-only; desktop retains the full lesson sidebar. */
+.lesson-mobile-tabs { display:none; }
+
 /* Mobile navigation and drawer interaction refinement — 2026-12-30 */
 @media (max-width:760px) {
   html.sidebar-open,
