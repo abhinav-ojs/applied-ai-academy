@@ -5562,7 +5562,7 @@ window.ACADEMY = {
     ],
     [
       "Boolean",
-      "A data type with exactly two values: `True`` and `False`."
+      "A data type with exactly two values: `True` and `False`."
     ],
     [
       "Branch",
