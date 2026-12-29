@@ -5557,8 +5557,20 @@ window.ACADEMY = {
   ],
   "glossary": [
     [
+      "Absolute path",
+      "A file path that identifies a location from the filesystem's root, rather than depending on the current working directory."
+    ],
+    [
       "Argument",
       "A value supplied to a function when it is called. The function's parameter receives that value."
+    ],
+    [
+      "Assignment",
+      "The operation that binds a name to an object or value, commonly written with the `=` operator in Python."
+    ],
+    [
+      "Attribute",
+      "A named value or behaviour accessed through an object, using dot notation such as `record.name`."
     ],
     [
       "Boolean",
@@ -5573,16 +5585,20 @@ window.ACADEMY = {
       "A function provided by Python and available without importing a module, such as `len()` or `print()`."
     ],
     [
-      "CSV (comma-separated values)",
-      "A text format for tabular data. Each record is represented as a row, with fields separated by a delimiter such as a comma."
-    ],
-    [
       "Call (function call)",
       "An instruction that runs a function, optionally passing arguments to it."
     ],
     [
+      "CLI (command-line interface)",
+      "A way to interact with a program by entering text commands and arguments in a terminal."
+    ],
+    [
       "Collection",
       "A data structure that stores or organises multiple values, such as a list, tuple or dictionary."
+    ],
+    [
+      "Command-line argument",
+      "A value supplied after a program's command when it is launched from a terminal."
     ],
     [
       "Commit",
@@ -5597,6 +5613,10 @@ window.ACADEMY = {
       "An object used with `with` to manage setup and cleanup around a block of code, such as safely closing a file."
     ],
     [
+      "CSV (comma-separated values)",
+      "A text format for tabular data. Each record is represented as a row, with fields separated by a delimiter such as a comma."
+    ],
+    [
       "Current working directory",
       "The directory from which a process resolves relative file paths."
     ],
@@ -5609,28 +5629,72 @@ window.ACADEMY = {
       "The systematic process of finding, understanding and correcting defects in a program."
     ],
     [
+      "Delimiter",
+      "A character or sequence used to separate fields or values in structured text, such as a comma in a CSV file."
+    ],
+    [
       "Dependency",
       "An external package or component that a project relies on."
+    ],
+    [
+      "Deserialization",
+      "Converting stored or transmitted data, such as JSON text, into in-memory objects a program can use."
     ],
     [
       "Dictionary",
       "A Python collection that stores values associated with unique keys."
     ],
     [
+      "Docstring",
+      "A string placed at the beginning of a module, class or function to document its purpose; tools can expose it through documentation features."
+    ],
+    [
+      "Encoding",
+      "A rule for representing text as bytes so it can be stored or transmitted."
+    ],
+    [
       "Exception",
       "An event represented by a Python object that interrupts the normal flow of a program when an operation cannot proceed normally."
+    ],
+    [
+      "Expression",
+      "A combination of values, names and operators that Python evaluates to produce a value."
+    ],
+    [
+      "File mode",
+      "The option passed when opening a file that determines how it can be used, such as read (`r`), write (`w`) or append (`a`)."
+    ],
+    [
+      "File object",
+      "The object returned by `open()` that provides methods for reading from or writing to an opened file."
     ],
     [
       "File path",
       "A description of the location of a file or directory in a filesystem."
     ],
     [
+      "Float",
+      "Python's built-in numeric type for representing numbers with a fractional component, such as `3.14`."
+    ],
+    [
       "Function",
       "A named, reusable unit of code that can accept inputs, perform work and return a result."
     ],
     [
+      "IDE (integrated development environment)",
+      "An application that brings together tools for writing, running and inspecting code; Visual Studio Code can provide IDE-like features through extensions."
+    ],
+    [
       "Immutable",
       "Describes an object whose value or contents cannot be changed after it is created."
+    ],
+    [
+      "Index",
+      "A position used to access an item in an ordered sequence; Python sequence indexes start at zero."
+    ],
+    [
+      "Integer",
+      "Python's built-in numeric type for whole numbers, such as `-2`, `0` or `17`."
     ],
     [
       "Iterable",
@@ -5639,6 +5703,14 @@ window.ACADEMY = {
     [
       "JSON (JavaScript Object Notation)",
       "A text format for representing structured data using objects, arrays and values such as strings, numbers, booleans and null."
+    ],
+    [
+      "Key-value pair",
+      "A dictionary entry that associates a unique key with a value."
+    ],
+    [
+      "Keyword",
+      "A reserved word in Python's grammar, such as `if`, `for`, `def` or `return`, with a special syntactic meaning."
     ],
     [
       "Keyword argument",
@@ -5653,6 +5725,10 @@ window.ACADEMY = {
       "A control-flow structure that repeats a block of instructions."
     ],
     [
+      "Main guard",
+      "The `if __name__ == \"__main__\":` condition that runs entry-point code when a module is executed directly, but not when it is imported."
+    ],
+    [
       "Module",
       "A Python file containing code that can be imported and reused by other code."
     ],
@@ -5661,12 +5737,36 @@ window.ACADEMY = {
       "Describes an object whose contents can be changed after it is created."
     ],
     [
-      "Parameter",
-      "A named variable in a function definition that receives an argument when the function is called."
+      "Namespace",
+      "A mapping between names and the objects they refer to; modules provide namespaces that help organise code."
+    ],
+    [
+      "None",
+      "Python's singleton value used to represent the absence of a value or a result that was not provided."
+    ],
+    [
+      "Object",
+      "A value in Python that has an identity, a type and associated data or behaviour."
+    ],
+    [
+      "Operator",
+      "A symbol or keyword that performs an operation on values, such as arithmetic, comparison or boolean combination."
     ],
     [
       "Package",
       "A way to organise related Python modules under a shared import namespace."
+    ],
+    [
+      "Parameter",
+      "A named variable in a function definition that receives an argument when the function is called."
+    ],
+    [
+      "PATH",
+      "An operating-system environment variable containing directories searched when a command is entered without its full executable path."
+    ],
+    [
+      "Relative path",
+      "A file path interpreted from a reference location, commonly the process's current working directory."
     ],
     [
       "Repository",
@@ -5685,8 +5785,28 @@ window.ACADEMY = {
       "Converting an in-memory data structure into a format that can be stored or transmitted."
     ],
     [
+      "Side effect",
+      "A change a function makes outside its returned value, such as writing a file or modifying shared state."
+    ],
+    [
+      "Slice",
+      "A way to select a range of items from a sequence using start, stop and optional step positions."
+    ],
+    [
+      "Source code",
+      "Human-readable instructions written in a programming language and saved in source files."
+    ],
+    [
+      "Staging area",
+      "The Git area that holds selected changes for the next commit."
+    ],
+    [
       "Standard library",
       "Modules distributed with Python, available without separately installing third-party packages."
+    ],
+    [
+      "String",
+      "An immutable Python sequence of Unicode characters, written as text inside quotes."
     ],
     [
       "Syntax error",
@@ -5697,16 +5817,40 @@ window.ACADEMY = {
       "A text-based interface for entering commands and interacting with the operating system."
     ],
     [
-      "Tuple",
-      "An ordered Python collection that cannot have its elements reassigned after creation."
+      "Traceback",
+      "Python's report of the call path and locations involved when an exception was not handled."
     ],
     [
       "Truthiness",
       "The rule by which Python treats a value as true or false when it is used in a condition."
     ],
     [
+      "Tuple",
+      "An ordered Python collection that cannot have its elements reassigned after creation."
+    ],
+    [
+      "Tuple unpacking",
+      "Assigning the elements of an iterable to multiple names in one statement, such as `first, second = pair`."
+    ],
+    [
+      "UTF-8",
+      "A widely used variable-length encoding for representing Unicode text as bytes."
+    ],
+    [
+      "Validation",
+      "Checking that input data satisfies expected rules before a program relies on it."
+    ],
+    [
       "Variable",
       "A name that refers to an object or value in a program."
+    ],
+    [
+      "Version control",
+      "A system for recording and inspecting changes to files over time; Git is a distributed version-control system."
+    ],
+    [
+      "Working tree",
+      "The checked-out files in a Git repository, including the changes currently present in the working directory."
     ]
   ]
 };
