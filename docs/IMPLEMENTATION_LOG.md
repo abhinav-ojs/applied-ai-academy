@@ -180,3 +180,11 @@ The earlier Pages permission failure recorded in the initial implementation log 
 - Preserved the default Home route, hash routes, all lesson content, curriculum data and local progress key `aaea-progress-v1`.
 - Updated the application script cache token so browsers request the corrected file.
 - Validation: source-level selector audit confirms no remaining collection methods are called directly on the single-element query helper. Automated quality workflow, browser refresh/navigation and Pages deployment remain to be confirmed.
+
+
+## 2026-12-30 — Glossary coverage refresh
+- Diagnosed the stale Glossary: the renderer already reads `ACADEMY.glossary`, but the curriculum data contained only eight foundational terms from the initial environment lesson. No lesson-driven glossary update mechanism existed.
+- Expanded the maintained glossary to 38 alphabetically organised terms covering the published Phase 1 lessons through Day 9, including Python types and collections, control flow, functions, modules, filesystem concepts, exceptions, JSON and CSV.
+- Kept the existing glossary renderer and two-item term/definition data shape unchanged; no new UI or dependency was introduced.
+- Updated the curriculum script cache key so browsers request the revised glossary data.
+- Validation: source-level check confirmed the glossary data shape remains an array of term/definition pairs and contains 38 entries. Automated workflow, browser rendering and Pages deployment remain to be confirmed.
