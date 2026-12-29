@@ -84,3 +84,13 @@ The earlier Pages permission failure recorded in the initial implementation log 
 - Updated the asset cache token to `day8-exceptions-20261229-1`.
 - Commit sequence: curriculum `55d8aac983c81e326723ae45a6d85fa120ad4804`; code-token CSS and cache-bust commits recorded separately in Git history.
 - Validation status: source/schema review and content alignment completed. Automated execution of all Day 8 examples, browser-rendered visual review, and Pages deployment status still require confirmation; no claim of those checks is made here.
+
+
+## 2026-12-30 — Focus-highlight parsing and validation
+
+- Fixed `richText()` so inline code is protected before focus-highlight parsing. Comparison operators such as `==` inside backticks can no longer be interpreted as yellow-highlight delimiters.
+- Corrected Day 2 comparison-operator prose to mark operators as inline code, and corrected a Day 3 code walkthrough so the snippet is explicitly formatted as code.
+- Added `scripts/check-highlights.js` to reject unmatched and empty focus-highlight markers in curriculum prose while excluding code/solution fields and inline-code spans.
+- Added the validator to the Academy quality workflow and refreshed the asset cache token to `highlight-validation-20261230-1`.
+- The existing Day 1–8 focus highlights were otherwise preserved, including the three Day 7 principles. No new decorative highlights were added.
+- Validation status: repository source changes are committed. The automated quality workflow and GitHub Pages deployment triggered by these commits must complete before their results can be reported. Browser-rendered verification remains outstanding.
