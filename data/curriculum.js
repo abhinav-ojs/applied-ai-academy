@@ -5557,36 +5557,156 @@ window.ACADEMY = {
   ],
   "glossary": [
     [
-      "Interpreter",
-      "A program that reads and executes instructions written in a programming language such as Python."
+      "Argument",
+      "A value supplied to a function when it is called. The function's parameter receives that value."
     ],
     [
-      "Terminal",
-      "A text-based interface for entering commands and interacting with the operating system."
+      "Boolean",
+      "A data type with exactly two values: `True`` and `False`."
     ],
     [
-      "Working directory",
-      "The directory from which a process resolves relative file paths."
+      "Branch",
+      "One possible path through a program, selected by a condition such as an `if` statement."
     ],
     [
-      "Path",
-      "A description of the location of a file or directory in a filesystem."
+      "Built-in function",
+      "A function provided by Python and available without importing a module, such as `len()` or `print()`."
     ],
     [
-      "Repository",
-      "A project directory whose history and changes are tracked by Git."
+      "CSV (comma-separated values)",
+      "A text format for tabular data. Each record is represented as a row, with fields separated by a delimiter such as a comma."
+    ],
+    [
+      "Call (function call)",
+      "An instruction that runs a function, optionally passing arguments to it."
+    ],
+    [
+      "Collection",
+      "A data structure that stores or organises multiple values, such as a list, tuple or dictionary."
     ],
     [
       "Commit",
       "A recorded checkpoint in a Git repository's history."
     ],
     [
-      "Standard library",
-      "Modules distributed with Python, available without separately installing third-party packages."
+      "Condition",
+      "An expression evaluated as true or false to control which instructions a program executes."
+    ],
+    [
+      "Context manager",
+      "An object used with `with` to manage setup and cleanup around a block of code, such as safely closing a file."
+    ],
+    [
+      "Current working directory",
+      "The directory from which a process resolves relative file paths."
+    ],
+    [
+      "Data type",
+      "A classification that determines what kind of value something is and which operations are valid for it."
+    ],
+    [
+      "Debugging",
+      "The systematic process of finding, understanding and correcting defects in a program."
     ],
     [
       "Dependency",
       "An external package or component that a project relies on."
+    ],
+    [
+      "Dictionary",
+      "A Python collection that stores values associated with unique keys."
+    ],
+    [
+      "Exception",
+      "An event represented by a Python object that interrupts the normal flow of a program when an operation cannot proceed normally."
+    ],
+    [
+      "File path",
+      "A description of the location of a file or directory in a filesystem."
+    ],
+    [
+      "Function",
+      "A named, reusable unit of code that can accept inputs, perform work and return a result."
+    ],
+    [
+      "Immutable",
+      "Describes an object whose value or contents cannot be changed after it is created."
+    ],
+    [
+      "Iterable",
+      "An object that can provide its members one at a time, allowing it to be used in a `for` loop."
+    ],
+    [
+      "JSON (JavaScript Object Notation)",
+      "A text format for representing structured data using objects, arrays and values such as strings, numbers, booleans and null."
+    ],
+    [
+      "Keyword argument",
+      "An argument passed to a function by explicitly naming the parameter it should be assigned to."
+    ],
+    [
+      "List",
+      "An ordered, mutable Python collection that can contain multiple values."
+    ],
+    [
+      "Loop",
+      "A control-flow structure that repeats a block of instructions."
+    ],
+    [
+      "Module",
+      "A Python file containing code that can be imported and reused by other code."
+    ],
+    [
+      "Mutable",
+      "Describes an object whose contents can be changed after it is created."
+    ],
+    [
+      "Parameter",
+      "A named variable in a function definition that receives an argument when the function is called."
+    ],
+    [
+      "Package",
+      "A way to organise related Python modules under a shared import namespace."
+    ],
+    [
+      "Repository",
+      "A project directory whose history and changes are tracked by Git."
+    ],
+    [
+      "Return value",
+      "The result a function sends back to the code that called it, using `return`."
+    ],
+    [
+      "Scope",
+      "The region of a program in which a name can be accessed."
+    ],
+    [
+      "Serialization",
+      "Converting an in-memory data structure into a format that can be stored or transmitted."
+    ],
+    [
+      "Standard library",
+      "Modules distributed with Python, available without separately installing third-party packages."
+    ],
+    [
+      "Syntax error",
+      "An error raised when Python cannot parse code because it violates the language's grammar."
+    ],
+    [
+      "Terminal",
+      "A text-based interface for entering commands and interacting with the operating system."
+    ],
+    [
+      "Tuple",
+      "An ordered Python collection that cannot have its elements reassigned after creation."
+    ],
+    [
+      "Truthiness",
+      "The rule by which Python treats a value as true or false when it is used in a condition."
+    ],
+    [
+      "Variable",
+      "A name that refers to an object or value in a program."
     ]
   ]
 };
