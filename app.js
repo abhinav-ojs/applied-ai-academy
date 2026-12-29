@@ -147,7 +147,7 @@
         const availability=lessonAvailability(l);
         const done=state.completed.includes(l.day);
         const label=availability==='published'?'PUBLISHED':'IN DEVELOPMENT';
-        const row='<span class="lesson-day">DAY '+String(l.day).padStart(2,'0')+'</span><span class="lesson-row-copy"><strong>'+esc(l.title)+'</strong><small>'+esc(l.subtitle)+'</small></span><span class="availability-badge '+availability+'">'+label+'</span><span class="lesson-state '+(done?'done':'')+'">'+(done?'✓':availability==='published'?'↗':'—')+'</span>';
+        const row='<span class="lesson-day">DAY '+String(l.day).padStart(2,'0')+'</span><span class="lesson-row-copy"><span class="lesson-row-title"><strong>'+esc(l.title)+'</strong><span class="availability-badge '+availability+'">'+label+'</span></span><small>'+esc(l.subtitle)+'</small></span><span class="lesson-state '+(done?'done':'')+'">'+(done?'✓':availability==='published'?'↗':'—')+'</span>';
         return availability==='published'?'<a class="lesson-row" href="#lesson/day-'+l.day+'">'+row+'</a>':'<div class="lesson-row coming-soon">'+row+'</div>';
       }).join(''):'<div class="lesson-row coming-soon"><span class="lesson-day">DAYS '+p.days+'</span><span class="lesson-row-copy"><strong>Phase curriculum planned</strong><small>Lesson titles, teaching material and assessments have not yet been published.</small></span><span class="availability-badge planned">PLANNED</span></div>';
       const counts=lessons.length?published+' published · '+inDev+' in development':'Detailed lesson sequence not yet published';
