@@ -121,3 +121,11 @@ The earlier Pages permission failure recorded in the initial implementation log 
 - Corrected the same selector mismatch for lesson section navigation, phase disclosure updates, progress rendering and other multi-element control collections.
 - Kept lesson availability rules, all lesson content, phase boundaries and local progress data unchanged.
 - Validation status: source-level corrections committed; quality workflow and Pages deployment must complete. Browser-based click-through and rendered visual verification remain outstanding.
+
+
+## 2026-12-30 — Lesson reading focus and persistent title
+- Increased the desktop separation between the fixed learning-path navigation and the lesson reading column, and increased the separation between lesson content and the Learning Studio section rail.
+- Reworked the lesson title pin from a zero-height sticky element into a 44px sticky row with a negative bottom margin. This keeps the title row in the lesson column's scroll context while avoiding a permanent blank gap in the document flow.
+- Kept the title visibility controlled by the existing lesson-header IntersectionObserver and retained the responsive mobile layout.
+- Updated the stylesheet cache key. Lesson content and progress storage remain unchanged.
+- Validation status: source change committed; automated checks, Pages deployment and rendered browser verification are pending.
