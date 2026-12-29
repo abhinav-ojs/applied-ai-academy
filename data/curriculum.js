@@ -1813,7 +1813,7 @@ window.ACADEMY = {
               ],
               [
                 "Mutability and aliasing: two names can refer to one list",
-                "A list can be changed after it is created. If you assign `second = first`, Python does not create a second independent list; both names refer to the same list object. Changing it through either name is visible through the other. This is called **aliasing**. If you need a shallow copy of the outer list, use `first.copy()` or `first[:]`. A shallow copy does not recursively copy nested objects, so nested lists or dictionaries may still be shared. Understanding this distinction prevents surprising side effects when a collection is passed to another part of a program."
+                "A list can be changed after it is created. If you assign `second = first`, Python does not create a second independent list; both names refer to the same list object. Changing it through either name is visible through the other. This is called **aliasing**. ==If you need a separate list, assignment is not enough.== If you need a shallow copy of the outer list, use `first.copy()` or `first[:]`. A shallow copy does not recursively copy nested objects, so nested lists or dictionaries may still be shared. Understanding this distinction prevents surprising side effects when a collection is passed to another part of a program."
               ],
               [
                 "Tuples: ordered groupings that should not be reassigned",
@@ -1825,7 +1825,7 @@ window.ACADEMY = {
               ],
               [
                 "Read, update and safely access dictionary values",
-                "Use `record[\"status\"]` to retrieve a required key. If the key is missing, this raises `KeyError`. Use `record.get(\"status\")` when a key may be absent; `get()` returns `None` by default, or a fallback you provide. Assigning `record[\"status\"] = \"reviewed\"` updates an existing key or creates it if it does not exist. `update()` applies multiple key-value changes. `keys()`, `values()` and `items()` expose views of dictionary contents; `items()` is especially useful when iterating over key-value pairs. Choose direct indexing when missing data should be treated as an error, and `get()` when absence is an expected case."
+                "Use `record[\"status\"]` to retrieve a required key. ==Direct indexing raises `KeyError` when a key is missing.== Use `record.get(\"status\")` when a key may be absent; `get()` returns `None` by default, or a fallback you provide. Assigning `record[\"status\"] = \"reviewed\"` updates an existing key or creates it if it does not exist. `update()` applies multiple key-value changes. `keys()`, `values()` and `items()` expose views of dictionary contents; `items()` is especially useful when iterating over key-value pairs. Choose direct indexing when missing data should be treated as an error, and `get()` when absence is an expected case."
               ],
               [
                 "Nested collections: represent records as dictionaries in a list",
