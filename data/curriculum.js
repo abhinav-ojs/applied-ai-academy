@@ -289,7 +289,7 @@ window.ACADEMY = {
           "Install Git for Windows from https://git-scm.com/download/win. Use the standard installer options unless you have a specific preference, then reopen the terminal.",
           "Open the applied-ai-labs project folder in VS Code using File → Open Folder. Do not open only hello.py.",
           "Open Terminal → New Terminal in VS Code. Verify Python with python --version (or py --version) and Git with git --version."
-]
+            ],
             "steps": [
               [
                 "Create the project folder",
