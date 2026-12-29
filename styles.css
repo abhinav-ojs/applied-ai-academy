@@ -2601,3 +2601,208 @@ body.course-started .main-area {
   #view-curriculum .curriculum-phase { min-width:0; }
   #view-curriculum .lesson-row { grid-template-columns:46px minmax(0,1fr) 16px !important; gap:7px; }
 }
+
+
+/* Mobile layout correction — explicit two-row navigation and stable curriculum grid. */
+@media (max-width:760px) {
+  :root { --nav-height:158px; }
+  .topbar {
+    position:sticky;
+    top:0;
+    z-index:80;
+    display:grid;
+    grid-template-columns:42px minmax(0,1fr) 88px;
+    grid-template-rows:44px auto;
+    align-items:center;
+    gap:8px 8px;
+    min-height:var(--nav-height);
+    padding:9px 12px 8px;
+    overflow:visible;
+  }
+  .menu-toggle {
+    display:inline-grid !important;
+    grid-column:1;
+    grid-row:1;
+    width:40px;
+    height:40px;
+    margin:0;
+    z-index:3;
+  }
+  .top-brand {
+    grid-column:2;
+    grid-row:1;
+    min-width:0;
+    width:100%;
+    margin:0;
+    gap:8px;
+    overflow:hidden;
+  }
+  .top-brand-mark { flex:0 0 36px; width:36px; height:36px; }
+  .top-brand-copy {
+    display:block;
+    min-width:0;
+    overflow:hidden;
+    font-size:11px;
+    line-height:1.25;
+    white-space:normal;
+  }
+  .top-brand-copy small { display:none !important; }
+  .top-actions {
+    grid-column:3;
+    grid-row:1;
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+    gap:6px;
+    width:88px;
+    min-width:88px;
+    margin:0;
+  }
+  .top-actions > .icon-button,
+  .settings-wrap > .icon-button {
+    flex:0 0 40px;
+    width:40px;
+    height:40px;
+    padding:0;
+  }
+  .top-start-course,.sync-status { display:none !important; }
+  .top-nav {
+    grid-column:1/-1;
+    grid-row:2;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    grid-auto-rows:minmax(38px,auto);
+    align-items:stretch;
+    justify-content:stretch;
+    gap:4px;
+    width:100%;
+    min-width:0;
+    margin:0;
+    padding:0;
+    overflow:visible;
+  }
+  .top-nav-link {
+    display:flex;
+    min-width:0;
+    min-height:38px;
+    align-items:center;
+    justify-content:center;
+    padding:7px 4px;
+    border-radius:9px;
+    font-size:12px;
+    line-height:1.15;
+    white-space:normal;
+    text-align:center;
+  }
+  .sidebar {
+    position:fixed;
+    top:var(--nav-height);
+    bottom:0;
+    left:0;
+    z-index:95;
+    width:min(86vw,340px);
+    height:auto;
+    max-height:calc(100dvh - var(--nav-height));
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    transform:translateX(-105%);
+    visibility:hidden;
+    pointer-events:none;
+  }
+  .sidebar.open {
+    transform:translateX(0);
+    visibility:visible;
+    pointer-events:auto;
+  }
+  .sidebar-backdrop {
+    position:fixed;
+    inset:var(--nav-height) 0 0;
+    z-index:90;
+    display:block;
+    border:0;
+    background:rgba(4,10,20,.62);
+  }
+  .sidebar-backdrop[hidden] { display:none !important; }
+  #view-curriculum,
+  #view-curriculum .curriculum-list,
+  #view-curriculum .curriculum-phase,
+  #view-curriculum .lesson-list {
+    width:100%;
+    min-width:0;
+    max-width:100%;
+  }
+  #view-curriculum .curriculum-phase { overflow:hidden; }
+  #view-curriculum .lesson-list { padding:0 10px 8px; }
+  #view-curriculum .lesson-row {
+    display:grid !important;
+    grid-template-columns:48px minmax(0,1fr) 18px !important;
+    grid-auto-flow:row;
+    align-items:start;
+    gap:8px;
+    width:100%;
+    min-width:0;
+    max-width:100%;
+    padding:13px 4px;
+  }
+  #view-curriculum .lesson-row > .lesson-day {
+    display:block;
+    grid-column:1 !important;
+    grid-row:1 !important;
+    width:auto;
+    min-width:0;
+    white-space:nowrap;
+    font-size:10px;
+  }
+  #view-curriculum .lesson-row > .lesson-row-copy {
+    display:grid;
+    grid-column:2 !important;
+    grid-row:1 !important;
+    width:100%;
+    min-width:0;
+    max-width:100%;
+    gap:5px;
+    overflow-wrap:anywhere;
+    word-break:normal;
+  }
+  #view-curriculum .lesson-row-copy > .lesson-row-title {
+    display:flex;
+    min-width:0;
+    max-width:100%;
+    flex-wrap:wrap;
+    align-items:flex-start;
+    gap:6px;
+  }
+  #view-curriculum .lesson-row-copy strong,
+  #view-curriculum .lesson-row-copy small {
+    display:block;
+    min-width:0;
+    max-width:100%;
+    overflow-wrap:anywhere;
+    word-break:normal;
+  }
+  #view-curriculum .lesson-row-copy strong { font-size:13px; line-height:1.4; }
+  #view-curriculum .lesson-row-copy small { font-size:12px; line-height:1.5; }
+  #view-curriculum .lesson-row .availability-badge {
+    grid-column:auto !important;
+    grid-row:auto !important;
+    margin:0;
+    max-width:100%;
+  }
+  #view-curriculum .lesson-row > .lesson-state {
+    display:block;
+    grid-column:3 !important;
+    grid-row:1 !important;
+    margin:0;
+    text-align:center;
+  }
+}
+@media (max-width:520px) {
+  :root { --nav-height:158px; }
+  .topbar { grid-template-columns:40px minmax(0,1fr) 86px; column-gap:7px; }
+  .top-actions { width:86px; min-width:86px; gap:5px; }
+  .top-actions > .icon-button,
+  .settings-wrap > .icon-button { flex-basis:40px; width:40px; height:40px; }
+  .top-nav { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .top-nav-link { font-size:11px; padding-inline:2px; }
+  #view-curriculum .lesson-row { grid-template-columns:46px minmax(0,1fr) 16px !important; gap:7px; }
+}
