@@ -162,3 +162,13 @@ The earlier Pages permission failure recorded in the initial implementation log 
 - Corrected a malformed collection-selector token in sidebar rendering that would otherwise interrupt phase disclosure event registration.
 - Preserved lesson content, phase/day sequence, four-section lesson contract and progress key `aaea-progress-v1`.
 - Validation: source-level review only. Automated workflow, responsive rendering, sticky-scroll interaction, keyboard checks and Pages deployment remain to be confirmed.
+
+
+## 2026-12-30 — Day 9: Data formats: JSON and CSV
+
+- Published the complete Day 9 lesson in Phase 1 without changing the six-phase, 90-day roadmap or the four-section lesson contract.
+- Concept covers serialization/deserialization, JSON types and Python mappings, JSON file/string APIs, syntax versus schema validation, CSV headers/quoting, DictReader/DictWriter, format selection and a layered import-transform-export design.
+- Application builds a dual-format batch pipeline with separate loaders, shared validation and summary logic, and JSON/CSV exports. Includes malformed input handling, expected output, troubleshooting and controlled experiments.
+- Added four progressive exercises and nine quiz questions. The engineering challenge asks learners to separate format adapters from a shared internal data contract.
+- Used only renderer-supported teaching block types. Updated the asset cache token to `day9-json-csv-20261230-1`.
+- Source-level validation: lesson schema contains the four required sections, four exercises, nine quiz questions and supported teaching blocks; focus-highlight markers are balanced. Automated quality checks, execution of the complete application, browser rendering and Pages deployment remain to be confirmed.
