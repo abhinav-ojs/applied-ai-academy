@@ -66,7 +66,7 @@
     window.scrollTo({top:0,behavior:prefs.reduceMotion?'auto':'smooth'});
   }
   function updateSidebarExpandControl() {
-    const groups=$('.side-phase-group');
+    const groups=$$('.side-phase-group');
     const allOpen=groups.length>0 && groups.every(group=>group.open);
     const button=$('#side-expand-all');
     if(!button) return;
