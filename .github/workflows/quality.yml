@@ -18,6 +18,7 @@ jobs:
         run: |
           node --check app.js
           node --check data/curriculum.js
+          node scripts/check-highlights.js
       - name: Check required site files
         run: |
           test -s index.html
