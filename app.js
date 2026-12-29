@@ -60,14 +60,32 @@
     if(focusWasInSidebar)$('#main-content').focus();
     window.scrollTo({top:0,behavior:prefs.reduceMotion?'auto':'smooth'});
   }
+  function updateSidebarExpandControl() {
+    const groups=$('.side-phase-group');
+    const allOpen=groups.length>0 && groups.every(group=>group.open);
+    const button=$('#side-expand-all');
+    if(!button) return;
+    button.textContent=allOpen?'Collapse all':'Expand all';
+    button.setAttribute('aria-label',allOpen?'Collapse all learning phases':'Expand all learning phases');
+    button.setAttribute('aria-expanded',String(allOpen));
+  }
   function renderSidebar() {
     $('#side-phases').innerHTML=ACADEMY.phases.map(p=>{
       const lessons=p.lessons||[];
       const lessonItems=lessons.length
         ? lessons.map(l=>'<a class="side-lesson" href="#lesson/day-'+l.day+'"><span>Day '+String(l.day).padStart(2,'0')+'</span><strong>'+esc(l.title)+'</strong><span class="side-lesson-state">'+(state.completed.includes(l.day)?'✓':'→')+'</span></a>').join('')
         : '<p class="side-phase-note">Day-wise lessons for this phase have not been published yet.</p>';
-      return '<details class="side-phase-group" data-phase="'+p.id+'" '+(p.id===getPhase(state.lastDay).id?'open':'')+'><summary><span class="side-phase-copy"><strong>'+p.id+'. '+esc(p.name)+'</strong><small>DAYS '+p.start+'–'+p.end+'</small></span><span class="side-phase-chevron" aria-hidden="true">+</span></summary><div class="side-phase-lessons">'+lessonItems+'</div></details>';
+      return '<details class="side-phase-group" data-phase="'+p.id+'" '+(p.id===getPhase(state.lastDay).id?'open':'')+'><summary><span class="side-phase-copy"><strong>'+p.id+'. '+esc(p.name)+'</strong><small>DAYS '+p.start+'–'+p.end+'</small></span><span class="side-phase-chevron" aria-hidden="true"></span></summary><div class="side-phase-lessons">'+lessonItems+'</div></details>';
     }).join('');
+    $('.side-phase-group').forEach(group=>group.addEventListener('toggle',updateSidebarExpandControl));
+    const toggle=$('#side-expand-all');
+    if(toggle) toggle.addEventListener('click',()=>{
+      const groups=$('.side-phase-group');
+      const shouldExpand=groups.some(group=>!group.open);
+      groups.forEach(group=>{group.open=shouldExpand;});
+      updateSidebarExpandControl();
+    });
+    updateSidebarExpandControl();
   }
   function phaseProgress(p) { const days=(p.lessons||[]).map(l=>l.day); return days.length ? Math.round(days.filter(d=>state.completed.includes(d)).length/days.length*100) : 0; }
   function lessonAvailability(l) {
