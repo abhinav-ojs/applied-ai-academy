@@ -168,7 +168,7 @@ window.ACADEMY = {
                 "Make at least two meaningful Git commits."
               ],
               "expected": "A repository with a working script, useful setup instructions and a readable commit history.",
-              "evaluation": ["The README gives prerequisites and exact run instructions.", "At least two commits have meaningful messages.", "A fresh terminal run follows the README successfully."]
+              "evaluation": ["The README gives prerequisites and exact run instructions.", "At least two commits have meaningful messages.", "A fresh terminal run follows the README successfully."],
               "hint": "A good README answers: what is this, what is required, and how do I run it?",
               "solution": "Create hello.py, write a README with a Python 3 prerequisite and the command python hello.py, then commit the program and documentation separately. Verify from a fresh terminal that the stated command works.",
               "explanation": "Reproducibility is an engineering habit: someone else should be able to reproduce the same basic result from clear instructions."
