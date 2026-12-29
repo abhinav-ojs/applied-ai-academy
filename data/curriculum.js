@@ -585,7 +585,7 @@ window.ACADEMY = {
               ],
               [
                 "Strings, booleans and comparisons",
-                "A **string** is text enclosed in quotes. Single and double quotes both create strings, and an **f-string** such as f\"Files: {file_count}\" inserts evaluated expressions into text. A **boolean** has exactly two values: True and False. Comparison operators such as ==, !=, <, <=, > and >= produce booleans. Do not confuse = (assignment) with == (comparison). Python is case-sensitive: True is a boolean literal, while true is treated as a name and will fail unless you defined it. Comparisons are the foundation for later conditions and input validation."
+                "A **string** is text enclosed in quotes. Single and double quotes both create strings, and an **f-string** such as f\"Files: {file_count}\" inserts evaluated expressions into text. A **boolean** has exactly two values: True and False. Comparison operators such as `==`, `!=`, `<`, `<=`, `>` and `>=` produce booleans. Do not confuse = (assignment) with == (comparison). Python is case-sensitive: True is a boolean literal, while true is treated as a name and will fail unless you defined it. Comparisons are the foundation for later conditions and input validation."
               ],
               [
                 "Conversion, input and the boundary between text and numbers",
@@ -1565,7 +1565,7 @@ window.ACADEMY = {
                 "Produces an index and a score for each item, making the printed record numbers human-friendly."
               ],
               [
-                "if score == 0: ... break",
+                "`if score == 0:` ... `break`",
                 "Treats the zero score as a blocking missing value and exits the loop immediately."
               ],
               [
