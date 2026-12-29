@@ -1737,3 +1737,37 @@ body.course-started .main-area {
 :root[data-theme="light"] .teaching-note{background:#edf5eb}
 :root[data-theme="light"] .teaching-note p{color:#354736}
 @media(max-width:620px){.ide-workspace{grid-template-columns:28px minmax(0,1fr)}.ide-explorer{display:none}.ide-menubar{gap:9px;font-size:9px}.ide-window pre{font-size:12px!important;padding:10px!important}.process-diagram{display:grid}.process-arrow{transform:rotate(0deg)}.chapter-intro{font-size:15px!important}}
+
+/* Focus-first teaching typography and reference code presentation */
+.lesson-section p,.lesson-section li{font-size:15.5px;line-height:1.95}
+.lesson-section h2{font-size:clamp(25px,3vw,32px);line-height:1.25;letter-spacing:-.5px}
+.lesson-section h3{font-size:19px;line-height:1.4}
+.term-emphasis{font-weight:800;color:var(--text);text-decoration:underline;text-decoration-color:var(--mint);text-decoration-thickness:2px;text-underline-offset:4px}
+.focus-mark{background:rgba(240,190,75,.17);color:var(--text);padding:1px 5px;border-radius:4px;font-weight:750}
+.inline-notation{font:600 .9em 'DM Mono',Consolas,monospace;color:var(--mint);background:var(--surface);border:1px solid var(--line);padding:2px 6px;border-radius:5px;white-space:nowrap}
+.reference-code{margin:24px 0 12px;border:1px solid #263347;border-radius:8px;overflow:hidden;background:#0f1726;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.reference-code .code-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:#121d2d;border-bottom:1px solid #263347;color:#b9c7d8;font:12px 'DM Mono',Consolas,monospace}
+.reference-code .code-head>span{display:flex;align-items:center;gap:9px;min-width:0;flex-wrap:wrap}
+.reference-code .code-head small{flex-basis:100%;padding-left:17px;color:#8e9bb0;font:italic 11px/1.5 'DM Mono',Consolas,monospace}
+.code-file-dot{width:8px;height:8px;display:inline-block;border-radius:50%;background:#65c8d0;flex:0 0 auto}
+.reference-code .copy-code{flex:0 0 auto;padding:6px 10px;border:1px solid #46556a;border-radius:5px;background:#1c2b40;color:#d9e5f3;font:11px 'DM Mono',monospace;cursor:pointer}
+.reference-code .copy-code:hover{background:#293c56}
+.reference-code-panel{margin:0!important;padding:20px 24px 22px!important;max-width:100%;overflow-x:auto!important;white-space:pre!important;background:#0f1726!important;color:#e5edf7!important;font:500 18px/1.85 'DM Mono',Consolas,'Courier New',monospace!important;tab-size:4}
+.reference-code-panel code{font:inherit!important;color:inherit!important;text-shadow:none!important;background:transparent!important}
+.reference-code-panel .token.comment{color:#8290a5!important;font-style:italic}
+.reference-code-panel .token.string{color:#f0ca7a!important}
+.reference-code-panel .token.keyword{color:#c792ea!important}
+.reference-code-panel .token.function{color:#83d5e5!important}
+.reference-code-panel .token.builtin{color:#83d5e5!important}
+.reference-code-panel .token.number{color:#f28b9c!important}
+.reference-code-panel .token.operator{color:#e1e8f0!important}
+.reference-code-panel .token.punctuation{color:#c8d2df!important}
+.reference-code-panel .token.class-name{color:#80cbc4!important}
+.reference-code-panel .token.interpolation{color:#e5edf7!important}
+.reference-code-panel .token.format-string{color:#f0ca7a!important}
+.reference-code-panel .token.boolean{color:#f28b9c!important}
+.reference-code-panel .token.constant{color:#f28b9c!important}
+:root[data-theme="light"] .term-emphasis{color:#202a38}
+:root[data-theme="light"] .inline-notation{color:#176d70;background:#eaf2f4;border-color:#cbdde0}
+:root[data-theme="light"] .focus-mark{color:#273244;background:#fff1c9}
+@media(max-width:700px){.reference-code-panel{font-size:15px!important;padding:16px!important}.lesson-section p,.lesson-section li{font-size:14.5px}}
