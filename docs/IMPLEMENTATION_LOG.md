@@ -188,3 +188,10 @@ The earlier Pages permission failure recorded in the initial implementation log 
 - Kept the existing glossary renderer and two-item term/definition data shape unchanged; no new UI or dependency was introduced.
 - Updated the curriculum script cache key so browsers request the revised glossary data.
 - Validation: source-level check confirmed the glossary data shape remains an array of term/definition pairs and contains 38 entries. Automated workflow, browser rendering and Pages deployment remain to be confirmed.
+
+
+## 2026-12-30 — Glossary aligned to published lessons
+- Re-audited the curriculum data: Days 1–9 are complete; Days 10–14 are still lesson stubs and were not used as sources for glossary entries.
+- Expanded the glossary from 38 to 74 entries and sorted terms alphabetically. The additions cover development environment and command-line concepts, Python expressions and core types, sequence access, function documentation and side effects, file modes and encoding, exception diagnostics, and Git workflow terminology taught in Days 1–9.
+- Retained the existing term/definition pair schema and renderer. Updated the curriculum script cache key.
+- Validation: curriculum parse and lesson availability audit confirmed nine published lessons (Days 1–9), five unpublished stubs (Days 10–14), and 74 glossary entries with two string fields each. Browser rendering, automated workflow completion and Pages deployment remain unverified.
