@@ -224,3 +224,13 @@ The earlier Pages permission failure recorded in the initial implementation log 
 - Refined mobile lesson title and introduction typography while preserving the lesson body reading hierarchy, curriculum data, four-section order, lesson content and local progress key `aaea-progress-v1`.
 - Bumped CSS and JavaScript cache tokens to `mobile-studio-refine-20261230-1`.
 - Validation status: source-level review of layout, selector targeting, observer offset and preserved lesson structure completed. Automated workflow, 320px/390px browser rendering, light-theme checks, touch interaction and Pages deployment are pending; no visual verification is claimed.
+
+
+## 2026-12-30 — Mobile drawer scrolling and persistent lesson navigation
+- Made the mobile learning-path drawer a bounded flex column: phase navigation now owns its own vertical scroll region, while the drawer heading and progress/profile footer remain available.
+- Locked background page scrolling while the drawer is open and contained touch/overscroll behaviour within the phase list. Kept the drawer surface opaque and layered it above the backdrop.
+- Added a compact four-section lesson navigation row that appears below the sticky lesson title after the lesson introduction scrolls away. It reuses existing section activation and completion state, so the four-section learning model and progress semantics remain unchanged.
+- Aligned the sticky lesson title and section navigation below the mobile global header; modestly reduced lesson-intro spacing without shrinking body copy.
+- Preserved curriculum content, route structure and local progress key `aaea-progress-v1`.
+- Updated CSS and JavaScript cache tokens to `mobile-drawer-tabs-20261230-1`.
+- Validation: source-level checks and JavaScript syntax validation completed. Browser rendering, mobile touch/scroll testing, theme checks and deployment verification remain pending.
