@@ -259,6 +259,20 @@ window.ACADEMY = {
                 "text": "Open the project folder → edit and save a `.py` file → check the **terminal**'s folder → run the interpreter → inspect the output → stage and **commit** with **Git**. When a step fails, diagnose that step instead of changing unrelated tools."
               }
             ],
+            "checkpoints": [
+              {
+                "prompt": "VS Code opens successfully, but the command python --version fails in PowerShell. What should you check before reinstalling anything?",
+                "answer": "Try py --version, reopen the terminal, and verify the selected interpreter in VS Code. If the launcher works, Python is installed; the python command may simply not be available on PATH."
+              },
+              {
+                "prompt": "You save hello.py and see the new output. Have you created a Git checkpoint?",
+                "answer": "No. Saving updates the file on disk. A Git checkpoint requires staging the intended change with git add and recording it with git commit."
+              },
+              {
+                "prompt": "Why can a script fail to find data/input.csv even when the file exists?",
+                "answer": "A relative path is resolved from the process's current working directory, which may not be the folder you expected. Inspect the location with Get-Location and confirm the path."
+              }
+            ],
             "takeaways": [
               "**VS Code** edits code; Python executes it.",
               "The **terminal** starts programs in a current **working directory**.",
@@ -270,10 +284,12 @@ window.ACADEMY = {
           "application": {
             "scenario": "Create a small academy workspace, run a Python script from the **terminal** and save the first project checkpoint in **Git**.",
             "setup": [
-              "Install a current stable Python 3 release from python.org. During Windows installation, enable the option to add Python to `PATH` if offered.",
-              "Install Visual Studio Code and open it.",
-              "Open a new **terminal** in **VS Code** using Terminal → New Terminal."
-            ],
+          "Install a current stable Python 3 release from python.org. During Windows installation, enable the option to add Python to PATH if offered. Reopen PowerShell after installation.",
+          "Install Visual Studio Code and open it. In Extensions, install the official Python extension published by Microsoft.",
+          "Install Git for Windows from https://git-scm.com/download/win. Use the standard installer options unless you have a specific preference, then reopen the terminal.",
+          "Open the applied-ai-labs project folder in VS Code using File → Open Folder. Do not open only hello.py.",
+          "Open Terminal → New Terminal in VS Code. Verify Python with python --version (or py --version) and Git with git --version."
+]
             "steps": [
               [
                 "Create the project folder",
