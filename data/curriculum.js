@@ -2530,7 +2530,7 @@ window.ACADEMY = {
               ],
               [
                 "Return a value instead of only displaying it",
-                "The `return` statement sends a result back to the caller and ends the current function call. The caller can store that result, pass it to another function or use it in a condition. `print()` displays information; it does not provide that information as a reusable result. A function that prints an average is harder to reuse in another calculation than one that returns the average. A function with no explicit return statement returns `None`. This is a common source of confusion: a printed value can appear in the terminal even though the caller received `None`."
+                "The **`return` statement** sends a result back to the caller and ends the current function call. The caller can store that result, pass it to another function or use it in a condition. `print()` displays information; it does not provide that information as a reusable result. ==A displayed value is not automatically a returned value.== A function that prints an average is harder to reuse in another calculation than one that returns the average. A function with no explicit return statement returns `None`. This is a common source of confusion: a printed value can appear in the terminal even though the caller received `None`."
               ],
               [
                 "Control flow inside a function",
@@ -2542,11 +2542,11 @@ window.ACADEMY = {
               ],
               [
                 "Default parameter values",
-                "A parameter can have a default value, such as `def label_status(status, prefix=\"Status\"):`. The caller may omit that argument and Python uses the default. Parameters without defaults must come before parameters with defaults. Defaults should represent a sensible, stable choice. Avoid mutable defaults such as `items=[]` for a list that the function will modify: default objects are created once when the function is defined and reused across calls. Use `None` as the default and create a fresh list inside the function when a new list is needed."
+                "A **default parameter** can have a default value, such as `def label_status(status, prefix=\"Status\"):`. The caller may omit that argument and Python uses the default. Parameters without defaults must come before parameters with defaults. Defaults should represent a sensible, stable choice. Avoid **mutable default arguments** such as `items=[]` for a list that the function will modify: default objects are created once when the function is defined and reused across calls. ==A mutable default can retain changes between separate function calls.== Use `None` as the default and create a fresh list inside the function when a new list is needed."
               ],
               [
                 "Scope: where a name can be used",
-                "A variable created inside a function is normally **local** to that function. It can be used while that call is running, but code outside the function cannot refer to it by that local name. Parameters are local names too. A name defined at module level is a global name and can be read inside a function, but relying on global mutable state makes behaviour harder to predict. Prefer passing required information as parameters and returning results. This makes dependencies visible in the function signature and helps callers understand what the function needs."
+                "A variable created inside a function is normally **local** to that function. It can be used while that call is running, but code outside the function cannot refer to it by that local name. Parameters are local names too. A name defined at module level is a global name and can be read inside a function, but relying on **global mutable state** makes behaviour harder to predict. ==Pass dependencies as arguments instead of hiding them in global variables.== Prefer passing required information as parameters and returning results. This makes dependencies visible in the function signature and helps callers understand what the function needs."
               ],
               [
                 "Functions should have clear responsibilities",
@@ -3185,7 +3185,7 @@ window.ACADEMY = {
               ],
               [
                 "How Python finds a module",
-                "When Python sees an import, it searches locations described by its import system. For beginner projects, important locations include the directory of the script being run, the configured module search path and installed package locations. `sys.path` is a list of locations Python searches. A file existing somewhere on your computer does not mean Python can import it. Check spelling, folder layout, the launch command and the module search path rather than moving files randomly."
+                "When Python sees an import, it searches locations described by its import system. For beginner projects, important locations include the directory of the script being run, the configured module search path and installed package locations. The **module search path**, `sys.path`, is a list of locations Python searches. A file existing somewhere on your computer does not mean Python can import it. Check spelling, folder layout, the launch command and the module search path rather than moving files randomly."
               ],
               [
                 "The launch command matters",
@@ -3197,7 +3197,7 @@ window.ACADEMY = {
               ],
               [
                 "The __name__ variable and the main guard",
-                "Every module has a special variable named `__name__`. When a file is run directly as the program, its `__name__` is set to `\"__main__\"`. When another module imports it, `__name__` is set to its import name. The pattern `if __name__ == \"__main__\": main()` therefore runs the application entry point only during direct execution. It prevents an imported module from unexpectedly starting the application."
+                "Every module has a special variable named `__name__`. When a file is run directly as the program, its `__name__` is set to `\"__main__\"`. When another module imports it, `__name__` is set to its import name. The **main guard**, `if __name__ == \"__main__\": main()` therefore runs the application entry point only during direct execution. It prevents an imported module from unexpectedly starting the application. ==Importing a module should not accidentally launch its whole application.=="
               ],
               [
                 "Packages group related modules",
@@ -3209,7 +3209,7 @@ window.ACADEMY = {
               ],
               [
                 "Import direction and circular imports",
-                "If `main.py` imports `reports.py`, and `reports.py` imports `metrics.py`, the dependency direction is understandable. A **circular import** occurs when modules depend on each other in a cycle, such as A importing B while B imports A. One module may be only partially initialised when the other tries to access its names. Reduce circular dependencies by moving shared logic into a third module, passing dependencies as arguments, or redesigning which module coordinates the workflow."
+                "If `main.py` imports `reports.py`, and `reports.py` imports `metrics.py`, the dependency direction is understandable. A **circular import** occurs when modules depend on each other in a cycle, such as A importing B while B imports A. One module may be only partially initialised when the other tries to access its names. Reduce circular dependencies by moving shared logic into a third module, passing dependencies as arguments, or redesigning which module coordinates the workflow. ==Keep dependencies flowing in one clear direction.=="
               ],
               [
                 "Built-in, standard-library and third-party modules",
