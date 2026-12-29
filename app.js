@@ -222,7 +222,7 @@
     $$('.lesson-tab').forEach(t=>t.addEventListener('click',()=>activate(t.dataset.tab)));
     $$('[data-tab-link]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();activate(link.dataset.tabLink);}));
     $$('[data-next-section]').forEach(button=>button.addEventListener('click',()=>{activate(button.dataset.nextSection);$('.lesson-tabs').scrollIntoView({behavior:prefs.reduceMotion?'auto':'smooth',block:'start'});}));
-    $('.details-toggle').forEach(b=>b.addEventListener('click',()=>{const content=b.nextElementSibling;const open=content.classList.toggle('open');b.setAttribute('aria-expanded',String(open));b.textContent=open?(b.dataset.kind==='hint'?'Hide hint':'Hide solution'):(b.dataset.kind==='hint'?'Show hint':'Reveal solution');}));
+    $$('.details-toggle').forEach(b=>b.addEventListener('click',()=>{const content=b.nextElementSibling;const open=content.classList.toggle('open');b.setAttribute('aria-expanded',String(open));b.textContent=open?(b.dataset.kind==='hint'?'Hide hint':'Hide solution'):(b.dataset.kind==='hint'?'Show hint':'Reveal solution');}));
     $$('.copy-code').forEach(b=>b.addEventListener('click',async()=>{const code=b.closest('.code-block').querySelector('code,pre')?.innerText||'';try{await navigator.clipboard.writeText(code);toast('Copied to clipboard');}catch(_){toast('Clipboard access unavailable');}}));
     $$('.section-complete').forEach(b=>b.addEventListener('click',()=>{state.sectionDone[sectionKey(day,b.dataset.completeSection)]=true;save();updateSectionProgress(day);toast('Section progress saved');}));
     const form=$('#quiz-form');
