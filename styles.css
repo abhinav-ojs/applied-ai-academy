@@ -1742,7 +1742,7 @@ body.course-started .main-area {
 .lesson-section p,.lesson-section li{font-size:15.5px;line-height:1.95}
 .lesson-section h2{font-size:clamp(25px,3vw,32px);line-height:1.25;letter-spacing:-.5px}
 .lesson-section h3{font-size:19px;line-height:1.4}
-.term-emphasis{font-weight:800;color:var(--text);text-decoration:underline;text-decoration-color:var(--mint);text-decoration-thickness:2px;text-underline-offset:4px}
+.term-emphasis{font-weight:600;color:var(--text)}
 .focus-mark{background:rgba(240,190,75,.17);color:var(--text);padding:1px 5px;border-radius:4px;font-weight:750}
 .inline-notation{font:600 .9em 'DM Mono',Consolas,monospace;color:var(--mint);background:var(--surface);border:1px solid var(--line);padding:2px 6px;border-radius:5px;white-space:nowrap}
 .reference-code{margin:24px 0 12px;border:1px solid #263347;border-radius:8px;overflow:hidden;background:#0f1726;box-shadow:0 8px 24px rgba(0,0,0,.12)}
@@ -1767,7 +1767,7 @@ body.course-started .main-area {
 .reference-code-panel .token.format-string{color:#f0ca7a!important}
 .reference-code-panel .token.boolean{color:#f28b9c!important}
 .reference-code-panel .token.constant{color:#f28b9c!important}
-:root[data-theme="light"] .term-emphasis{color:#202a38}
+:root[data-theme="light"] .term-emphasis{font-weight:600;color:var(--text)}
 :root[data-theme="light"] .inline-notation{color:#176d70;background:#eaf2f4;border-color:#cbdde0}
 :root[data-theme="light"] .focus-mark{color:#273244;background:#fff1c9}
 @media(max-width:700px){.reference-code-panel{font-size:15px!important;padding:16px!important}.lesson-section p,.lesson-section li{font-size:14.5px}}
@@ -1856,7 +1856,7 @@ body.course-started .main-area {
 .reference-code{margin:20px 0 10px;border-radius:10px}
 .reference-code .code-head{font-size:11px}
 .reference-code-panel{font-size:16px!important;line-height:1.8!important;padding:18px 20px!important}
-.term-emphasis{text-decoration-thickness:1.5px;text-underline-offset:3px}
+.term-emphasis{font-weight:600;color:var(--text)}
 .inline-notation{white-space:normal;overflow-wrap:anywhere}
 @media(max-width:760px){
  .chapter-outcomes{grid-template-columns:1fr;gap:14px;padding:16px}
