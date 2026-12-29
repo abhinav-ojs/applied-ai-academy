@@ -195,3 +195,11 @@ The earlier Pages permission failure recorded in the initial implementation log 
 - Expanded the glossary from 38 to 74 entries and sorted terms alphabetically. The additions cover development environment and command-line concepts, Python expressions and core types, sequence access, function documentation and side effects, file modes and encoding, exception diagnostics, and Git workflow terminology taught in Days 1–9.
 - Retained the existing term/definition pair schema and renderer. Updated the curriculum script cache key.
 - Validation: curriculum parse and lesson availability audit confirmed nine published lessons (Days 1–9), five unpublished stubs (Days 10–14), and 74 glossary entries with two string fields each. Browser rendering, automated workflow completion and Pages deployment remain unverified.
+
+
+## 2026-12-30 — Mobile navigation and curriculum layout repair
+- Rebuilt the mobile header into a clear three-part first row (menu, compact Academy identity, display/settings controls) and a visible two-row, three-column navigation grid. All five destinations, including Portfolio, are now discoverable without horizontal scrolling.
+- Kept the hamburger explicitly visible on mobile and raised the learning-path drawer and backdrop above page content. The drawer begins below the full mobile header and retains its independent scrolling.
+- Reasserted a constrained three-column curriculum lesson-row grid at mobile widths, with explicit placement and wrapping for day, lesson copy, availability and completion state. This prevents the lesson title/subtitle from collapsing into a narrow column.
+- Tightened mobile phase summaries and availability spacing while preserving the desktop curriculum layout, all route targets, lesson availability, content and progress storage.
+- Updated the application cache token. Source-level implementation only; real-device browser, touch, viewport and deployment verification remain outstanding.
