@@ -160,3 +160,10 @@ Before shipping a design change:
 - Consolidate or remove obsolete CSS overrides rather than adding endless cascade patches.
 
 Do not claim a rendered visual review unless screenshots or browser rendering were actually inspected.
+
+
+## 10. Learning-path and curriculum refinements (2026-12-30)
+- The Learning Path rail uses a muted surface distinct from the main canvas, lighter phase headers, compact lesson links and a low-emphasis footer. The current lesson is identified by an accent edge and a soft tint rather than a full high-contrast outline.
+- Non-lesson destinations use the full available page canvas. The left rail width is reserved only while a lesson is open.
+- Curriculum phases retain the accordion model, but the phase header and availability summary avoid duplicate status text. Lesson availability sits beside the lesson title so learners can scan each day without tracking a distant status column.
+- Existing colors, typography, progress semantics and curriculum data remain the source of truth.
