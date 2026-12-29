@@ -103,3 +103,13 @@ The earlier Pages permission failure recorded in the initial implementation log 
 - Added a compact sticky lesson-title strip that appears after the full lesson header scrolls out of view.
 - Preserved all four lesson sections, lesson content, completion controls, active-section persistence and the existing progress storage key.
 - Updated asset cache tokens for the renderer and stylesheet. Source-level implementation only; browser rendering, viewport, keyboard and assistive-technology checks remain outstanding.
+
+
+## 2026-12-30 — Academy identity and learning-path navigation
+- Replaced the inconsistent letter-based header and sidebar marks with one shared geometric Academy symbol, stored as a reusable SVG asset. The mark uses the established blue-and-amber palette and contains no text so it remains legible at small sizes.
+- Unified logo sizing and alignment in the sidebar and global header; preserved the existing Academy wordmark and naming.
+- Rebuilt the sidebar's learning-path heading with a keyboard-operable Expand all / Collapse all control. Mixed phase states resolve to Expand all; activating the control opens or closes every phase together.
+- Made the phase-and-lesson list the independently scrollable middle region of the fixed-height sidebar. Brand/header and learner progress/profile areas remain anchored; scrolling is contained within the lesson list and uses a visible, restrained scrollbar.
+- Preserved native details/summary phase disclosure, automatic opening of the current phase, all lesson links, curriculum data, lesson content and progress storage key `aaea-progress-v1`.
+- Updated application and stylesheet cache tokens. No curriculum or lesson data was modified.
+- Validation: source-level review only. Browser rendering, viewport, keyboard and assistive-technology testing remain outstanding; deployment must be confirmed from the corresponding GitHub Actions run.
