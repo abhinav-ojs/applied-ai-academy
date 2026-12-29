@@ -1935,8 +1935,8 @@ body.course-started .main-area {
 }
 @media (max-width:760px) {
   .lesson-layout { display:flex; flex-direction:column; gap:18px; }
+  .lesson-sidebar { order:0; position:static; width:100%; max-height:none; overflow:visible; }
   .lesson-main { order:1; }
-  .lesson-sidebar { order:2; position:static; width:100%; max-height:none; overflow:visible; }
   .lesson-title-pin { top:68px; }
   .lesson-section { scroll-margin-top:124px; }
 }
