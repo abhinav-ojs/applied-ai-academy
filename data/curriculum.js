@@ -16,7 +16,7 @@ window.ACADEMY = {
           "duration": "90–120 min",
           "level": "Beginner",
           "objectives": [
-            "Understand the role of the editor, **terminal**, **interpreter** and version control.",
+            "Understand the role of the editor, **terminal**, interpreter and version control.",
             "Verify a working Python **development environment**.",
             "Run and inspect your first Python program."
           ],
@@ -25,23 +25,23 @@ window.ACADEMY = {
             "No prior programming experience is required."
           ],
           "concept": {
-            "intro": "This lesson is a guided workshop, not a list of definitions. By the end, you will have a working project folder, a **Python **interpreter**** you can launch from the **terminal**, a script you understand, and a **Git** checkpoint. We will build the mental model first, then perform each action and inspect the evidence that it worked.",
+            "intro": "This lesson is a guided workshop, not a list of definitions. By the end, you will have a working project folder, a **Python interpreter** you can launch from the **terminal**, a script you understand, and a **Git** checkpoint. We will build the mental model first, then perform each action and inspect the evidence that it worked.",
             "sections": [
               [
                 "The job of a **development environment**",
-                "A **development environment** is the complete set of tools and conventions used to create and run software. Think of a workshop: the workbench is where you arrange materials, tools perform different jobs, and a notebook records what changed. In software, the project folder is the workbench, the editor is where you write, the **interpreter** runs your program, the **terminal** starts commands, and **Git** records project history. A reliable environment makes work repeatable: you can close the editor, return tomorrow, and still know where the project lives and how to run it."
+                "A **development environment** is the complete set of tools and conventions used to create and run software. Think of a workshop: the workbench is where you arrange materials, tools perform different jobs, and a notebook records what changed. In software, the project folder is the workbench, the editor is where you write, the interpreter runs your program, the **terminal** starts commands, and **Git** records project history. A reliable environment makes work repeatable: you can close the editor, return tomorrow, and still know where the project lives and how to run it."
               ],
               [
-                "Editor, language and **interpreter** are different things",
-                "Python is a programming language: it defines the **syntax** and meaning of instructions such as print(\"Hello\"). **VS Code** is an editor: it helps you create and inspect text files. The **Python **interpreter**** is a separate executable that reads Python instructions and runs them. Installing an editor does not automatically install every language runtime. This separation is useful when diagnosing failures: if VS Code opens but `python --version` fails in the **terminal**, the editor is working while the command-line interpreter setup needs attention."
+                "Editor, language and interpreter are different things",
+                "Python is a programming language: it defines the **syntax** and meaning of instructions such as print(\"Hello\"). **VS Code** is an editor: it helps you create and inspect text files. The **Python interpreter** is a separate executable that reads Python instructions and runs them. Installing an editor does not automatically install every language runtime. This separation is useful when diagnosing failures: if VS Code opens but `python --version` fails in the **terminal**, the editor is working while the command-line interpreter setup needs attention."
               ],
               [
                 "What happens when you run a Python file",
-                "When you type python `hello`.py``, the **terminal** asks Windows to start the Python executable and passes hello.py as an argument. Python locates and reads the file, checks that its **syntax** is valid, then executes its statements. `print()` sends text to **standard output**; the terminal displays it. If Python cannot parse a statement or encounters an error during execution, it reports an error and a **traceback**. A traceback is a diagnostic trail that helps identify where execution failed. The terminal is not interpreting Python itself; it is launching the **interpreter**."
+                "When you type python `hello.py`, the **terminal** asks Windows to start the Python executable and passes hello`.py` as an argument. Python locates and reads the file, checks that its **syntax** is valid, then executes its statements. `print()` sends text to **standard output**; the terminal displays it. If Python cannot parse a statement or encounters an error during execution, it reports an error and a **traceback**. A traceback is a diagnostic trail that helps identify where execution failed. The terminal is not interpreting Python itself; it is launching the interpreter."
               ],
               [
                 "Folders, `path`s and the current **working directory**",
-                "The **filesystem** organises data into drives, folders and files. An absolute `path` identifies a location from the root of a drive, for example C:\\Users\\Learner\\applied-ai-labs\\`hello`.py``. A **relative path**, such as hello.py or data\\input.csv, is resolved from the process's current **working directory**. The working directory is the folder active for the command, and it is not guaranteed to be the folder containing the script. In **PowerShell**, `Get-Location` or pwd displays it; cd changes it. If a file cannot be found, check the working directory and the spelling of the path before changing your Python code."
+                "The **filesystem** organises data into drives, folders and files. An absolute `path` identifies a location from the root of a drive, for example C:\\Users\\Learner\\applied-ai-labs\\`hello.py`. A **relative path**, such as hello`.py` or data\\input.csv, is resolved from the process's current **working directory**. The working directory is the folder active for the command, and it is not guaranteed to be the folder containing the script. In **PowerShell**, `Get-Location` or pwd displays it; cd changes it. If a file cannot be found, check the working directory and the spelling of the path before changing your Python code."
               ],
               [
                 "**Git**: **working tree**, **staging area** and commits",
@@ -49,11 +49,11 @@ window.ACADEMY = {
               ],
               [
                 "A practical mental model: one action, one responsibility",
-                "Use this sequence whenever you work: edit a file in **VS Code**; save it; use the **terminal** to run Python; inspect the output or **traceback**; change the source; run it again; use **Git** to record a meaningful checkpoint. Each tool has one clear responsibility. When something fails, identify the layer: file not saved, wrong folder, **interpreter** not found, Python error, or Git not configured. This is more effective than reinstalling everything or randomly changing settings."
+                "Use this sequence whenever you work: edit a file in **VS Code**; save it; use the **terminal** to run Python; inspect the output or **traceback**; change the source; run it again; use **Git** to record a meaningful checkpoint. Each tool has one clear responsibility. When something fails, identify the layer: file not saved, wrong folder, interpreter not found, Python error, or Git not configured. This is more effective than reinstalling everything or randomly changing settings."
               ],
               [
                 "Essential now, supporting next, advanced later",
-                "Essential for Day 1: open a project folder, open the integrated **terminal**, verify Python, run one `.py` file, identify the **working directory**, read a basic error and make a `**Git** **commit**`. Supporting: install the official Python extension, select the **interpreter** in **VS Code**, use the Explorer and learn basic editor navigation. Advanced and deliberately deferred: virtual environments, dependency management, branching workflows, automated tests, pre-commit hooks, containers and CI. These are important engineering topics, but they make more sense once the first repeatable workflow is understood."
+                "Essential for Day 1: open a project folder, open the integrated **terminal**, verify Python, run one `.py` file, identify the **working directory**, read a basic error and make a `Git commit`. Supporting: install the official Python extension, select the interpreter in **VS Code**, use the Explorer and learn basic editor navigation. Advanced and deliberately deferred: virtual environments, dependency management, branching workflows, automated tests, pre-**commit** hooks, containers and CI. These are important engineering topics, but they make more sense once the first repeatable workflow is understood."
               ]
             ],
             "teaching": [
@@ -77,10 +77,10 @@ window.ACADEMY = {
                   [
                     "**VS Code**",
                     "Creates and edits project files; provides navigation and debugging interfaces.",
-                    "It is not the **Python **interpreter****."
+                    "It is not the **Python interpreter**."
                   ],
                   [
-                    "**Python **interpreter****",
+                    "**Python interpreter**",
                     "Executes Python **source code**.",
                     "It is not the editor or project file manager."
                   ],
@@ -103,7 +103,7 @@ window.ACADEMY = {
               {
                 "type": "diagram",
                 "steps": [
-                  "You write `hello`.py``",
+                  "You write `hello.py`",
                   "Save the file",
                   "**Terminal** launches python",
                   "Python executes statements",
@@ -121,7 +121,7 @@ window.ACADEMY = {
               {
                 "type": "note",
                 "label": "Important distinction",
-                "text": "The **terminal** command python `hello`.py`` is not Python **source code**. It is a command entered into **PowerShell**. The lines beginning with print(...) belong inside the hello.py file."
+                "text": "The **terminal** command python `hello.py` is not Python **source code**. It is a command entered into **PowerShell**. The lines beginning with print(...) belong inside the hello`.py` file."
               },
               {
                 "type": "heading",
@@ -146,7 +146,7 @@ window.ACADEMY = {
                   [
                     "Python 3.x.x",
                     "A Python command was found and started.",
-                    "Continue to create and run `hello`.py``."
+                    "Continue to create and run `hello.py`."
                   ],
                   [
                     "python is not recognized",
@@ -155,7 +155,7 @@ window.ACADEMY = {
                   ],
                   [
                     "Neither command works",
-                    "The **interpreter** or launcher is not available through these commands.",
+                    "The interpreter or launcher is not available through these commands.",
                     "Check installation and reopen the **terminal** after installation."
                   ],
                   [
@@ -175,7 +175,7 @@ window.ACADEMY = {
                 "language": "text",
                 "caption": "The folder structure you will create",
                 "code": "applied-ai-labs/\n└── hello.py",
-                "explain": "Open the applied-ai-labs folder itself in **VS Code**. The Explorer should show `hello`.py`` beneath that folder. Later lessons will add folders for data, tests and application code."
+                "explain": "Open the applied-ai-labs folder itself in **VS Code**. The Explorer should show `hello.py` beneath that folder. Later lessons will add folders for data, tests and application code."
               },
               {
                 "type": "code",
@@ -193,8 +193,8 @@ window.ACADEMY = {
                 "type": "diagram",
                 "steps": [
                   "**Working tree**\nYour edited files",
-                  "**Staging area**\nChanges selected with `**git** add`",
-                  "Repository history\nSnapshots recorded by `**git** **commit**`"
+                  "**Staging area**\nChanges selected with `git add`",
+                  "Repository history\nSnapshots recorded by `git commit`"
                 ]
               },
               {
@@ -203,7 +203,7 @@ window.ACADEMY = {
                 "language": "**powershell**",
                 "caption": "Inspect, stage and **commit** a project file",
                 "code": "git init\ngit status\ngit add hello.py\ngit status\ngit commit -m \"Add first Python script\"\ngit log -1 --oneline",
-                "explain": "`**git** init` creates repository metadata in the current folder. `git status` shows the state. `git add` `hello`.py`` stages that file. `git **commit**` records the staged snapshot. `git log -1 --oneline` verifies that a commit now exists."
+                "explain": "`git init` creates repository metadata in the current folder. `git status` shows the state. `git add` `hello.py` stages that file. `git commit` records the staged snapshot. `git log -1 --oneline` verifies that a **commit** now exists."
               },
               {
                 "type": "note",
@@ -228,7 +228,7 @@ window.ACADEMY = {
                     "Try `py --version`; reopen **PowerShell** after installation; inspect `PATH` only if needed."
                   ],
                   [
-                    "No such file: `hello`.py``",
+                    "No such file: `hello.py`",
                     "Wrong **working directory** or filename.",
                     "Run `Get-Location` and `Get-ChildItem`; confirm the file is saved in the open folder."
                   ],
@@ -256,7 +256,7 @@ window.ACADEMY = {
               {
                 "type": "callout",
                 "label": "REMEMBER THIS WORKFLOW",
-                "text": "Open the project folder → edit and save a `.py` file → check the **terminal**'s folder → run the **interpreter** → inspect the output → stage and **commit** with **Git**. When a step fails, diagnose that step instead of changing unrelated tools."
+                "text": "Open the project folder → edit and save a `.py` file → check the **terminal**'s folder → run the interpreter → inspect the output → stage and **commit** with **Git**. When a step fails, diagnose that step instead of changing unrelated tools."
               }
             ],
             "takeaways": [
@@ -285,16 +285,16 @@ window.ACADEMY = {
               ],
               [
                 "Create and run a script",
-                "Create `hello`.py`` in the project folder. Add the code shown below, save it, and run python hello.py in the **terminal**."
+                "Create `hello.py` in the project folder. Add the code shown below, save it, and run python hello`.py` in the **terminal**."
               ],
               [
                 "Initialise **Git**",
-                "Run `**git** init`, then `git status`. Configure your identity once with git config --global user.name \"Your Name\" and git config --global user.email \"you@example.com\". Stage and **commit** the file."
+                "Run `git init`, then `git status`. Configure your identity once with **git** config --global user.name \"Your Name\" and git config --global user.email \"you@example.com\". Stage and **commit** the file."
               ]
             ],
             "code": "academy_name = \"Applied AI Engineering Academy\"\nlearner = \"Future AI Engineer\"\n\nprint(f\"Welcome to {academy_name}, {learner}!\")\nprint(\"Environment check: successful.\")",
             "output": "Welcome to Applied AI Engineering Academy, Future AI Engineer!\nEnvironment check: successful.",
-            "explanation": "The two variables store text values. The **f-string** inserts their values into the output. `print()` writes text to **standard output**, which the **terminal** displays. The script has no external dependencies, so it is a clean first test of the **interpreter**.",
+            "explanation": "The two variables store text values. The **f-string** inserts their values into the output. `print()` writes text to **standard output**, which the **terminal** displays. The script has no external dependencies, so it is a clean first test of the interpreter.",
             "codeWalkthrough": [
               [
                 "academy_name = ...",
@@ -317,11 +317,11 @@ window.ACADEMY = {
             "troubleshooting": [
               [
                 "python is not recognized",
-                "Try `py --version`. If it works, run the script with py `hello`.py`` for now. If neither works, confirm Python installation and reopen the **terminal**."
+                "Try `py --version`. If it works, run the script with py `hello.py` for now. If neither works, confirm Python installation and reopen the **terminal**."
               ],
               [
                 "No such file or directory",
-                "Run `Get-Location` and `Get-ChildItem`. Change into the folder containing `hello`.py``, check the spelling and save the file."
+                "Run `Get-Location` and `Get-ChildItem`. Change into the folder containing `hello.py`, check the spelling and save the file."
               ],
               [
                 "The output did not change",
@@ -361,7 +361,7 @@ window.ACADEMY = {
               ],
               "hint": "Start with import sys. The version information is available as `sys.version_info`.",
               "solution": "import sys\nprint(\"Python version:\", sys.version_info)",
-              "explanation": "sys is part of Python's standard library, so it does not need separate installation. version_info exposes **interpreter** version components."
+              "explanation": "sys is part of Python's standard library, so it does not need separate installation. version_info exposes interpreter version components."
             },
             {
               "level": "02 · APPLICATION",
@@ -370,7 +370,7 @@ window.ACADEMY = {
               "objective": "Practise files, strings and the current **working directory**.",
               "requirements": [
                 "Use `path`lib.Path.",
-                "Use ``Path`.cwd()` to display the current **working directory**.",
+                "Use `Path.cwd()` to display the current **working directory**.",
                 "Use descriptive **variable** names."
               ],
               "expected": "A readable three-line project summary.",
@@ -389,14 +389,14 @@ window.ACADEMY = {
               "problem": "A script runs in **VS Code** but fails in a **terminal** with 'python is not recognized'. Write a troubleshooting sequence that isolates the cause.",
               "objective": "Use evidence-based debugging instead of reinstalling tools immediately.",
               "requirements": [
-                "Check the **interpreter** using both `python --version` and `py --version`.",
+                "Check the interpreter using both `python --version` and `py --version`.",
                 "Check the current **working directory** using pwd or cd.",
                 "Explain when `PATH` configuration is relevant."
               ],
-              "expected": "A sequence that distinguishes an **interpreter** installation issue from a `path` or working-directory problem.",
+              "expected": "A sequence that distinguishes an interpreter installation issue from a `path` or working-directory problem.",
               "evaluation": [
                 "The diagnosis tests commands before recommending reinstallations.",
-                "It distinguishes **interpreter** discovery from the current-folder problem.",
+                "It distinguishes interpreter discovery from the current-folder problem.",
                 "Each proposed action is linked to an observable result."
               ],
               "hint": "The py launcher can work even when the python command is not on `PATH`.",
@@ -409,9 +409,9 @@ window.ACADEMY = {
               "problem": "Prepare a tiny repository that another beginner can clone or download and run without guessing what to do.",
               "objective": "Combine environment verification, documentation and version control.",
               "requirements": [
-                "Include `hello`.py`` and README.md.",
+                "Include `hello.py` and README.md.",
                 "README must state the Python requirement and exact run command.",
-                "Make at least two meaningful `**Git** **commit**`s."
+                "Make at least two meaningful `Git commit`s."
               ],
               "expected": "A repository with a working script, useful setup instructions and a readable **commit** history.",
               "evaluation": [
@@ -429,12 +429,12 @@ window.ACADEMY = {
               "q": "Which tool actually executes a `.py` file?",
               "options": [
                 "**VS Code**",
-                "**Python **interpreter****",
+                "**Python interpreter**",
                 "**Git**",
                 "File Explorer"
               ],
               "answer": 1,
-              "why": "The **Python **interpreter**** reads and executes Python instructions. **VS Code** is primarily the editor in this setup."
+              "why": "The **Python interpreter** reads and executes Python instructions. **VS Code** is primarily the editor in this setup."
             },
             {
               "q": "What does the **terminal**'s current **working directory** determine?",
@@ -459,7 +459,7 @@ window.ACADEMY = {
               "why": "The py launcher indicates a Python installation is discoverable. The python command may not be on `PATH`."
             },
             {
-              "q": "What is a `**Git** **commit**`?",
+              "q": "What is a `Git commit`?",
               "options": [
                 "A programming language",
                 "A named checkpoint in repository history",
@@ -485,7 +485,7 @@ window.ACADEMY = {
               "options": [
                 "Screen brightness",
                 "Current **working directory** and relative `path`",
-                "`**Git** **commit**` message",
+                "`Git commit` message",
                 "Python theme"
               ],
               "answer": 1,
@@ -494,8 +494,8 @@ window.ACADEMY = {
             {
               "q": "Which statement about **VS Code** is most accurate?",
               "options": [
-                "It is the **Python **interpreter****",
-                "It is an editor that can integrate with a **Python **interpreter****",
+                "It is the **Python interpreter**",
+                "It is an editor that can integrate with a **Python interpreter**",
                 "It replaces **Git**",
                 "It is required by Python"
               ],
@@ -506,7 +506,7 @@ window.ACADEMY = {
               "q": "Why make a small environment-check script before starting a larger project?",
               "options": [
                 "It proves the whole project will work",
-                "It isolates whether the basic **interpreter** and **terminal** workflow work",
+                "It isolates whether the basic interpreter and **terminal** workflow work",
                 "It installs every dependency",
                 "It creates an online account"
               ],
@@ -514,7 +514,7 @@ window.ACADEMY = {
               "why": "A minimal test reduces the number of possible failure causes before more complexity is introduced."
             }
           ],
-          "competency": "Independently create a project folder, verify a **Python **interpreter****, run a script from the **terminal**, diagnose a basic environment issue and **commit** a reproducible starter project to **Git**."
+          "competency": "Independently create a project folder, verify a **Python interpreter**, run a script from the **terminal**, diagnose a basic environment issue and **commit** a reproducible starter project to **Git**."
         },
         {
           "day": 2,
