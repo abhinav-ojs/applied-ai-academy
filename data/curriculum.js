@@ -17,7 +17,7 @@ window.ACADEMY = {
           "level": "Beginner",
           "objectives": [
             "Understand the role of the editor, terminal, interpreter and version control.",
-            "Verify a working Python development environment.",
+            "Verify a working Python **development environment**.",
             "Run and inspect your first Python program."
           ],
           "prerequisites": [
@@ -25,7 +25,7 @@ window.ACADEMY = {
             "No prior programming experience is required."
           ],
           "concept": {
-            "intro": "This lesson is a guided workshop, not a list of definitions. By the end, you will have a working project folder, a Python interpreter you can launch from the terminal, a script you understand, and a Git checkpoint. We will build the mental model first, then perform each action and inspect the evidence that it worked.",
+            "intro": "This lesson is a guided workshop, not a list of definitions. By the end, you will have a working project folder, a **Python interpreter** you can launch from the terminal, a script you understand, and a Git checkpoint. We will build the mental model first, then perform each action and inspect the evidence that it worked.",
             "sections": [
               [
                 "The job of a development environment",
@@ -37,15 +37,15 @@ window.ACADEMY = {
               ],
               [
                 "What happens when you run a Python file",
-                "When you type python `hello.py`, the terminal asks Windows to start the Python executable and passes hello`.py` as an argument. Python locates and reads the file, checks that its syntax is valid, then executes its statements. `print()` sends text to standard output; the terminal displays it. If Python cannot parse a statement or encounters an error during execution, it reports an error and a traceback. A traceback is a diagnostic trail that helps identify where execution failed. The terminal is not interpreting Python itself; it is launching the interpreter."
+                "When you type python `hello.py`, the terminal asks Windows to start the Python executable and passes hello`.py` as an argument. Python locates and reads the file, checks that its syntax is valid, then executes its statements. `print()` sends text to **standard output**; the terminal displays it. If Python cannot parse a statement or encounters an error during execution, it reports an error and a **traceback**. A traceback is a diagnostic trail that helps identify where execution failed. The terminal is not interpreting Python itself; it is launching the interpreter."
               ],
               [
-                "Folders, `path`s and the current working directory",
-                "The filesystem organises data into drives, folders and files. An absolute `path` identifies a location from the root of a drive, for example C:\\Users\\Learner\\applied-ai-labs\\`hello.py`. A relative path, such as hello`.py` or data\\input.csv, is resolved from the process's current working directory. The working directory is the folder active for the command, and it is not guaranteed to be the folder containing the script. In PowerShell, `Get-Location` or pwd displays it; cd changes it. If a file cannot be found, check the working directory and the spelling of the path before changing your Python code."
+                "Folders, `path`s and the current **working directory**",
+                "The filesystem organises data into drives, folders and files. An absolute `path` identifies a location from the root of a drive, for example C:\\Users\\Learner\\applied-ai-labs\\`hello.py`. A **relative path**, such as hello`.py` or data\\input.csv, is resolved from the process's current working directory. The working directory is the folder active for the command, and it is not guaranteed to be the folder containing the script. In PowerShell, `Get-Location` or pwd displays it; cd changes it. If a file cannot be found, check the working directory and the spelling of the path before changing your Python code."
               ],
               [
-                "Git: working tree, staging area and commits",
-                "Git is a version-control system. The working tree is the project as it currently exists on disk. The staging area is where you select the changes that should go into the next snapshot. A commit records the staged snapshot in the repository history. `git status` summarises what is modified, staged or untracked; `git add` selects changes; `git commit` records them. Saving a file and committing it are different actions. Save updates the file on disk; commit records a deliberate checkpoint. Git is valuable because it makes changes inspectable and reversible, but it is not a replacement for an off-device backup."
+                "Git: **working tree**, **staging area** and commits",
+                "Git is a **version-control system**. The working tree is the project as it currently exists on disk. The staging area is where you select the changes that should go into the next snapshot. A **commit** records the staged snapshot in the repository history. `git status` summarises what is modified, staged or untracked; `git add` selects changes; `git commit` records them. Saving a file and committing it are different actions. Save updates the file on disk; commit records a deliberate checkpoint. Git is valuable because it makes changes inspectable and reversible, but it is not a replacement for an off-device backup."
               ],
               [
                 "A practical mental model: one action, one responsibility",
