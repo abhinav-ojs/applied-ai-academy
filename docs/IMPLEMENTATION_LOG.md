@@ -144,3 +144,11 @@ The earlier Pages permission failure recorded in the initial implementation log 
 ### Follow-up implementation correction
 - Corrected the active lesson and phase navigation loops to use collection selectors, avoiding a single-element query result being treated as an array.
 - Made current lesson matching use the explicit day number in the lesson link, avoiding an escaped-regex ambiguity in the route state update.
+
+
+## 2026-12-30 — Learning-path visual hierarchy and page-canvas correction
+- Diagnosed the blank left gutter on non-lesson pages: the final shared layout rule reserved 272px for the hidden lesson sidebar on every route. The main canvas now uses the full viewport on Home, Overview, Curriculum, Glossary and Portfolio; only Learning Studio reserves the rail width.
+- Refined the learning-path panel into a quieter navigation rail: softened surface contrast, reduced phase/lesson typography and control weight, replaced the heavy active-lesson outline with a restrained accent edge, and simplified the streak/profile footer.
+- Reworked curriculum lesson rows so availability appears beside each lesson title instead of in a distant column. Removed the duplicated phase availability label and tightened the phase header, count strip and row rhythm.
+- Preserved curriculum ordering, lesson availability, navigation targets, the six-phase structure, and progress storage key `aaea-progress-v1`.
+- Validation: source-level review only; no browser rendering, keyboard, responsive theme, or automated workflow result is claimed in this change.
