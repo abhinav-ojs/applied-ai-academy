@@ -3155,7 +3155,6 @@ body.course-started .main-area {
 @media (max-width:760px) {
   html.sidebar-open,
   body.sidebar-open { overflow:hidden; overscroll-behavior:none; }
-  body.sidebar-open { touch-action:none; }
   .sidebar {
     z-index:95; display:flex; flex-direction:column; height:auto;
     max-height:calc(100dvh - var(--nav-height)); overflow:hidden;
