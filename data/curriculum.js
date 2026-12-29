@@ -88,7 +88,20 @@ window.ACADEMY = {
             "code": "academy_name = \"Applied AI Engineering Academy\"\nlearner = \"Future AI Engineer\"\n\nprint(f\"Welcome to {academy_name}, {learner}!\")\nprint(\"Environment check: successful.\")",
             "output": "Welcome to Applied AI Engineering Academy, Future AI Engineer!\nEnvironment check: successful.",
             "explanation": "The two variables store text values. The f-string inserts their values into the output. print() writes text to standard output, which the terminal displays. The script has no external dependencies, so it is a clean first test of the interpreter.",
+            "codeWalkthrough": [
+              ["academy_name = ...", "Creates a variable named academy_name and stores a string value in it. A variable is a name that refers to a value."],
+              ["learner = ...", "Creates a second variable. Keeping the learner name separate means it can be changed without rewriting the output sentence."],
+              ["print(f\"Welcome ...\")", "The f before the opening quote creates an f-string. Expressions inside braces are evaluated and inserted into the resulting text."],
+              ["print(\"Environment check...\")", "Calls print() with a regular string. Python displays the string followed by a newline."]
+            ],
             "commands": "git init\ngit status\ngit add hello.py\ngit commit -m \"Create first Python environment check\"",
+            "troubleshooting": [
+              ["python is not recognized", "Try py --version. If it works, run the script with py hello.py for now. If neither works, confirm Python installation and reopen the terminal."],
+              ["No such file or directory", "Run Get-Location and Get-ChildItem. Change into the folder containing hello.py, check the spelling and save the file."],
+              ["The output did not change", "Press Ctrl+S in the editor, verify the filename and folder, then rerun the command. You may have edited a different copy."],
+              ["git is not recognized", "Run git --version. If unavailable, install Git for Windows and reopen the terminal."],
+              ["Git asks who you are", "Set git config --global user.name and user.email, then retry the commit."]
+            ],
             "experiments": [
               "Change the learner variable and run the script again.",
               "Introduce a deliberate spelling error in print and observe the error message. Fix it and rerun.",
@@ -107,6 +120,7 @@ window.ACADEMY = {
                 "Run the script from the VS Code terminal."
               ],
               "expected": "The output includes major, minor and micro Python version values.",
+              "evaluation": ["The script runs from the VS Code terminal.", "The output exposes all three version components.", "The code uses the standard library and has no unnecessary dependencies."],
               "hint": "Start with import sys. The version information is available as sys.version_info.",
               "solution": "import sys\nprint(\"Python version:\", sys.version_info)",
               "explanation": "sys is part of Python's standard library, so it does not need separate installation. version_info exposes interpreter version components."
@@ -122,6 +136,7 @@ window.ACADEMY = {
                 "Use descriptive variable names."
               ],
               "expected": "A readable three-line project summary.",
+              "evaluation": ["The requested folder and file exist.", "The script prints all three pieces of information.", "The displayed path is obtained programmatically, not typed as a fixed string."],
               "hint": "Import Path from pathlib. Path.cwd() returns the process's current working directory.",
               "solution": "from pathlib import Path\n\nproject_name = \"Applied AI Engineering Academy\"\nstudy_goal = \"Build reliable Python foundations\"\nworking_directory = Path.cwd()\n\nprint(\"Project:\", project_name)\nprint(\"Goal:\", study_goal)\nprint(\"Working directory:\", working_directory)",
               "explanation": "pathlib provides object-oriented tools for filesystem paths. Path.cwd() returns the directory from which the process is running; it is not necessarily the directory containing every script you execute."
@@ -137,6 +152,7 @@ window.ACADEMY = {
                 "Explain when PATH configuration is relevant."
               ],
               "expected": "A sequence that distinguishes an interpreter installation issue from a path or working-directory problem.",
+              "evaluation": ["The diagnosis tests commands before recommending reinstallations.", "It distinguishes interpreter discovery from the current-folder problem.", "Each proposed action is linked to an observable result."],
               "hint": "The py launcher can work even when the python command is not on PATH.",
               "solution": "1. Run py --version. If it works, Python is installed and the Windows launcher can locate it. 2. Run python --version. If only this fails, inspect PATH and installation options. 3. In VS Code, verify the selected interpreter. 4. Confirm the terminal is in the intended project folder.",
               "explanation": "A diagnostic sequence changes one variable at a time. This avoids destructive fixes and makes the cause observable."
@@ -152,6 +168,7 @@ window.ACADEMY = {
                 "Make at least two meaningful Git commits."
               ],
               "expected": "A repository with a working script, useful setup instructions and a readable commit history.",
+              "evaluation": ["The README gives prerequisites and exact run instructions.", "At least two commits have meaningful messages.", "A fresh terminal run follows the README successfully."]
               "hint": "A good README answers: what is this, what is required, and how do I run it?",
               "solution": "Create hello.py, write a README with a Python 3 prerequisite and the command python hello.py, then commit the program and documentation separately. Verify from a fresh terminal that the stated command works.",
               "explanation": "Reproducibility is an engineering habit: someone else should be able to reproduce the same basic result from clear instructions."
