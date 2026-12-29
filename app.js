@@ -148,11 +148,17 @@
   function renderGlossary() { $('#glossary-list').innerHTML=ACADEMY.glossary.map(pair=>'<article class="glossary-item"><strong>'+esc(pair[0])+'</strong><p>'+esc(pair[1])+'</p></article>').join(''); }
   const tabs=[['concept','CONCEPT'],['application','APPLICATION'],['exercises','EXERCISES'],['quiz','QUIZ']];
   function richText(value) {
-    return esc(String(value??''))
+    const inlineCode = [];
+    let html = esc(String(value??'')).replace(/\x60([^\x60]+)\x60/g, (_, code) => {
+      const token = '\uE000' + inlineCode.length + '\uE001';
+      inlineCode.push('<code class="inline-notation">' + code + '</code>');
+      return token;
+    });
+    html = html
       .replace(/\*\*([^*]+)\*\*/g,'<strong class="term-emphasis">$1</strong>')
       .replace(/==([^=]+)==/g,'<mark class="focus-mark">$1</mark>')
-      .replace(/\x60([^\x60]+)\x60/g,'<code class="inline-notation">$1</code>')
       .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,'<a class="lesson-resource-link" href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+    return html.replace(/\uE000(\d+)\uE001/g, (_, index) => inlineCode[Number(index)]);
   }
   function renderCodeWindow(block) {
     const language=block.language||'text', code=esc(block.code||''), filename=esc(block.filename||'untitled');
