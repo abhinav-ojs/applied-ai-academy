@@ -241,9 +241,10 @@
     const lessonHeader=$('.lesson-header');
     const lessonContent=$('#lesson-content');
     if(lessonHeader && lessonContent && 'IntersectionObserver' in window){
+      const navHeight=getComputedStyle(document.documentElement).getPropertyValue('--nav-height').trim() || '88px';
       const titleObserver=new IntersectionObserver(entries=>{
         lessonContent.classList.toggle('is-title-pinned',!entries[0].isIntersecting);
-      },{rootMargin:'-92px 0px 0px 0px',threshold:0});
+      },{rootMargin:'-'+navHeight+' 0px 0px 0px',threshold:0});
       titleObserver.observe(lessonHeader);
     }
   }
