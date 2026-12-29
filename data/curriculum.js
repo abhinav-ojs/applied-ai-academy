@@ -560,7 +560,7 @@ window.ACADEMY = {
               ],
               [
                 "Variables are names bound to objects",
-                "A **variable** is a name that refers to a value (more precisely, an object) so your program can use it again. In attempts = 3, Python evaluates the right-hand expression and binds the name attempts to the resulting integer object. The single equals sign is the assignment operator; it does not mean mathematical equality. A later assignment such as attempts = attempts + 1 evaluates the current value, adds one, then rebinds the name to the new result. Choose names that communicate meaning: clip_count is easier to understand than x. Names are labels for values, not little boxes that permanently determine what kind of data can be stored."
+                "A **variable** is a name that refers to a value (more precisely, an object) so your program can use it again. In attempts = 3, Python evaluates the right-hand expression and binds the name attempts to the resulting integer object. ==The single equals sign is the assignment operator; it does not mean mathematical equality.== A later assignment such as attempts = attempts + 1 evaluates the current value, adds one, then rebinds the name to the new result. Choose names that communicate meaning: clip_count is easier to understand than x. Names are labels for values, not little boxes that permanently determine what kind of data can be stored."
               ],
               [
                 "Types describe what values are and what operations mean",
@@ -580,7 +580,7 @@ window.ACADEMY = {
               ],
               [
                 "Conversion, input and the boundary between text and numbers",
-                "Data often arrives as text: keyboard input, CSV cells and many API fields are strings even when they look numeric. input() always returns a string. If you need arithmetic, convert deliberately with int() or float() and handle invalid input. Conversion is not magic: int(\"12\") works, while int(\"twelve\") raises ValueError. Converting a float to int truncates the fractional part toward zero; it does not round to the nearest integer. Keep raw input, validated input and converted values conceptually separate so the program's assumptions remain visible."
+                "Data often arrives as text: keyboard input, CSV cells and many API fields are strings even when they look numeric. ==input() always returns a string.== If you need arithmetic, convert deliberately with int() or float() and handle invalid input. Conversion is not magic: int(\"12\") works, while int(\"twelve\") raises ValueError. Converting a float to int truncates the fractional part toward zero; it does not round to the nearest integer. Keep raw input, validated input and converted values conceptually separate so the program's assumptions remain visible."
               ],
               [
                 "Common type errors and a debugging method",
@@ -1142,7 +1142,7 @@ window.ACADEMY = {
               ],
               [
                 "elif and else: choosing between alternatives",
-                "Use `elif` when another condition should be checked only if earlier conditions were false. Use `else` for the remaining cases when none of the earlier conditions matched. Python checks branches from top to bottom and executes at most one branch in an `if`/`elif`/`else` chain. Order matters: a broad condition placed first can make a narrower condition unreachable. For example, checking `score >= 0` before `score >= 90` means the high-score branch never runs. Put the most specific relevant cases first, or design non-overlapping ranges."
+                "Use `elif` when another condition should be checked only if earlier conditions were false. Use `else` for the remaining cases when none of the earlier conditions matched. Python checks branches from top to bottom and executes at most one branch in an `if`/`elif`/`else` chain. ==Order matters: a broad condition placed first can make a narrower condition unreachable.== For example, checking `score >= 0` before `score >= 90` means the high-score branch never runs. Put the most specific relevant cases first, or design non-overlapping ranges."
               ],
               [
                 "Truthiness: values can act as conditions",
@@ -1150,7 +1150,7 @@ window.ACADEMY = {
               ],
               [
                 "for loops: repeat once for each item",
-                "A `for` loop takes each item from an iterable, one at a time, and runs the indented block for that item. A string provides characters; a list provides its elements; `range()` provides a sequence of integers. In `for attempt in range(3):`, the loop variable is assigned 0, then 1, then 2. The stop value is excluded. A `for` loop is a good choice when you have a collection to process or a known sequence of items. It avoids manually maintaining a counter for many common tasks."
+                "A `for` loop takes each item from an iterable, one at a time, and runs the indented block for that item. A string provides characters; a list provides its elements; `range()` provides a sequence of integers. In `for attempt in range(3):`, the loop variable is assigned 0, then 1, then 2. ==The stop value is excluded.== A `for` loop is a good choice when you have a collection to process or a known sequence of items. It avoids manually maintaining a counter for many common tasks."
               ],
               [
                 "range(): controlling a counted loop",
@@ -1158,7 +1158,7 @@ window.ACADEMY = {
               ],
               [
                 "while loops: repeat while a condition remains true",
-                "A `while` loop checks a condition before each iteration. If it is true, the body runs; then Python checks the condition again. The loop stops when the condition becomes false. This is useful when the number of repetitions is not known in advance, such as asking for input until the user enters a valid choice. The body must make progress toward a stopping condition. If the condition never becomes false, the loop continues indefinitely. Update the relevant variable or use a clear exit path."
+                "A `while` loop checks a condition before each iteration. If it is true, the body runs; then Python checks the condition again. The loop stops when the condition becomes false. This is useful when the number of repetitions is not known in advance, such as asking for input until the user enters a valid choice. ==The body must make progress toward a stopping condition.== If the condition never becomes false, the loop continues indefinitely. Update the relevant variable or use a clear exit path."
               ],
               [
                 "break and continue: changing a loop's path",
@@ -1566,7 +1566,7 @@ window.ACADEMY = {
               ],
               [
                 "A loop runs one fewer or one more time than expected",
-                "Write down the values produced by range(). The stop value is excluded."
+                "Write down the values produced by range(). ==The stop value is excluded.=="
               ],
               [
                 "A while loop never ends",
