@@ -3297,3 +3297,17 @@ body.course-started .main-area {
   }
   .lesson-mobile-tabs .lesson-side-link.active .rail-status { color:var(--mint-ink); }
 }
+
+
+/* Desktop guard: the duplicate compact section rail is mobile-only. */
+@media screen and (min-width:761px) {
+  #lesson-content nav.lesson-mobile-tabs {
+    display:none !important;
+    visibility:hidden !important;
+    height:0 !important;
+    min-height:0 !important;
+    margin:0 !important;
+    padding:0 !important;
+    border:0 !important;
+  }
+}
