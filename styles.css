@@ -1871,3 +1871,8 @@ body.course-started .main-area {
  .exercise-card,.quiz-card{padding:16px}
 }
 @media(prefers-reduced-motion:reduce){.chapter-index-link{transition:none}}
+
+.lesson-resource-link{color:var(--mint);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;font-weight:700}
+.lesson-resource-link:hover{color:var(--text)}
+.lesson-resource-link:focus-visible{outline:2px solid var(--mint);outline-offset:3px;border-radius:2px}
+.details-toggle[aria-expanded="true"]{border-color:var(--mint);color:var(--text)}
