@@ -3914,11 +3914,11 @@ window.ACADEMY = {
               ],
               [
                 "Write, overwrite and append",
-                "File modes define what happens when a file is opened. Mode `\"r\"` reads an existing file. Mode `\"w\"` creates a file if needed and truncates an existing file before writing. Mode `\"a\"` writes at the end, creating the file if it does not exist. Mode `\"x\"` creates a new file but fails if the path already exists. The `\"+\"` modifier enables both reading and writing, but it is not needed for this lesson. Choose the mode deliberately: a typo that changes `\"a\"` to `\"w\"` can erase a report. `Path.write_text()` is a concise way to write an entire string and also replaces existing content."
+                "File modes define what happens when a file is opened. Mode `\"r\"` reads an existing file. ==Mode `\"w\"` truncates an existing file before writing, so its previous contents are lost.== Mode `\"a\"` writes at the end, creating the file if it does not exist. Mode `\"x\"` creates a new file but fails if the path already exists. The `\"+\"` modifier enables both reading and writing, but it is not needed for this lesson. Choose the mode deliberately: a typo that changes `\"a\"` to `\"w\"` can erase a report. `Path.write_text()` is a concise way to write an entire string and also replaces existing content."
               ],
               [
                 "Context managers: let Python close the file",
-                "Opening a file asks the operating system for a resource. The program should release that resource when it has finished, including when an error occurs. A **context manager** is an object used with the `with` statement to manage setup and cleanup around a block. For files, `with path.open(...) as file:` ensures the file is closed when the block exits, whether it exits normally or because an exception is raised. Closing flushes buffered output and releases the handle. Do not rely on the program ending or Python's garbage collector to close files at a particular time."
+                "Opening a file asks the operating system for a resource. The program should release that resource when it has finished, including when an error occurs. A **context manager** is an object used with the `with` statement to manage setup and cleanup around a block. ==A `with` block ensures the file is closed when the block exits, even if an exception interrupts the operation.== Closing flushes buffered output and releases the handle. Do not rely on the program ending or Python's garbage collector to close files at a particular time."
               ],
               [
                 "Paths anchored to the project, not the terminal",
@@ -3926,7 +3926,7 @@ window.ACADEMY = {
               ],
               [
                 "Filesystem errors are part of normal program behaviour",
-                "A path may not exist, may refer to a directory instead of a file, or may be inaccessible because of permissions. A file can disappear between checking and opening it. These are not necessarily programming mistakes; they are conditions a robust application must handle. Python reports many filesystem failures through `OSError` subclasses such as `FileNotFoundError`, `PermissionError` and `IsADirectoryError`. Catch a specific exception when the program can respond meaningfully. Do not catch every exception and continue as if the operation succeeded: that hides defects and can create misleading output."
+                "A path may not exist, may refer to a directory instead of a file, or may be inaccessible because of permissions. ==A file can disappear between checking and opening it, so an `exists()` check cannot replace handling the actual operation.== These are not necessarily programming mistakes; they are conditions a robust application must handle. Python reports many filesystem failures through `OSError` subclasses such as `FileNotFoundError`, `PermissionError` and `IsADirectoryError`. Catch a specific exception when the program can respond meaningfully. Do not catch every exception and continue as if the operation succeeded: that hides defects and can create misleading output."
               ],
               [
                 "Choose the right reading strategy",
@@ -4408,7 +4408,506 @@ window.ACADEMY = {
           "title": "Exceptions and defensive programming",
           "subtitle": "Handle expected failures and make program behaviour predictable.",
           "duration": "2–3 hours",
-          "level": "Beginner"
+          "level": "Beginner",
+          "objectives": [
+            "Explain what an exception is and how Python reports a failed operation.",
+            "Read a traceback to identify the exception type, message and relevant line.",
+            "Use try, except, else and finally to handle expected failures deliberately.",
+            "Catch specific exception types and avoid hiding unrelated programming defects.",
+            "Raise clear exceptions when a function receives invalid data or cannot complete its contract.",
+            "Preserve useful diagnostic context when translating or re-raising an exception.",
+            "Separate input validation, domain rules and application-boundary error handling.",
+            "Build a file-processing workflow that fails clearly and predictably."
+          ],
+          "prerequisites": [
+            "Days 5–7: functions, modules, file paths, reading and writing text files, and basic input validation.",
+            "Comfort with calling functions, return values, if statements and reading a Python traceback."
+          ],
+          "concept": {
+            "intro": "In Day 7, you built a file-processing workflow and saw that files can be missing, inaccessible or malformed. Those conditions are not unusual surprises: they are part of the environment in which software operates. A reliable program does not pretend failures cannot happen. It recognises expected failure conditions, responds at the right boundary and preserves enough information to diagnose problems. Python's exception system is the mechanism that lets one part of a program report a failure while another part decides what to do about it.",
+            "sections": [
+              [
+                "A failure is different from an ordinary result",
+                "A function normally returns a value when it completes its job. Sometimes it cannot do so: a file is missing, text cannot be converted to a number, or a requested key does not exist. Python represents these events as **exceptions**. An exception interrupts the ordinary sequence of statements and starts a search for code that can handle the failure. This is different from returning `None` or `False`: those are ordinary values and only communicate failure if the function's contract explicitly defines them that way. Use a return value for an expected outcome that is part of normal operation; use an exception when the operation cannot fulfil its contract in the current circumstances."
+              ],
+              [
+                "How an exception travels through a program",
+                "When Python encounters a failing operation, it creates or raises an exception object. Execution of the current block stops at that point. Python looks outward for a matching `except` handler: first in the current function, then in the function that called it, and so on up the call stack. This process is called **exception propagation**. If a matching handler is found, its block runs. If no handler is found, the program terminates that execution path and prints a traceback. A traceback is a diagnostic record showing the chain of calls that led to the unhandled exception. The final line normally gives the exception type and message; the frames above it show where the calls occurred."
+              ],
+              [
+                "Read a traceback instead of guessing",
+                "Start at the final line to identify the exception type and message. Then inspect the last relevant frame above it to find the line where the failure occurred. For example, `ValueError: could not convert string to float: 'unknown'` tells you that a conversion received text that is not a valid number. The line number points to the conversion attempt, while earlier frames explain which functions led there. Do not assume the first line of a traceback is the cause. The most useful question is: which operation failed, what input reached it, and which function was responsible for that input?"
+              ],
+              [
+                "Handle a specific expected failure with try and except",
+                "A `try` block marks operations that may fail and for which the program has a recovery path. An `except` block handles a matching exception type. For example, opening a missing file raises `FileNotFoundError`; if the application can ask for another file or report a clear message, it can catch that type. The handler should respond to the failure, not merely suppress it. Keep the `try` block as small as practical so the handler is associated with the operation you intend to protect. If unrelated code is placed in the same block, a matching exception from that code may be mistaken for the file-opening failure."
+              ],
+              [
+                "Use else and finally for different jobs",
+                "The optional `else` block runs only when the `try` block completes without raising an exception. It is useful for success-path work that should not be part of the protected operations. The optional `finally` block runs whether the try block succeeds or fails, including when an exception is propagating. It is intended for cleanup that must happen regardless of outcome. Files are usually better managed with `with`, which already handles closing; `finally` remains useful for other cleanup obligations. The order is `try`, zero or more `except` clauses, optional `else`, then optional `finally`."
+              ],
+              [
+                "Catch the narrowest useful exception",
+                "Python has an exception class hierarchy. Many common operational errors inherit from `Exception`, including `ValueError`, `TypeError`, `FileNotFoundError` and `PermissionError`. Catching `Exception` catches a broad range of ordinary application errors, so it should be reserved for a deliberate boundary where the program can log, translate or report an unexpected failure without pretending it was a specific known condition. Avoid catching `BaseException`: it also includes control-flow exceptions such as `KeyboardInterrupt` and `SystemExit`, which normally should be allowed to work. Prefer the specific type that matches the recovery action."
+              ],
+              [
+                "Multiple handlers and exception groups of types",
+                "A single `try` block can have several `except` clauses. Python checks them in order and runs the first matching handler. Put more specific exception types before broader parent types; otherwise a broad handler can make a later specific handler unreachable. When different exception types need exactly the same response, one handler can accept a tuple such as `except (FileNotFoundError, PermissionError) as error:`. Do not group exceptions merely because they are convenient to list: group them only when the same recovery action is appropriate."
+              ],
+              [
+                "Raise an exception when a function cannot honour its contract",
+                "The `raise` statement signals that a function cannot continue under the supplied conditions. For example, a score parser can raise `ValueError` when a score is outside the allowed range. This makes the contract explicit: valid input produces a result; invalid input raises a meaningful failure. A function should not return a fabricated score such as zero just to avoid an exception, because that converts invalid data into a plausible-looking result. Validate close to the boundary where data enters, and raise an exception when the caller must decide how to respond."
+              ],
+              [
+                "Translate an exception without losing its cause",
+                "Sometimes a low-level exception is technically correct but lacks context useful to the caller. A parser may catch the `ValueError` from `float()` and raise a new `ValueError` that includes the record's line number. Use `raise NewError(...) from error` to preserve the original exception as the cause. This is called **exception chaining**. The traceback then shows both the domain-specific explanation and the original conversion failure. Use a bare `raise` inside an `except` block to re-raise the current exception unchanged; avoid `raise error`, which can alter traceback details."
+              ],
+              [
+                "Validation, exceptions and application boundaries",
+                "Validation checks whether input satisfies known rules: a field is present, a score is numeric, or a status belongs to an allowed set. A validation function can return a structured result when invalid input is an expected business outcome, or raise an exception when the function's contract cannot be fulfilled. The application boundary is the outer part of a program that interacts with users, files, APIs or a command line. It is often the right place to turn expected failures into clear messages or exit statuses. Lower-level functions should usually report problems with precise exceptions rather than printing user-facing messages or deciding how the entire application should terminate."
+              ],
+              [
+                "Defensive programming without hiding defects",
+                "**Defensive programming** means making assumptions explicit, checking conditions at meaningful boundaries and choosing safe behaviour when external conditions are not as expected. It does not mean wrapping every line in `try/except`. Broad silent catches, empty handlers, fabricated defaults and repeated checks that do not prevent a race condition all make systems harder to trust. Catch an error only when you can recover, add useful context, or report it at an appropriate boundary. If an unexpected defect occurs, allow it to remain visible during development so it can be fixed rather than hidden."
+              ]
+            ],
+            "teaching": [
+              {
+                "type": "callout",
+                "label": "DAY 8 OUTCOME",
+                "text": "Design clear failure paths: catch expected exceptions narrowly, raise meaningful errors when contracts are violated, and keep unexpected defects visible."
+              },
+              {
+                "type": "heading",
+                "text": "The normal path and the failure path"
+              },
+              {
+                "type": "diagram",
+                "steps": [
+                  "A function attempts an operation",
+                  "Operation succeeds → continue with a result",
+                  "Operation fails → Python raises an exception",
+                  "Python searches outward for a matching handler",
+                  "Handler responds, or an unhandled traceback is shown"
+                ]
+              },
+              {
+                "type": "code",
+                "filename": "convert_score.py",
+                "language": "python",
+                "caption": "A conversion can succeed or raise ValueError",
+                "code": "score_text = \"0.91\"\nscore = float(score_text)\nprint(score)\n\ninvalid_text = \"unknown\"\nscore = float(invalid_text)  # raises ValueError\nprint(\"This line is not reached\")",
+                "explain": "The first conversion returns a float. The second cannot interpret the text as a number, so Python raises ValueError and stops the current sequence before the final print."
+              },
+              {
+                "type": "code",
+                "filename": "read_input.py",
+                "language": "python",
+                "caption": "Handle the expected missing-file case",
+                "code": "from pathlib import Path\n\ninput_path = Path(\"data\") / \"records.txt\"\n\ntry:\n    text = input_path.read_text(encoding=\"utf-8\")\nexcept FileNotFoundError:\n    print(f\"Input file was not found: {input_path}\")\nelse:\n    print(f\"Loaded {len(text)} characters\")",
+                "explain": "Only the file read is protected. If it succeeds, the else block runs. A different error, such as PermissionError, is not silently treated as a missing file."
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Clause",
+                  "When it runs",
+                  "Typical responsibility"
+                ],
+                "rows": [
+                  [
+                    "try",
+                    "Always entered first",
+                    "Perform the operation that may fail"
+                  ],
+                  [
+                    "except",
+                    "When a matching exception is raised",
+                    "Recover, translate or report the failure"
+                  ],
+                  [
+                    "else",
+                    "Only if try completes without an exception",
+                    "Continue the success path"
+                  ],
+                  [
+                    "finally",
+                    "When leaving the construct, success or failure",
+                    "Perform cleanup that must always happen"
+                  ]
+                ]
+              },
+              {
+                "type": "code",
+                "filename": "try_else_finally.py",
+                "language": "python",
+                "caption": "See the order of the four clauses",
+                "code": "def inspect_score(text):\n    try:\n        score = float(text)\n    except ValueError:\n        print(\"The score is not numeric\")\n    else:\n        print(\"Valid score:\", score)\n    finally:\n        print(\"Score inspection finished\")\n\n\ninspect_score(\"0.88\")\ninspect_score(\"unknown\")",
+                "explain": "The else block runs only for the valid conversion. The finally block runs after both calls. In a real file workflow, use with for file cleanup rather than manually closing a file in finally."
+              },
+              {
+                "type": "code",
+                "filename": "specific_handlers.py",
+                "language": "python",
+                "caption": "Handle different failures with different responses",
+                "code": "from pathlib import Path\n\npath = Path(\"data\") / \"records.txt\"\n\ntry:\n    content = path.read_text(encoding=\"utf-8\")\nexcept FileNotFoundError:\n    print(\"Create or select the input file.\")\nexcept PermissionError:\n    print(\"Choose a location you can read.\")\nelse:\n    print(f\"Read {len(content)} characters.\")",
+                "explain": "The exception type determines the recovery message. The program does not claim that a permission problem means the file is missing."
+              },
+              {
+                "type": "code",
+                "filename": "raise_with_context.py",
+                "language": "python",
+                "caption": "Add a record number while preserving the original cause",
+                "code": "def parse_score(text, line_number):\n    try:\n        return float(text)\n    except ValueError as error:\n        raise ValueError(\n            f\"Line {line_number}: score must be numeric\"\n        ) from error\n\n\nprint(parse_score(\"0.93\", 1))\nprint(parse_score(\"unknown\", 2))",
+                "explain": "The new message explains which record failed. The from error clause preserves the original conversion exception as the cause, so a traceback retains both layers of context."
+              },
+              {
+                "type": "note",
+                "text": "A handler that only says pass discards the failure. Unless ignoring the condition is an explicit, safe part of the design, a silent handler makes debugging and operational reporting harder."
+              },
+              {
+                "type": "note",
+                "text": "Do not catch BaseException for ordinary application recovery. KeyboardInterrupt and SystemExit are control-flow signals that should normally remain effective."
+              }
+            ],
+            "checkpoints": [
+              {
+                "prompt": "A file is missing. Which part of the program should decide whether to show a message, retry or stop?",
+                "answer": "Usually the application boundary, because it knows the user's context and can choose an appropriate recovery action. The file-reading function should report the precise failure rather than print a message and decide the whole application's behaviour."
+              },
+              {
+                "prompt": "Why is catching Exception around an entire program risky?",
+                "answer": "It can catch unrelated defects and make them look like ordinary input problems. A broad handler is justified only at a deliberate boundary with a meaningful logging or reporting policy."
+              },
+              {
+                "prompt": "What is the difference between else and finally?",
+                "answer": "else runs only if the try block succeeds. finally runs when the construct is exited, whether it succeeds or an exception is propagating."
+              },
+              {
+                "prompt": "Why use raise ValueError(...) from error when parsing a record?",
+                "answer": "It adds domain context such as a line number while preserving the original conversion error as the cause in the traceback."
+              }
+            ],
+            "takeaways": [
+              "An exception interrupts normal execution and propagates until a matching handler is found.",
+              "Read a traceback from the final exception message back through the relevant call frames.",
+              "Catch specific exception types when you know how to respond.",
+              "Use else for the success path and finally for unconditional cleanup.",
+              "Raise an exception when a function cannot fulfil its stated contract.",
+              "Use exception chaining to add context without discarding the original cause.",
+              "Handle user-facing recovery at the application boundary and keep unexpected defects visible."
+            ]
+          },
+          "application": {
+            "scenario": "A small batch-review tool reads text records, converts each score and writes a summary. Day 7 established safe paths and file access. Now harden the workflow so missing files, malformed records and invalid scores produce precise failures without hiding programming mistakes.",
+            "setup": [
+              "Use Python 3.10 or later and the standard library only.",
+              "Create a folder named day_08_project with main.py and a data folder.",
+              "Save the sample records exactly as shown in the teaching block. The program creates output/summary.txt when it succeeds."
+            ],
+            "steps": [
+              [
+                "Create the project structure",
+                "Create day_08_project/data. Add records.txt with four comma-separated fields per record: identifier, status and score. The input format is intentionally simple and is not a general CSV format."
+              ],
+              [
+                "Add the complete program",
+                "Create main.py using the code panel. The program keeps parsing and report creation separate, adds line context to invalid values, and catches expected failures in main()."
+              ],
+              [
+                "Run the valid case",
+                "Open a terminal in day_08_project and run `python main.py`. Compare the report with the expected output."
+              ],
+              [
+                "Test a missing file",
+                "Temporarily rename data/records.txt and run again. Observe the clear missing-file message. Restore the filename before the next test."
+              ],
+              [
+                "Test malformed data",
+                "Change one score to `unknown`. The program should report the record line and must not write a success report."
+              ],
+              [
+                "Test the success path again",
+                "Restore the valid score and rerun. Confirm that the report is written and that the previous report is intentionally overwritten."
+              ]
+            ],
+            "code": "from pathlib import Path\n\nPROJECT_DIR = Path(__file__).resolve().parent\nINPUT_PATH = PROJECT_DIR / \"data\" / \"records.txt\"\nOUTPUT_PATH = PROJECT_DIR / \"output\" / \"summary.txt\"\n\n\nclass RecordFormatError(ValueError):\n    \"\"\"Raised when an input record does not match the expected format.\"\"\"\n\n\ndef load_records(path):\n    records = []\n    with path.open(\"r\", encoding=\"utf-8\") as file:\n        for line_number, raw_line in enumerate(file, start=1):\n            line = raw_line.strip()\n            if not line:\n                continue\n            fields = [part.strip() for part in line.split(\",\")]\n            if len(fields) != 3 or not fields[0] or not fields[1]:\n                raise RecordFormatError(\n                    f\"Line {line_number}: expected identifier,status,score\"\n                )\n            try:\n                score = float(fields[2])\n            except ValueError as error:\n                raise RecordFormatError(\n                    f\"Line {line_number}: score must be numeric\"\n                ) from error\n            if not 0 <= score <= 1:\n                raise RecordFormatError(\n                    f\"Line {line_number}: score must be between 0 and 1\"\n                )\n            records.append({\n                \"record_id\": fields[0],\n                \"status\": fields[1],\n                \"score\": score,\n            })\n    return records\n\n\ndef build_report(records):\n    review_count = sum(record[\"status\"] == \"review\" for record in records)\n    average = (\n        sum(record[\"score\"] for record in records) / len(records)\n        if records else None\n    )\n    lines = [\n        \"Batch review summary\",\n        f\"Records processed: {len(records)}\",\n        f\"Review items: {review_count}\",\n        f\"Average score: {average:.2f}\" if average is not None\n        else \"Average score: unavailable\",\n    ]\n    return \"\\n\".join(lines) + \"\\n\"\n\n\ndef write_report(path, report_text):\n    path.parent.mkdir(parents=True, exist_ok=True)\n    path.write_text(report_text, encoding=\"utf-8\")\n\n\ndef main():\n    try:\n        records = load_records(INPUT_PATH)\n        report = build_report(records)\n        write_report(OUTPUT_PATH, report)\n    except FileNotFoundError:\n        print(f\"Input file not found: {INPUT_PATH}\")\n    except PermissionError:\n        print(\"Permission denied while accessing an input or output file.\")\n    except RecordFormatError as error:\n        print(f\"Invalid input: {error}\")\n    else:\n        print(f\"Report written to {OUTPUT_PATH}\")\n\n\nif __name__ == \"__main__\":\n    main()",
+            "output": "Report written to <project>/output/summary.txt\n\nContents of summary.txt:\nBatch review summary\nRecords processed: 4\nReview items: 2\nAverage score: 0.84",
+            "explanation": "load_records() owns file access and validation. It raises RecordFormatError, a specific ValueError subclass, when a record violates the format. A failed float conversion is translated with raise ... from error, preserving its cause. build_report() handles empty input without dividing by zero. write_report() deliberately overwrites the report. main() handles only the expected file and record failures; unexpected defects such as a misspelled function remain visible instead of being hidden by a broad except.",
+            "codeWalkthrough": [
+              [
+                "RecordFormatError(ValueError)",
+                "A custom exception gives record-format failures a meaningful name while remaining compatible with code that catches ValueError."
+              ],
+              [
+                "enumerate(file, start=1)",
+                "Processes the input one line at a time and provides a human-friendly line number."
+              ],
+              [
+                "raise RecordFormatError(...)",
+                "Stops processing when a record cannot satisfy the input contract. The error message identifies the line and the expected format."
+              ],
+              [
+                "raise ... from error",
+                "Adds the record-specific explanation while retaining the original conversion error as the cause."
+              ],
+              [
+                "build_report(records)",
+                "Calculates the report using Python data only. Empty input produces an unavailable average rather than a division-by-zero error."
+              ],
+              [
+                "except FileNotFoundError / PermissionError / RecordFormatError",
+                "Handles known failures separately because each has a different useful response."
+              ],
+              [
+                "else",
+                "Prints success only when loading, report generation and writing all complete without a handled exception."
+              ],
+              [
+                "if __name__ == \"__main__\":",
+                "Keeps the workflow from running when this module is imported."
+              ]
+            ],
+            "commands": "python main.py",
+            "troubleshooting": [
+              [
+                "The program reports a missing input file",
+                "Check that data/records.txt exists and that its spelling and extension are exact. The path is anchored to main.py, not the terminal's current directory."
+              ],
+              [
+                "A record format error appears",
+                "Check the line number and ensure the row has exactly three comma-separated fields: identifier,status,score. Blank lines are ignored."
+              ],
+              [
+                "The score is outside the allowed range",
+                "This exercise defines scores from 0 through 1 inclusive. Correct the source value rather than clipping it silently."
+              ],
+              [
+                "Permission denied appears",
+                "Choose a project folder where the current account can read data and create or replace files in output."
+              ],
+              [
+                "No success message appears",
+                "The success message is in the try statement's else clause. It appears only after the report has been written successfully."
+              ],
+              [
+                "An unexpected traceback still appears",
+                "That is intentional for programming defects the program does not know how to recover from. Read the final exception type and message, then inspect the relevant traceback frame."
+              ]
+            ],
+            "experiments": [
+              "Remove the output folder before running. Confirm that write_report() recreates it.",
+              "Make the input file empty. Confirm that the program writes a zero-record report and an unavailable average.",
+              "Change a score to 1.2 and then to -0.1. Confirm that both are rejected.",
+              "Introduce a programming typo in a function name in a temporary copy. Observe that it is not disguised as an input error."
+            ],
+            "fileName": "main.py",
+            "projectFolder": "day_08_project",
+            "projectTree": [
+              "day_08_project/",
+              "├── main.py",
+              "├── data/",
+              "│   └── records.txt",
+              "└── output/",
+              "    └── summary.txt  (created by the program)"
+            ],
+            "labTitle": "Harden a file-based batch review tool",
+            "resultDescription": "A file-processing script that validates records, raises contextual errors and reports expected failures without swallowing programming defects.",
+            "runCommand": "python main.py"
+          },
+          "exercises": [
+            {
+              "level": "01 · FOUNDATION",
+              "title": "Handle a missing configuration file",
+              "problem": "A small script reads settings.txt. If the file is missing, print a clear message and continue with an explicitly documented default setting. Other filesystem errors must remain visible.",
+              "objective": "Use a specific exception handler for a known failure and keep the protected block narrow.",
+              "requirements": [
+                "Use Path.read_text(encoding=\"utf-8\").",
+                "Catch FileNotFoundError only around the read operation.",
+                "Assign the default value only in the missing-file case.",
+                "Print the loaded or default setting after the read attempt."
+              ],
+              "expected": "When the file exists, its contents are used. When it is missing, the documented default is used. Permission and decoding errors are not mislabeled as missing-file cases.",
+              "evaluation": [
+                "The handler catches FileNotFoundError, not Exception.",
+                "The fallback is explicit and documented.",
+                "The read operation is the only protected statement."
+              ],
+              "hint": "Put the read_text() call in try. Assign the fallback in except FileNotFoundError, and use else only if you want to handle the successful read separately.",
+              "solution": "from pathlib import Path\n\nsettings_path = Path(\"settings.txt\")\n\ntry:\n    settings = settings_path.read_text(encoding=\"utf-8\")\nexcept FileNotFoundError:\n    settings = \"mode=review\\n\"  # documented fallback\nelse:\n    print(\"Loaded settings file.\")\n\nprint(settings)",
+              "explanation": "The missing-file condition is an expected case with an explicit fallback. Other exceptions are not swallowed, so the program does not silently treat permission or encoding problems as an absent file."
+            },
+            {
+              "level": "02 · APPLICATION",
+              "title": "Validate a score and raise a meaningful error",
+              "problem": "Write a function that converts a text score to a float and rejects values outside the inclusive range 0 to 1.",
+              "objective": "Raise exceptions when a function cannot satisfy its input contract.",
+              "requirements": [
+                "Define parse_score(text).",
+                "Convert text using float().",
+                "Raise ValueError with a useful message for non-numeric input or values outside 0 to 1.",
+                "Return the numeric score only when valid."
+              ],
+              "expected": "parse_score(\"0.75\") returns 0.75. parse_score(\"unknown\"), parse_score(\"1.4\") and parse_score(\"-0.2\") raise ValueError.",
+              "evaluation": [
+                "Valid values are returned as floats.",
+                "Invalid numeric text is not converted to a fabricated default.",
+                "Range validation occurs after conversion."
+              ],
+              "hint": "Convert first, then compare the numeric value with the allowed inclusive range. The built-in float() already raises ValueError for non-numeric text.",
+              "solution": "def parse_score(text):\n    score = float(text)\n    if not 0 <= score <= 1:\n        raise ValueError(\"score must be between 0 and 1\")\n    return score\n\n\nprint(parse_score(\"0.75\"))",
+              "explanation": "The conversion raises ValueError for non-numeric text. The explicit range check raises the same exception type for a numeric value that violates the function's contract."
+            },
+            {
+              "level": "03 · PROBLEM-SOLVING",
+              "title": "Preserve the cause while adding a line number",
+              "problem": "A file contains one score per line. Build a parser that reports which line contains invalid numeric text while preserving the original conversion error.",
+              "objective": "Use exception chaining to add domain context without discarding diagnostic information.",
+              "requirements": [
+                "Iterate through the file with enumerate(..., start=1).",
+                "Skip blank lines.",
+                "Convert each non-empty line with float().",
+                "Catch the conversion's ValueError and raise a new ValueError containing the line number using from error.",
+                "Return a list of valid floats."
+              ],
+              "expected": "For lines 0.8, unknown, 0.9, the error identifies line 2 and the traceback retains the original conversion error as its cause.",
+              "evaluation": [
+                "Line numbering starts at 1.",
+                "The parser does not silently skip invalid numeric input.",
+                "The new exception is chained with from error."
+              ],
+              "hint": "Wrap only float(raw_line) in try/except. Inside the handler, raise ValueError(f\"Line {line_number}: invalid score\") from error.",
+              "solution": "def read_scores(file):\n    scores = []\n    for line_number, raw_line in enumerate(file, start=1):\n        text = raw_line.strip()\n        if not text:\n            continue\n        try:\n            score = float(text)\n        except ValueError as error:\n            raise ValueError(f\"Line {line_number}: invalid score\") from error\n        scores.append(score)\n    return scores",
+              "explanation": "The parser knows the record location, while float() knows only that the text is not numeric. Chaining preserves both pieces of information for debugging."
+            },
+            {
+              "level": "04 · ENGINEERING CHALLENGE",
+              "title": "Design a clear failure policy for a batch processor",
+              "problem": "Design a small processor that reads a file, validates each line as identifier,score, and writes a summary. Decide which failures should be exceptions, which should be handled at the application boundary, and which conditions should be ordinary results.",
+              "objective": "Combine narrow exception handling, validation, exception translation and explicit application-level recovery.",
+              "requirements": [
+                "Use a function to load and validate records.",
+                "Raise a specific ValueError subclass for malformed records and include line numbers.",
+                "Catch FileNotFoundError and the custom validation exception separately in main().",
+                "Do not catch Exception around the whole program.",
+                "For an empty file, produce a valid report with zero records and an unavailable average.",
+                "Write the report only after all records have been validated."
+              ],
+              "expected": "Valid input creates a report. Missing input and malformed records produce different actionable messages and no success message. Empty input creates a zero-record report.",
+              "evaluation": [
+                "The function boundaries reflect separate responsibilities.",
+                "Malformed data is rejected with a line number.",
+                "Expected errors have distinct handlers.",
+                "No partial success report is written for invalid input.",
+                "Unexpected programming defects remain visible."
+              ],
+              "hint": "First define the record contract. Then implement load_records(), build_report(), write_report() and main(). Keep the file and parsing errors in load_records; let main decide how to report expected failures.",
+              "solution": "from pathlib import Path\n\n\nclass RecordError(ValueError):\n    pass\n\n\ndef load_records(path):\n    records = []\n    with path.open(\"r\", encoding=\"utf-8\") as file:\n        for line_number, raw_line in enumerate(file, start=1):\n            line = raw_line.strip()\n            if not line:\n                continue\n            fields = [part.strip() for part in line.split(\",\")]\n            if len(fields) != 2 or not fields[0]:\n                raise RecordError(f\"Line {line_number}: expected identifier,score\")\n            try:\n                score = float(fields[1])\n            except ValueError as error:\n                raise RecordError(f\"Line {line_number}: invalid score\") from error\n            records.append((fields[0], score))\n    return records\n\n\ndef build_report(records):\n    average = sum(score for _, score in records) / len(records) if records else None\n    average_text = f\"{average:.2f}\" if average is not None else \"unavailable\"\n    return f\"Records: {len(records)}\\nAverage: {average_text}\\n\"\n\n\ndef write_report(path, text):\n    path.parent.mkdir(parents=True, exist_ok=True)\n    path.write_text(text, encoding=\"utf-8\")\n\n\ndef main():\n    input_path = Path(\"data\") / \"records.txt\"\n    output_path = Path(\"output\") / \"summary.txt\"\n    try:\n        records = load_records(input_path)\n        report = build_report(records)\n        write_report(output_path, report)\n    except FileNotFoundError:\n        print(f\"Input file not found: {input_path}\")\n    except RecordError as error:\n        print(f\"Invalid input: {error}\")\n    else:\n        print(\"Report written.\")\n\n\nif __name__ == \"__main__\":\n    main()",
+              "explanation": "The parser reports malformed records with a domain-specific exception. The application boundary distinguishes missing files from invalid content. The report is written only after validation succeeds, and empty input is a valid zero-record case. No broad handler conceals unrelated defects."
+            }
+          ],
+          "quiz": [
+            {
+              "q": "What happens when Python raises an exception and no matching handler exists?",
+              "options": [
+                "Python silently converts it to None",
+                "The current function restarts automatically",
+                "The execution path terminates and Python displays a traceback",
+                "The exception is always written to a log file"
+              ],
+              "answer": 2,
+              "why": "An unhandled exception terminates the current execution path and produces a traceback. Python does not automatically retry, convert the error to None or create a log file."
+            },
+            {
+              "q": "Which part of a traceback is usually the best starting point when identifying the failure?",
+              "options": [
+                "The final exception type and message",
+                "The first line of the source file",
+                "The name of the operating system",
+                "The oldest function call only"
+              ],
+              "answer": 0,
+              "why": "The final line identifies the exception type and message. The relevant frame above it points to the operation that failed; earlier frames show how execution reached it."
+            },
+            {
+              "q": "A file read should display a special message only when the file is missing. Which handler is the best fit?",
+              "options": [
+                "except BaseException:",
+                "except Exception:",
+                "except FileNotFoundError:",
+                "except ValueError:"
+              ],
+              "answer": 2,
+              "why": "FileNotFoundError expresses the precise condition that the application knows how to handle. Broad handlers can misclassify unrelated failures."
+            },
+            {
+              "q": "When does the else block of a try statement run?",
+              "options": [
+                "Whenever an exception occurs",
+                "Only when the try block completes without an exception",
+                "Before the try block",
+                "Only when finally is absent"
+              ],
+              "answer": 1,
+              "why": "else is the success path. It runs only when the try suite completes without raising an exception."
+            },
+            {
+              "q": "Which statement about finally is correct?",
+              "options": [
+                "It runs only after an exception",
+                "It runs only when the try block succeeds",
+                "It runs when the try construct is exited, whether successful or failing",
+                "It catches every exception automatically"
+              ],
+              "answer": 2,
+              "why": "finally is for actions that must happen as the construct is exited. It does not itself catch or suppress exceptions."
+            },
+            {
+              "q": "Why is catching BaseException usually inappropriate for ordinary application recovery?",
+              "options": [
+                "It cannot catch ValueError",
+                "It also catches control-flow signals such as KeyboardInterrupt and SystemExit",
+                "It catches only filesystem errors",
+                "It is a syntax error"
+              ],
+              "answer": 1,
+              "why": "BaseException is above Exception in the hierarchy and includes control-flow exceptions that normally should remain effective. Catch specific application failures instead."
+            },
+            {
+              "q": "What does `raise ValueError(\"Line 4: invalid score\") from error` achieve?",
+              "options": [
+                "It discards the original error completely",
+                "It retries the conversion",
+                "It adds a contextual exception while preserving the original as its cause",
+                "It turns the error into a warning"
+              ],
+              "answer": 2,
+              "why": "The from clause explicitly chains the original exception as the cause, preserving diagnostic information while adding useful record context."
+            },
+            {
+              "q": "A function receives invalid data and cannot fulfil its documented contract. What is generally preferable?",
+              "options": [
+                "Return a fabricated value that looks valid",
+                "Print a message and return None without documenting it",
+                "Raise a meaningful exception for the caller to handle",
+                "Catch every possible exception and ignore it"
+              ],
+              "answer": 2,
+              "why": "A meaningful exception makes the failed contract explicit and lets the caller choose an appropriate response. Fabricated values and silent handlers conceal invalid state."
+            },
+            {
+              "q": "Why should a file-processing application catch expected errors near its outer boundary?",
+              "options": [
+                "Only the outer boundary can read files",
+                "The boundary can choose a user-facing response while lower-level functions report precise failures",
+                "It makes all functions exception-free",
+                "It prevents tracebacks from existing"
+              ],
+              "answer": 1,
+              "why": "The application boundary has the context to report, retry or stop. Lower-level functions can remain reusable by raising precise exceptions rather than printing or terminating the whole program."
+            }
+          ],
+          "competency": "Build a file-processing program that validates external data, raises contextual exceptions, handles expected failures at the application boundary and allows unexpected programming defects to remain visible."
         },
         {
           "day": 9,
