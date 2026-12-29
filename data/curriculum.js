@@ -3099,7 +3099,710 @@ window.ACADEMY = {
           "title": "Modules, imports and project structure",
           "subtitle": "Organise code across files without losing clarity.",
           "duration": "2–3 hours",
-          "level": "Beginner"
+          "level": "Beginner",
+          "objectives": [
+            "Explain what a Python module is and why programs are split across files.",
+            "Import a module and access its functions and values through the module namespace.",
+            "Use import, from ... import ... and aliases appropriately.",
+            "Explain how Python locates modules and diagnose common import errors.",
+            "Distinguish a script executed directly from a module imported by another file using __name__.",
+            "Create a small package with __init__.py and use clear package imports.",
+            "Organise an application into modules with clear responsibilities and avoid circular dependencies."
+          ],
+          "prerequisites": [
+            "Days 1–5: Python environment, variables, control flow, collections, functions and return values.",
+            "You should understand how to define a function and call it with arguments."
+          ],
+          "concept": {
+            "intro": "Day 5 taught you to divide a program into functions. But a well-designed file can still become difficult to navigate when it contains every function, data definition and application workflow. Python lets you place related code in separate files called modules and group modules into packages. This lesson builds the next level of organisation: import a helper module, create a package, understand how Python finds it, and design dependencies so files remain easy to reuse. You will keep the batch-report problem from earlier lessons, but move its responsibilities into separate files. Splitting code across files is not merely cosmetic: imports create relationships between modules, and those relationships should be deliberate.",
+            "sections": [
+              [
+                "From functions to modules",
+                "A function groups instructions around one responsibility. A **module** groups related Python definitions in one file. For example, `metrics.py` might contain functions for calculating averages, while `reporting.py` builds a report from those metrics. A module gives those definitions a namespace: the names belong to that module and can be accessed through it. This reduces the need for one enormous file and makes related functionality easier to find. A module is usually a `.py` file, although Python also has built-in and extension modules."
+              ],
+              [
+                "Import a module and use its namespace",
+                "The statement `import metrics` asks Python to locate and load a module named `metrics`. You can then call `metrics.calculate_average(scores)`. The module prefix makes the origin of the function visible and helps avoid collisions between names from different modules. Import statements are normally placed near the top of a file, after any module docstring and before application code."
+              ],
+              [
+                "Different import forms",
+                "`import metrics` imports the module under its module name. `import metrics as m` gives it a local alias. `from metrics import calculate_average` binds the named function directly in the current namespace. `from metrics import calculate_average as average` imports it under an alias. Direct imports are concise, while module imports keep the source of a name visible. Avoid `from metrics import *` in application code because it makes names unclear and can overwrite existing names."
+              ],
+              [
+                "How Python finds a module",
+                "When Python sees an import, it searches locations described by its import system. For beginner projects, important locations include the directory of the script being run, the configured module search path and installed package locations. `sys.path` is a list of locations Python searches. A file existing somewhere on your computer does not mean Python can import it. Check spelling, folder layout, the launch command and the module search path rather than moving files randomly."
+              ],
+              [
+                "The launch command matters",
+                "A common beginner setup has `main.py` and `metrics.py` in the same project directory. Running `python main.py` from that project normally makes the sibling module importable. Running from a different location, using a different interpreter or changing the project layout can change which modules are found. The terminal's current directory is not the only rule: Python's import search path is the relevant mechanism, and its initial entries depend on how execution starts. Use the same documented launch command consistently."
+              ],
+              [
+                "A module is executed once per interpreter session",
+                "When Python first imports a module, it executes the module's top-level statements and creates its definitions. The loaded module is then cached in `sys.modules`, so a later import in the same interpreter session normally reuses it. This is why module-level code should be lightweight and predictable. Defining functions and constants is normal; opening files, prompting users or launching a whole application during import is usually a poor design."
+              ],
+              [
+                "The __name__ variable and the main guard",
+                "Every module has a special variable named `__name__`. When a file is run directly as the program, its `__name__` is set to `\"__main__\"`. When another module imports it, `__name__` is set to its import name. The pattern `if __name__ == \"__main__\": main()` therefore runs the application entry point only during direct execution. It prevents an imported module from unexpectedly starting the application."
+              ],
+              [
+                "Packages group related modules",
+                "A **package** organises related modules under a shared namespace. A conventional beginner package is a directory containing an `__init__.py` file and one or more `.py` modules. For example, `batch_tools/metrics.py` can be imported as `from batch_tools import metrics`. The `__init__.py` file marks the directory as a regular package and can contain initialisation code, although it is often empty. Python also supports namespace packages without `__init__.py`; those are more advanced and not needed here."
+              ],
+              [
+                "Choose structure around responsibilities",
+                "A small application might have `main.py` for coordinating the run and a `batch_tools` package containing `metrics.py`, `selection.py` and `reports.py`. Each module should own a coherent responsibility. Do not create a file for every tiny helper merely to increase the file count. Keep the entry point thin, and put reusable logic in modules that can be imported without starting the application."
+              ],
+              [
+                "Import direction and circular imports",
+                "If `main.py` imports `reports.py`, and `reports.py` imports `metrics.py`, the dependency direction is understandable. A **circular import** occurs when modules depend on each other in a cycle, such as A importing B while B imports A. One module may be only partially initialised when the other tries to access its names. Reduce circular dependencies by moving shared logic into a third module, passing dependencies as arguments, or redesigning which module coordinates the workflow."
+              ],
+              [
+                "Built-in, standard-library and third-party modules",
+                "Some modules are built into the interpreter, such as `sys`. The **standard library** is distributed with Python and includes `json`, `pathlib`, `csv` and `statistics`; these do not need separate installation. **Third-party packages** are maintained outside the standard library and are normally installed into an environment, often with `pip`. A module name and package distribution name are not always identical. This lesson uses the standard library and your own files, so no additional installation is required."
+              ],
+              [
+                "Common import errors and diagnosis",
+                "`ModuleNotFoundError` means Python could not find a requested module or dependency. `ImportError` can mean a module was found but the requested name could not be imported. A circular import can also produce partially initialised module errors. Check the traceback, spelling, file and directory names, `__init__.py` placement, launch command, selected interpreter and `sys.path`. Also check whether your own file shadows a standard-library module: naming a file `json.py`, for example, can interfere with importing the real `json` module."
+              ]
+            ],
+            "teaching": [
+              {
+                "type": "callout",
+                "label": "DAY 6 OUTCOME",
+                "text": "Move reusable functions into separate Python files, import them through clear module names and create a small package with a predictable entry point."
+              },
+              {
+                "type": "heading",
+                "text": "1. A module is a Python file with a namespace"
+              },
+              {
+                "type": "diagram",
+                "steps": [
+                  "main.py coordinates the application",
+                  "main.py imports metrics.py",
+                  "metrics.py owns calculation functions",
+                  "main.py calls metrics.calculate_average()",
+                  "A result returns to the caller"
+                ]
+              },
+              {
+                "type": "code",
+                "filename": "metrics.py",
+                "language": "python",
+                "caption": "A module can contain reusable functions",
+                "code": "def calculate_average(values):\n    if not values:\n        return None\n    return sum(values) / len(values)\n\n\ndef count_above(values, threshold):\n    return sum(1 for value in values if value > threshold)",
+                "explain": "The file defines two related functions. When imported, they become available through the metrics namespace."
+              },
+              {
+                "type": "code",
+                "filename": "main.py",
+                "language": "python",
+                "caption": "Import the module and access a function through its namespace",
+                "code": "import metrics\n\nscores = [0.72, 0.88, 0.94]\naverage = metrics.calculate_average(scores)\nabove_threshold = metrics.count_above(scores, 0.80)\n\nprint(f\"Average: {average:.2f}\")\nprint(\"Above threshold:\", above_threshold)",
+                "explain": "Place both files in the same project directory for this simple example. The module prefix shows where each function comes from."
+              },
+              {
+                "type": "heading",
+                "text": "2. Compare the common import forms"
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Syntax",
+                  "How you use the name",
+                  "Trade-off"
+                ],
+                "rows": [
+                  [
+                    "`import metrics`",
+                    "`metrics.calculate_average(...)`",
+                    "Clear module ownership"
+                  ],
+                  [
+                    "`import metrics as m`",
+                    "`m.calculate_average(...)`",
+                    "Shorter alias"
+                  ],
+                  [
+                    "`from metrics import calculate_average`",
+                    "`calculate_average(...)`",
+                    "Concise, origin less visible"
+                  ],
+                  [
+                    "`from metrics import calculate_average as average`",
+                    "`average(...)`",
+                    "Useful alias; choose a clear name"
+                  ],
+                  [
+                    "`from metrics import *`",
+                    "Names appear directly",
+                    "Avoid: unclear origin and possible collisions"
+                  ]
+                ]
+              },
+              {
+                "type": "code",
+                "filename": "import_styles.py",
+                "language": "python",
+                "caption": "These are alternatives; choose one style in a real module",
+                "code": "import metrics\nimport metrics as m\nfrom metrics import calculate_average\n\nscores = [0.8, 0.9]\nprint(metrics.calculate_average(scores))\nprint(m.calculate_average(scores))\nprint(calculate_average(scores))",
+                "explain": "The example compares syntax. Do not import the same module repeatedly under several styles in normal application code."
+              },
+              {
+                "type": "note",
+                "label": "Readable ownership",
+                "text": "For a beginner project, `import metrics` followed by `metrics.calculate_average(...)` is a strong default. The call tells a reader which module owns the function."
+              },
+              {
+                "type": "heading",
+                "text": "3. A two-file project"
+              },
+              {
+                "type": "code",
+                "filename": "Project Explorer",
+                "language": "text",
+                "caption": "A simple sibling-module layout",
+                "code": "day_06_project/\n├── main.py\n└── metrics.py",
+                "explain": "main.py is the entry point; metrics.py contains reusable calculations."
+              },
+              {
+                "type": "heading",
+                "text": "4. Understand the main guard"
+              },
+              {
+                "type": "code",
+                "filename": "runner.py",
+                "language": "python",
+                "caption": "Direct execution and importing have different __name__ values",
+                "code": "def main():\n    print(\"Application started\")\n\n\nif __name__ == \"__main__\":\n    main()",
+                "explain": "Running `python runner.py` sets __name__ to __main__, so main() runs. Importing runner sets its name to runner, so the guarded call does not run."
+              },
+              {
+                "type": "code",
+                "filename": "inspect_name.py",
+                "language": "python",
+                "caption": "Inspect the module identity",
+                "code": "print(\"Module name:\", __name__)\n\nif __name__ == \"__main__\":\n    print(\"This file was run directly\")\nelse:\n    print(\"This file was imported\")",
+                "explain": "The same source file can be executed directly or imported. The special name tells the file which situation applies."
+              },
+              {
+                "type": "heading",
+                "text": "5. Create a package"
+              },
+              {
+                "type": "code",
+                "filename": "Project Explorer",
+                "language": "text",
+                "caption": "A small package with separate responsibilities",
+                "code": "day_06_project/\n├── main.py\n└── batch_tools/\n    ├── __init__.py\n    ├── metrics.py\n    └── selection.py",
+                "explain": "batch_tools is a package directory. The empty __init__.py marks it as a regular package."
+              },
+              {
+                "type": "code",
+                "filename": "batch_tools/metrics.py",
+                "language": "python",
+                "caption": "Keep metric calculations in one module",
+                "code": "def calculate_average(records):\n    if not records:\n        return None\n    total = sum(record[\"score\"] for record in records)\n    return total / len(records)",
+                "explain": "This module returns a value and does not print or ask for input."
+              },
+              {
+                "type": "code",
+                "filename": "batch_tools/selection.py",
+                "language": "python",
+                "caption": "Keep record selection in another module",
+                "code": "def find_review_items(records):\n    review_ids = []\n    for record in records:\n        if record[\"status\"] == \"review\":\n            review_ids.append(record[\"clip_id\"])\n    return review_ids",
+                "explain": "The selection rule is independent of average calculation, so it has a separate module."
+              },
+              {
+                "type": "code",
+                "filename": "main.py",
+                "language": "python",
+                "caption": "Import modules from the package",
+                "code": "from batch_tools import metrics, selection\n\n\ndef main():\n    records = [\n        {\"clip_id\": \"C101\", \"status\": \"ready\", \"score\": 0.94},\n        {\"clip_id\": \"C102\", \"status\": \"review\", \"score\": 0.78},\n        {\"clip_id\": \"C103\", \"status\": \"ready\", \"score\": 0.91},\n    ]\n    average = metrics.calculate_average(records)\n    review_ids = selection.find_review_items(records)\n    print(\"Average:\", average)\n    print(\"Review IDs:\", review_ids)\n\n\nif __name__ == \"__main__\":\n    main()",
+                "explain": "The main module imports two modules from batch_tools and coordinates them. The package modules do not import main, so the dependency direction remains simple."
+              },
+              {
+                "type": "heading",
+                "text": "6. How Python searches for imports"
+              },
+              {
+                "type": "code",
+                "filename": "inspect_path.py",
+                "language": "python",
+                "caption": "Inspect the active module search path",
+                "code": "import sys\n\nfor location in sys.path:\n    print(location)",
+                "explain": "sys.path lists locations used by the standard import machinery. Its contents depend on the interpreter, environment and how the program was launched. You generally should not edit it to fix an ordinary project-layout mistake."
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Symptom",
+                  "First checks"
+                ],
+                "rows": [
+                  [
+                    "A sibling module is not found",
+                    "Confirm both files are in the expected directory; run the intended entry point."
+                  ],
+                  [
+                    "A package cannot be imported",
+                    "Check folder spelling, `__init__.py` and the project root."
+                  ],
+                  [
+                    "The wrong module loads",
+                    "Check for a local file with the same name as a standard-library module."
+                  ],
+                  [
+                    "Works in editor, fails in terminal",
+                    "Check the interpreter and launch command."
+                  ]
+                ]
+              },
+              {
+                "type": "heading",
+                "text": "7. Module caching and import side effects"
+              },
+              {
+                "type": "code",
+                "filename": "import_demo.py",
+                "language": "python",
+                "caption": "Top-level statements execute when first imported",
+                "code": "print(\"Loading helper module\")\n\n\ndef double(value):\n    return value * 2",
+                "explain": "The message runs when the module is first imported in an interpreter session. Avoid prompts, long-running jobs or application startup at module level."
+              },
+              {
+                "type": "note",
+                "label": "Keep imports safe",
+                "text": "An imported module should normally define functions, classes and constants—not immediately prompt for input, start a server or process a dataset. Put application execution behind a main() function and main guard."
+              },
+              {
+                "type": "heading",
+                "text": "8. Avoid circular imports"
+              },
+              {
+                "type": "diagram",
+                "steps": [
+                  "main.py imports reports.py",
+                  "reports.py imports metrics.py",
+                  "metrics.py does not import reports.py",
+                  "Dependencies flow in one direction"
+                ]
+              },
+              {
+                "type": "callout",
+                "label": "DESIGN WARNING",
+                "text": "If module A imports B and B imports A, one may access the other before it has finished initialising. Break the cycle by moving shared logic to a lower-level module or passing needed values into the caller."
+              },
+              {
+                "type": "heading",
+                "text": "9. Built-in, standard-library and third-party code"
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Kind",
+                  "Examples",
+                  "How it becomes available"
+                ],
+                "rows": [
+                  [
+                    "Built-in modules",
+                    "`sys`",
+                    "Provided by the interpreter"
+                  ],
+                  [
+                    "Standard library",
+                    "`json`, `pathlib`, `csv`, `statistics`",
+                    "Distributed with Python"
+                  ],
+                  [
+                    "Your project modules",
+                    "`batch_tools.metrics`",
+                    "Created in your project and found through the import path"
+                  ],
+                  [
+                    "Third-party packages",
+                    "`requests`, `pytest`",
+                    "Installed into the active Python environment"
+                  ]
+                ]
+              },
+              {
+                "type": "note",
+                "label": "No installation needed",
+                "text": "The package you create is your own project code. `sys` is built in, and the other standard-library examples ship with Python. Third-party package installation and virtual environments are covered later."
+              },
+              {
+                "type": "heading",
+                "text": "10. Import errors: a diagnostic checklist"
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Error or symptom",
+                  "Likely cause",
+                  "What to inspect"
+                ],
+                "rows": [
+                  [
+                    "`ModuleNotFoundError`",
+                    "Module or dependency cannot be located",
+                    "Name, file location, interpreter and `sys.path`"
+                  ],
+                  [
+                    "`ImportError`",
+                    "Requested name is not available",
+                    "Spelling, definition and exact traceback"
+                  ],
+                  [
+                    "Partially initialised module",
+                    "Possible circular import",
+                    "Which modules import each other"
+                  ],
+                  [
+                    "Unexpected standard-library behaviour",
+                    "A local file shadows a module",
+                    "Rename files such as `json.py` or `statistics.py`"
+                  ],
+                  [
+                    "Runs only from one folder",
+                    "Launch context changes import resolution",
+                    "Document and repeat the intended command"
+                  ]
+                ]
+              },
+              {
+                "type": "callout",
+                "label": "REMEMBER THIS MODEL",
+                "text": "Functions organise behaviour inside a file. Modules organise related definitions across files. Packages organise related modules under a shared namespace. Imports connect those pieces; keep the dependency direction simple."
+              }
+            ],
+            "checkpoints": [
+              {
+                "prompt": "Why might `import metrics` be clearer than `from metrics import *`?",
+                "answer": "The module-qualified call makes the origin visible, such as metrics.calculate_average(). A star import can introduce many names and make collisions or ownership unclear."
+              },
+              {
+                "prompt": "What does the main guard protect against?",
+                "answer": "It prevents the application's main() function from running merely because another file imports the module. The guarded code runs when the file is executed directly as __main__."
+              },
+              {
+                "prompt": "A file named metrics.py exists, but import metrics fails. What should you inspect?",
+                "answer": "Check its project location, spelling, intended interpreter and entry-point command, and whether its directory is available on sys.path."
+              },
+              {
+                "prompt": "Why should an imported module avoid prompting the user at top level?",
+                "answer": "Top-level statements execute when the module is first imported. A prompt would happen unexpectedly for any importer. Put such behaviour in main() behind a main guard."
+              }
+            ],
+            "takeaways": [
+              "A module is a Python file that provides a namespace for related definitions.",
+              "Importing a module makes its names available to another module.",
+              "Module-qualified imports make ownership visible and help avoid name collisions.",
+              "Python searches its import path; a file's existence alone does not guarantee it can be imported.",
+              "The __name__ variable distinguishes direct execution from importing.",
+              "A package groups related modules under a namespace; a conventional beginner package contains __init__.py.",
+              "Keep top-level module code lightweight and safe to import.",
+              "Avoid circular dependencies by keeping module responsibilities and import direction clear."
+            ]
+          },
+          "application": {
+            "scenario": "Refactor the Day 5 batch analyser into a multi-file project. Move average calculation and review selection into a package named batch_tools, then keep main.py responsible for coordinating the run and presenting results.",
+            "setup": [
+              "Open the applied-ai-labs folder in VS Code.",
+              "Create a folder named day_06_project inside the workspace.",
+              "Inside it, create main.py and a folder named batch_tools.",
+              "Inside batch_tools, create an empty __init__.py, plus metrics.py and selection.py.",
+              "Use the Explorer to confirm the filenames match the project tree."
+            ],
+            "steps": [
+              [
+                "Create the package structure",
+                "Create batch_tools and its empty __init__.py. This gives the project a regular package named batch_tools."
+              ],
+              [
+                "Move the calculation responsibility",
+                "In batch_tools/metrics.py, define calculate_average(records). Return None for empty input and otherwise return the mean of the score values."
+              ],
+              [
+                "Move the selection responsibility",
+                "In batch_tools/selection.py, define find_review_items(records). Return a new list of identifiers whose status is review."
+              ],
+              [
+                "Write the entry point",
+                "In main.py, import the modules using `from batch_tools import metrics, selection`. Put sample records and calls inside main()."
+              ],
+              [
+                "Add the main guard",
+                "At the bottom of main.py, call main() only inside `if __name__ == \"__main__\":`."
+              ],
+              [
+                "Run from the project root",
+                "In PowerShell, change into day_06_project and run `python main.py` or `py main.py`."
+              ],
+              [
+                "Inspect and checkpoint",
+                "Import main from a separate scratch file and confirm the workflow does not start. Remove the scratch file, rerun and commit."
+              ]
+            ],
+            "code": "from batch_tools import metrics, selection\n\n\ndef main():\n    records = [\n        {\"clip_id\": \"C101\", \"status\": \"ready\", \"score\": 0.94},\n        {\"clip_id\": \"C102\", \"status\": \"review\", \"score\": 0.78},\n        {\"clip_id\": \"C103\", \"status\": \"ready\", \"score\": 0.91},\n        {\"clip_id\": \"C104\", \"status\": \"review\", \"score\": 0.72},\n    ]\n    average = metrics.calculate_average(records)\n    review_ids = selection.find_review_items(records)\n    print(f\"Total records: {len(records)}\")\n    print(\"Review IDs:\", review_ids)\n    if average is None:\n        print(\"Average score: unavailable\")\n    else:\n        print(f\"Average score: {average:.2f}\")\n\n\nif __name__ == \"__main__\":\n    main()",
+            "output": "Total records: 4\nReview IDs: ['C102', 'C104']\nAverage score: 0.84",
+            "explanation": "main.py imports two modules from batch_tools. metrics owns the average calculation; selection owns the review-selection rule. main() coordinates them and presents the result. The main guard prevents the workflow from running when main.py is imported. The package's __init__.py is intentionally empty because no package-level initialisation is needed.",
+            "codeWalkthrough": [
+              [
+                "`from batch_tools import metrics, selection`",
+                "Imports the two named modules from the batch_tools package. Their functions remain accessible through their module namespaces."
+              ],
+              [
+                "`def main():`",
+                "Defines the application workflow. It does not run until called."
+              ],
+              [
+                "`metrics.calculate_average(records)`",
+                "Calls the calculation function from metrics.py and receives its return value."
+              ],
+              [
+                "`selection.find_review_items(records)`",
+                "Calls the selection function from selection.py and receives a new list of identifiers."
+              ],
+              [
+                "`if __name__ == \"__main__\":`",
+                "Checks whether main.py is the directly executed entry point rather than an imported module."
+              ],
+              [
+                "`main()`",
+                "Starts the application only after the guard confirms direct execution."
+              ]
+            ],
+            "commands": "cd day_06_project\npython main.py\npython -c \"import main; print('Import completed without starting the report')\"\ngit status\ngit add day_06_project\ngit commit -m \"Organise batch analyser into a Python package\"",
+            "troubleshooting": [
+              [
+                "ModuleNotFoundError: No module named 'batch_tools'",
+                "Make sure the terminal is in day_06_project and batch_tools is directly inside it. Confirm main.py is at the same level as the package directory."
+              ],
+              [
+                "ModuleNotFoundError: No module named 'batch_tools.metrics'",
+                "Check that metrics.py is inside batch_tools and the spelling and file extension are correct."
+              ],
+              [
+                "ImportError: cannot import name 'metrics'",
+                "Check the package and module names and inspect the full traceback. Confirm batch_tools is the intended directory and not a conflicting file."
+              ],
+              [
+                "The report runs when main.py is imported",
+                "Move the application call into main() and protect it with the `if __name__ == \"__main__\":` guard."
+              ],
+              [
+                "A helper module asks for input during import",
+                "Move the prompt into a function and call it from the entry-point workflow. Keep module-level execution lightweight."
+              ],
+              [
+                "A circular import or partially initialised module error appears",
+                "Inspect the import graph. Remove the reverse dependency, move shared definitions into a lower-level module or pass required values as arguments."
+              ],
+              [
+                "The wrong Python interpreter runs the project",
+                "Check `python --version` and `where.exe python` in PowerShell. Use the same interpreter consistently in VS Code and the terminal."
+              ]
+            ],
+            "experiments": [
+              "Import the same module twice in one interpreter session and observe that its top-level message normally appears only on the first import. Explain the role of sys.modules.",
+              "Create a scratch file that imports main. Confirm that the report does not run, then remove the scratch file.",
+              "Change the package import to `import batch_tools.metrics` and `import batch_tools.selection`. Update the calls and compare readability.",
+              "Temporarily rename metrics.py to metric.py without changing the import. Observe the error, then restore the filename.",
+              "Draw dependency arrows for main.py, metrics.py and selection.py. Add a hypothetical import from metrics.py back to main.py and explain why that would be an undesirable cycle."
+            ]
+          },
+          "exercises": [
+            {
+              "level": "01 · FOUNDATION",
+              "title": "Create and import a helper module",
+              "problem": "Create a folder containing main.py and text_tools.py. Define clean_label(text) in text_tools.py so it strips surrounding whitespace and returns lowercase text. Import the module from main.py and call the function with three sample strings.",
+              "objective": "Practise creating a module, importing it and using its namespace.",
+              "requirements": [
+                "Place both files in the same project directory.",
+                "Define clean_label(text) in text_tools.py.",
+                "Return the transformed string; do not print inside the helper.",
+                "Use `import text_tools` in main.py.",
+                "Print returned values from main.py."
+              ],
+              "expected": "The main script prints three cleaned labels, each trimmed and lowercased.",
+              "evaluation": [
+                "The module imports from the intended entry point.",
+                "The function returns a string.",
+                "The caller accesses it through the module namespace.",
+                "The helper module does not run the application on import."
+              ],
+              "hint": "Keep the transformation inside clean_label(). In main.py, call `text_tools.clean_label(...)` and print the result.",
+              "solution": "# text_tools.py\ndef clean_label(text):\n    return text.strip().lower()\n\n# main.py\nimport text_tools\n\nprint(text_tools.clean_label(\"  Ready \"))\nprint(text_tools.clean_label(\" REVIEW\"))\nprint(text_tools.clean_label(\"Complete  \"))",
+              "explanation": "text_tools.py owns a reusable transformation. main.py imports the module and calls the function through its namespace. The function returns data; the caller decides how to display it."
+            },
+            {
+              "level": "02 · APPLICATION",
+              "title": "Compare import styles and the main guard",
+              "problem": "Create helpers.py with format_count(count). Create runner.py that imports and uses the function. Add main() and a main guard. Then create a temporary file that imports runner and verify that application output does not appear merely because runner was imported.",
+              "objective": "Understand direct imports, function reuse and safe module import behaviour.",
+              "requirements": [
+                "Define format_count(count) in helpers.py and return a formatted string.",
+                "Use `from helpers import format_count` in runner.py.",
+                "Put application output inside main().",
+                "Use the `if __name__ == \"__main__\":` guard.",
+                "Import runner from a temporary third file and inspect the result."
+              ],
+              "expected": "Running runner.py displays the formatted count. Importing runner defines its functions without starting the workflow.",
+              "evaluation": [
+                "The import resolves correctly.",
+                "The helper returns a string.",
+                "The main guard is correctly indented and spelled.",
+                "Importing runner does not trigger application output."
+              ],
+              "hint": "The main guard belongs in runner.py, not helpers.py.",
+              "solution": "# helpers.py\ndef format_count(count):\n    return f\"Processed records: {count}\"\n\n# runner.py\nfrom helpers import format_count\n\n\ndef main():\n    print(format_count(12))\n\n\nif __name__ == \"__main__\":\n    main()\n\n# inspect_import.py\nimport runner\nprint(\"Runner imported safely\")",
+              "explanation": "Running runner.py sets its __name__ to __main__, so main() executes. Importing it sets its name to runner, so the guarded call is skipped."
+            },
+            {
+              "level": "03 · PROBLEM-SOLVING",
+              "title": "Split a batch analyser into a package",
+              "problem": "Create a package named record_tools with metrics.py and selection.py. Put calculate_average(records) in metrics.py and find_review_items(records) in selection.py. Import both modules from a root-level main.py and print a report.",
+              "objective": "Organise related modules into a package and make responsibilities explicit.",
+              "requirements": [
+                "Create record_tools/__init__.py.",
+                "Store metric calculation in metrics.py.",
+                "Store review selection in selection.py.",
+                "Import modules using `from record_tools import metrics, selection`.",
+                "Use a list of dictionaries with clip_id, status and score fields.",
+                "Keep presentation in main.py."
+              ],
+              "expected": "A working multi-file program that prints an average and review identifiers.",
+              "evaluation": [
+                "The folder structure matches the package name.",
+                "Each module owns one responsibility.",
+                "The import path works from the project root.",
+                "main.py coordinates rather than duplicating helper logic."
+              ],
+              "hint": "Run root-level main.py from the directory containing record_tools.",
+              "solution": "# record_tools/metrics.py\ndef calculate_average(records):\n    if not records:\n        return None\n    return sum(record[\"score\"] for record in records) / len(records)\n\n# record_tools/selection.py\ndef find_review_items(records):\n    return [record[\"clip_id\"] for record in records if record[\"status\"] == \"review\"]\n\n# main.py\nfrom record_tools import metrics, selection\n\nrecords = [\n    {\"clip_id\": \"C501\", \"status\": \"ready\", \"score\": 0.90},\n    {\"clip_id\": \"C502\", \"status\": \"review\", \"score\": 0.75},\n]\nprint(\"Average:\", metrics.calculate_average(records))\nprint(\"Review IDs:\", selection.find_review_items(records))",
+              "explanation": "The package namespace keeps related modules together. Each helper module exposes a focused function, and main.py imports both to coordinate the report."
+            },
+            {
+              "level": "04 · ENGINEERING CHALLENGE",
+              "title": "Design a clean module dependency graph",
+              "problem": "Design a package named quality_app with modules for validation, metrics and reporting, plus a root-level main.py. Implement at least one function in each module. The reporting module may depend on validation and metrics, but neither lower-level module may import reporting or main. Document the dependency direction and demonstrate that importing main does not execute the application.",
+              "objective": "Apply cohesion, import direction and the main guard to a small multi-module application.",
+              "requirements": [
+                "Create quality_app/__init__.py, validation.py, metrics.py and reporting.py.",
+                "Implement validate_records(records) in validation.py.",
+                "Implement calculate_average(records) in metrics.py.",
+                "Implement build_report(records) in reporting.py; it should use validation and metrics.",
+                "Create main.py to coordinate the workflow.",
+                "Do not create circular imports.",
+                "Protect the main workflow with a main guard.",
+                "Add a short text diagram of dependency direction."
+              ],
+              "expected": "A working package where the root entry point coordinates modules and imports do not unexpectedly run the application.",
+              "evaluation": [
+                "Each module has a coherent responsibility.",
+                "Dependencies point from reporting to lower-level helpers, not back to main.",
+                "Invalid data is handled before calculations.",
+                "The main guard prevents startup during import.",
+                "The dependency diagram matches actual imports."
+              ],
+              "hint": "A useful direction is `main.py → reporting.py → validation.py and metrics.py`.",
+              "solution": "# quality_app/validation.py\ndef validate_records(records):\n    if not isinstance(records, list):\n        return False\n    required = {\"clip_id\", \"status\", \"score\"}\n    for record in records:\n        if not isinstance(record, dict) or not required.issubset(record):\n            return False\n        score = record[\"score\"]\n        if not isinstance(score, (int, float)) or isinstance(score, bool):\n            return False\n    return True\n\n# quality_app/metrics.py\ndef calculate_average(records):\n    if not records:\n        return None\n    return sum(record[\"score\"] for record in records) / len(records)\n\n# quality_app/reporting.py\nfrom quality_app.validation import validate_records\nfrom quality_app.metrics import calculate_average\n\n\ndef build_report(records):\n    if not validate_records(records):\n        return {\"ok\": False, \"error\": \"Invalid record data\"}\n    review_ids = [r[\"clip_id\"] for r in records if r[\"status\"] == \"review\"]\n    return {\"ok\": True, \"total\": len(records), \"average\": calculate_average(records), \"review_ids\": review_ids}\n\n# main.py\nfrom quality_app.reporting import build_report\n\n\ndef main():\n    records = [\n        {\"clip_id\": \"C601\", \"status\": \"ready\", \"score\": 0.92},\n        {\"clip_id\": \"C602\", \"status\": \"review\", \"score\": 0.76},\n    ]\n    print(build_report(records))\n\n\nif __name__ == \"__main__\":\n    main()\n\n# Dependency direction:\n# main.py -> quality_app.reporting\n# reporting.py -> validation.py and metrics.py\n# validation.py and metrics.py -> no application modules",
+              "explanation": "The root entry point depends on reporting. Reporting uses lower-level validation and calculation modules. The lower-level modules do not import upward into reporting or main, so there is no circular dependency."
+            }
+          ],
+          "quiz": [
+            {
+              "q": "What is a Python module in the usual beginner project model?",
+              "options": [
+                "A folder that must contain many packages",
+                "A Python file that provides a namespace for definitions",
+                "A command entered in PowerShell",
+                "A special kind of list"
+              ],
+              "answer": 1,
+              "why": "A module is commonly a .py file containing definitions and statements. Importing it makes its namespace available to another module."
+            },
+            {
+              "q": "What is the main benefit of `import metrics` followed by `metrics.calculate_average(...)`?",
+              "options": [
+                "It automatically installs metrics",
+                "It makes the function run faster",
+                "It makes the source module visible",
+                "It prevents all runtime errors"
+              ],
+              "answer": 2,
+              "why": "The module-qualified call shows where the function comes from and helps avoid ambiguous names."
+            },
+            {
+              "q": "What does `from metrics import calculate_average` do?",
+              "options": [
+                "Imports the entire project directory",
+                "Binds calculate_average directly in the current module",
+                "Runs the function immediately",
+                "Converts metrics.py into a package"
+              ],
+              "answer": 1,
+              "why": "The named object is bound in the importing module's namespace, so it can be called without the metrics prefix."
+            },
+            {
+              "q": "When is a module's top-level code normally executed during an interpreter session?",
+              "options": [
+                "Every time any function is called",
+                "When the module is first imported or executed",
+                "Only after a Git commit",
+                "Only when a class is defined"
+              ],
+              "answer": 1,
+              "why": "The import system executes a module when it is first loaded in that interpreter session. Later imports normally reuse the cached module."
+            },
+            {
+              "q": "What is __name__ set to when a file is run directly as the program?",
+              "options": [
+                "The filename including .py",
+                "None",
+                "__main__",
+                "python"
+              ],
+              "answer": 2,
+              "why": "Direct execution sets the special module variable __name__ to __main__. Imported modules receive their import name."
+            },
+            {
+              "q": "What is the purpose of `if __name__ == \"__main__\":`?",
+              "options": [
+                "To install dependencies",
+                "To stop Python from importing the file",
+                "To run the entry-point workflow only during direct execution",
+                "To make every function global"
+              ],
+              "answer": 2,
+              "why": "The guard prevents the main workflow from running just because another module imports the file."
+            },
+            {
+              "q": "What is a circular import?",
+              "options": [
+                "Importing the same module twice in a session",
+                "Two modules depending on each other in a cycle",
+                "Importing a standard-library module",
+                "Importing a function with a keyword argument"
+              ],
+              "answer": 1,
+              "why": "A circular dependency can expose a partially initialised module and make imports difficult to reason about."
+            },
+            {
+              "q": "Which module is part of Python's standard library?",
+              "options": [
+                "json",
+                "requests",
+                "pytest",
+                "A package you just created"
+              ],
+              "answer": 0,
+              "why": "json ships with Python's standard library. requests and pytest are third-party packages, while project packages are created in the application."
+            }
+          ],
+          "competency": "Create modules and packages, select clear import styles, explain the main guard and module search path, and organise a small application with cohesive responsibilities and one-direction dependencies."
         },
         {
           "day": 7,
