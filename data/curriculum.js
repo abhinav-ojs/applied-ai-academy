@@ -1797,7 +1797,7 @@ window.ACADEMY = {
               ],
               [
                 "Strings are ordered sequences of characters",
-                "A **string** (`str`) is text. Python treats a string as an ordered sequence of characters, so each character has a position called an index. Indexing starts at zero: in `\"TITAN\"`, index `0` is `\"T\"` and index `1` is `\"I\"`. Negative indexes count from the end: `-1` refers to the final character. You can use `len()` to find the number of characters. Strings are useful for names, labels, identifiers and file content. They are sequences, but they are not lists: a string is immutable, which means you cannot replace one character in place."
+                "A **string** (`str`) is text. Python treats a string as an ordered sequence of characters, so each character has a position called an index. Indexing starts at zero: in `\"NORTH\"`, index `0` is `\"T\"` and index `1` is `\"I\"`. Negative indexes count from the end: `-1` refers to the final character. You can use `len()` to find the number of characters. Strings are useful for names, labels, identifiers and file content. They are sequences, but they are not lists: a string is immutable, which means you cannot replace one character in place."
               ],
               [
                 "Indexing and slicing: retrieve part of a sequence",
@@ -1900,7 +1900,7 @@ window.ACADEMY = {
                 "filename": "string_sequences.py",
                 "language": "python",
                 "caption": "Positions start at zero; negative indexes count from the end",
-                "code": "project_code = \"TITANYARDS\"\n\nprint(len(project_code))\nprint(project_code[0])\nprint(project_code[1])\nprint(project_code[-1])\nprint(project_code[0:5])\nprint(project_code[5:])",
+                "code": "project_code = \"NORTHSTAR\"\n\nprint(len(project_code))\nprint(project_code[0])\nprint(project_code[1])\nprint(project_code[-1])\nprint(project_code[0:5])\nprint(project_code[5:])",
                 "explain": "The string contains ten characters. Index 0 is the first character; index -1 is the last. The slice [0:5] includes positions 0 through 4 and excludes position 5. The final slice begins at position 5 and continues to the end."
               },
               {
@@ -2285,7 +2285,7 @@ window.ACADEMY = {
                 "The program runs without errors."
               ],
               "hint": "The last item can be accessed with sequence[-1]. Remember that len() counts items, not the last index.",
-              "solution": "project_code = \"TITAN\"\nclip_ids = [\"C101\", \"C102\", \"C103\", \"C104\", \"C105\"]\n\nprint(\"First character:\", project_code[0])\nprint(\"Last character:\", project_code[-1])\nprint(\"Code length:\", len(project_code))\nprint(\"First clip:\", clip_ids[0])\nprint(\"Last clip:\", clip_ids[-1])\nprint(\"Clip count:\", len(clip_ids))",
+              "solution": "project_code = \"NORTH\"\nclip_ids = [\"C101\", \"C102\", \"C103\", \"C104\", \"C105\"]\n\nprint(\"First character:\", project_code[0])\nprint(\"Last character:\", project_code[-1])\nprint(\"Code length:\", len(project_code))\nprint(\"First clip:\", clip_ids[0])\nprint(\"Last clip:\", clip_ids[-1])\nprint(\"Clip count:\", len(clip_ids))",
               "explanation": "Both strings and lists are ordered sequences. They support indexing and len(), but a string's items are characters while a list's items can be arbitrary Python objects."
             },
             {
@@ -2456,7 +2456,643 @@ window.ACADEMY = {
           "title": "Functions and decomposition",
           "subtitle": "Turn repeated steps into reusable, testable units.",
           "duration": "2–3 hours",
-          "level": "Beginner"
+          "level": "Beginner",
+          "objectives": [
+            "Explain why functions help organise a program into named responsibilities.",
+            "Define and call functions using def, parentheses and indentation.",
+            "Distinguish parameters from arguments and pass values into a function.",
+            "Return results to the caller and distinguish return from print.",
+            "Use positional, keyword and default arguments appropriately.",
+            "Understand local scope, variable lifetime and the difference between local and global names.",
+            "Decompose a small data-processing task into functions with clear inputs, outputs and responsibilities."
+          ],
+          "prerequisites": [
+            "Days 1–4: Python environment, variables and types, conditions and loops, and collections.",
+            "You should be comfortable reading a loop that processes a list of dictionaries.",
+            "No prior experience defining functions is required."
+          ],
+          "concept": {
+            "intro": "So far, most programs have been written as a sequence of instructions: create some data, loop over it, make decisions and print a result. That is a useful starting point, but a growing script becomes difficult to understand when every operation lives in one long block. Functions let you give a group of instructions a name, define what information it needs and decide what result it produces. This lesson moves from the idea of a function to parameters, return values, scope and decomposition. The goal is not to split every line into a separate function. It is to give each meaningful responsibility a clear boundary so that the program is easier to read, reuse and verify.",
+            "sections": [
+              [
+                "Why functions exist",
+                "A function is a named, reusable unit of behaviour. Imagine a report that must calculate an average score in several places. Copying the same calculation creates duplicated logic: if the rule changes, every copy must be found and updated. A function gives the rule one home. The caller supplies the required data, the function performs its responsibility and it can return a result. Functions reduce repetition, but their larger benefit is structure: a reader can understand a program through meaningful names such as `calculate_average()` or `find_review_items()` rather than tracing a long sequence of low-level statements."
+              ],
+              [
+                "Define a function and call it",
+                "Use the `def` keyword followed by a function name, parentheses and a colon. The indented block beneath the definition is the function body. Defining a function makes it available; it does not execute the body. A **function call** uses the name followed by parentheses, which transfers control to the function body. When the body finishes, execution continues after the call. Python executes a script from top to bottom, so the definition must be executed before the function is called. Function names should describe an action or result and normally use `snake_case`."
+              ],
+              [
+                "Parameters and arguments",
+                "A **parameter** is a variable named in a function definition. An **argument** is the actual value supplied when the function is called. In `def greet(name):`, `name` is a parameter; in `greet(\"Mira\")`, `\"Mira\"` is the argument. Parameters allow one function to work with different inputs rather than hard-coding one value. A function can accept several parameters. Keep the input contract clear: a function that calculates an average might expect a sequence of numeric scores, not a complete user interface or an entire unrelated application state."
+              ],
+              [
+                "Return a value instead of only displaying it",
+                "The `return` statement sends a result back to the caller and ends the current function call. The caller can store that result, pass it to another function or use it in a condition. `print()` displays information; it does not provide that information as a reusable result. A function that prints an average is harder to reuse in another calculation than one that returns the average. A function with no explicit return statement returns `None`. This is a common source of confusion: a printed value can appear in the terminal even though the caller received `None`."
+              ],
+              [
+                "Control flow inside a function",
+                "A function body can contain the same Python statements you already know: assignments, conditions, loops and calls to other functions. `return` can appear after a calculation or inside a branch. Once a return statement runs, the function exits immediately; later statements in that call are not executed. Use early returns when they make a boundary condition clearer, such as returning `None` for an empty input if that is the documented contract. Avoid multiple confusing exit paths when one straightforward result is easier to understand."
+              ],
+              [
+                "Positional and keyword arguments",
+                "With positional arguments, values are assigned to parameters by their order in the call. With keyword arguments, you name the parameter, such as `format_report(total=12, ready=9)`. Keyword arguments make calls easier to read when several parameters have similar types. Python allows positional arguments before keyword arguments, but a positional argument cannot follow a keyword argument in the same call. Prefer keyword arguments when they improve clarity; do not make every simple one-parameter call unnecessarily verbose."
+              ],
+              [
+                "Default parameter values",
+                "A parameter can have a default value, such as `def label_status(status, prefix=\"Status\"):`. The caller may omit that argument and Python uses the default. Parameters without defaults must come before parameters with defaults. Defaults should represent a sensible, stable choice. Avoid mutable defaults such as `items=[]` for a list that the function will modify: default objects are created once when the function is defined and reused across calls. Use `None` as the default and create a fresh list inside the function when a new list is needed."
+              ],
+              [
+                "Scope: where a name can be used",
+                "A variable created inside a function is normally **local** to that function. It can be used while that call is running, but code outside the function cannot refer to it by that local name. Parameters are local names too. A name defined at module level is a global name and can be read inside a function, but relying on global mutable state makes behaviour harder to predict. Prefer passing required information as parameters and returning results. This makes dependencies visible in the function signature and helps callers understand what the function needs."
+              ],
+              [
+                "Functions should have clear responsibilities",
+                "A useful function has a name that describes its job, inputs that represent what it needs and an output or side effect that is easy to explain. A function that reads files, validates records, calculates metrics, formats a report and prints it is doing several jobs. If one rule changes, the whole function becomes harder to modify safely. Decompose by responsibility: one function validates or filters records, another calculates a metric, and another coordinates the workflow. Avoid the opposite extreme too: a function that only renames one trivial expression may add navigation without adding meaning."
+              ],
+              [
+                "Decomposition: design the flow before coding",
+                "Start with the outcome, then identify the meaningful transformations. For a batch report: the program has records; one function selects records needing review; another calculates an average; a reporting function combines the results; and a small main workflow calls them in order. Write each function's input and output in plain language before implementing it. This is a lightweight form of interface design. It prevents functions from reaching into unrelated variables and makes it possible to check each part independently."
+              ],
+              [
+                "Common function mistakes and debugging",
+                "A missing pair of parentheses means a function object is being referenced rather than called. A misspelled name causes `NameError`. Incorrect indentation changes which statements belong to the function. Forgetting `return` can cause a caller to receive `None`. Passing too few or too many arguments can cause `TypeError`. Returning from inside a loop too early can stop processing after the first item. When debugging, inspect the call, the function signature, the values passed in and the value returned. Add a temporary print inside the function only when it helps reveal execution; remove diagnostic output once the behaviour is understood."
+              ]
+            ],
+            "teaching": [
+              {
+                "type": "callout",
+                "label": "DAY 5 OUTCOME",
+                "text": "You will turn a procedural script into a small collection of functions with explicit inputs, useful return values and clear responsibilities."
+              },
+              {
+                "type": "heading",
+                "text": "1. A function is a named unit of behaviour"
+              },
+              {
+                "type": "diagram",
+                "steps": [
+                  "Define the function with `def`",
+                  "Call it with arguments",
+                  "Python runs the indented body",
+                  "The function returns or finishes",
+                  "Execution continues after the call"
+                ]
+              },
+              {
+                "type": "code",
+                "filename": "first_function.py",
+                "language": "python",
+                "caption": "Definition and call are separate actions",
+                "code": "def show_welcome():\n    print(\"Welcome to the batch analyser\")\n\nshow_welcome()\nshow_welcome()",
+                "explain": "The def statement creates the function. Each call executes its body. Calling it twice runs the same instructions twice without duplicating the function body."
+              },
+              {
+                "type": "note",
+                "label": "Definition is not execution",
+                "text": "Reading or executing a `def` statement creates the function object. The indented body runs only when the function is called."
+              },
+              {
+                "type": "heading",
+                "text": "2. Pass information through parameters"
+              },
+              {
+                "type": "code",
+                "filename": "function_parameters.py",
+                "language": "python",
+                "caption": "One function can work with different values",
+                "code": "def greet(name):\n    print(f\"Hello, {name}!\")\n\ngreet(\"Mira\")\ngreet(\"Dev\")",
+                "explain": "name is the parameter. The strings supplied in each call are arguments. Each call gets its own local parameter value."
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Term",
+                  "Where it appears",
+                  "Example"
+                ],
+                "rows": [
+                  [
+                    "Parameter",
+                    "Function definition",
+                    "`def greet(name):`"
+                  ],
+                  [
+                    "Argument",
+                    "Function call",
+                    "`greet(\"Mira\")`"
+                  ],
+                  [
+                    "Return value",
+                    "Function result",
+                    "`return total`"
+                  ],
+                  [
+                    "Call",
+                    "Invocation",
+                    "`greet(\"Mira\")`"
+                  ]
+                ]
+              },
+              {
+                "type": "heading",
+                "text": "3. Return data for the caller"
+              },
+              {
+                "type": "code",
+                "filename": "return_vs_print.py",
+                "language": "python",
+                "caption": "A returned value can be used by another part of the program",
+                "code": "def calculate_total(scores):\n    total = 0.0\n    for score in scores:\n        total += score\n    return total\n\nscores = [0.8, 0.9, 1.0]\nresult = calculate_total(scores)\nprint(\"Total:\", result)\nprint(\"Adjusted:\", result + 0.3)",
+                "explain": "The function returns a number. The caller stores it in result and uses it in a second calculation. If the function only printed total, the caller could not use that printed text as a numeric result."
+              },
+              {
+                "type": "callout",
+                "label": "IMPORTANT DISTINCTION",
+                "text": "`print()` sends information to the output stream. `return` sends a value back to the caller. A function can print and still return `None`."
+              },
+              {
+                "type": "heading",
+                "text": "4. What happens when there is no return?"
+              },
+              {
+                "type": "code",
+                "filename": "implicit_none.py",
+                "language": "python",
+                "caption": "A visible printout does not mean a value was returned",
+                "code": "def display_count(count):\n    print(f\"Count: {count}\")\n\nresult = display_count(4)\nprint(\"Returned value:\", result)",
+                "explain": "display_count prints a line but has no return statement. Python therefore returns None, which is what result contains."
+              },
+              {
+                "type": "heading",
+                "text": "5. Return early when a boundary condition is clear"
+              },
+              {
+                "type": "code",
+                "filename": "empty_average.py",
+                "language": "python",
+                "caption": "Define what should happen for empty input",
+                "code": "def calculate_average(values):\n    if len(values) == 0:\n        return None\n\n    total = sum(values)\n    return total / len(values)\n\nprint(calculate_average([0.8, 0.9]))\nprint(calculate_average([]))",
+                "explain": "The first branch handles an empty sequence before division. The function's contract is that it returns a numeric average for non-empty input and None for empty input. A caller must account for that possibility."
+              },
+              {
+                "type": "note",
+                "label": "Make the contract explicit",
+                "text": "Returning None for empty input is one design choice, not a universal rule. Another application may raise a ValueError. What matters is that the behaviour is deliberate and callers know what to expect."
+              },
+              {
+                "type": "heading",
+                "text": "6. Positional and keyword arguments"
+              },
+              {
+                "type": "code",
+                "filename": "argument_styles.py",
+                "language": "python",
+                "caption": "Keyword arguments make multi-parameter calls easier to read",
+                "code": "def describe_batch(total, ready, needs_review):\n    print(f\"Total: {total}\")\n    print(f\"Ready: {ready}\")\n    print(f\"Needs review: {needs_review}\")\n\ndescribe_batch(10, 7, 3)\ndescribe_batch(total=10, ready=7, needs_review=3)",
+                "explain": "The two calls provide the same values. The keyword form names each destination parameter and reduces the risk of mixing up values with similar types."
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Call style",
+                  "Example",
+                  "Use when"
+                ],
+                "rows": [
+                  [
+                    "Positional",
+                    "`calculate_total(scores)`",
+                    "The order is obvious and the call is short"
+                  ],
+                  [
+                    "Keyword",
+                    "`connect(timeout=10)`",
+                    "Naming the option improves clarity"
+                  ],
+                  [
+                    "Mixed",
+                    "`report(records, limit=5)`",
+                    "Required positional input plus a named option"
+                  ]
+                ]
+              },
+              {
+                "type": "heading",
+                "text": "7. Defaults and the mutable-default trap"
+              },
+              {
+                "type": "code",
+                "filename": "default_arguments.py",
+                "language": "python",
+                "caption": "Use a default for an optional, predictable choice",
+                "code": "def make_label(status, prefix=\"Status\"):\n    return f\"{prefix}: {status}\"\n\nprint(make_label(\"ready\"))\nprint(make_label(\"review\", prefix=\"Queue\"))",
+                "explain": "The first call uses the default prefix. The second overrides it with a keyword argument."
+              },
+              {
+                "type": "code",
+                "filename": "safe_default_list.py",
+                "language": "python",
+                "caption": "Create a fresh list inside the function",
+                "code": "def add_item(item, items=None):\n    if items is None:\n        items = []\n    items.append(item)\n    return items\n\nfirst = add_item(\"A\")\nsecond = add_item(\"B\")\nprint(first)\nprint(second)",
+                "explain": "None is used as a sentinel meaning that no list was supplied. Each call creates a new list, so the two calls do not accidentally share one default list."
+              },
+              {
+                "type": "heading",
+                "text": "8. Local scope and visible dependencies"
+              },
+              {
+                "type": "code",
+                "filename": "function_scope.py",
+                "language": "python",
+                "caption": "Parameters and local variables belong to the function call",
+                "code": "minimum_score = 0.80\n\ndef is_acceptable(score, threshold):\n    decision = score >= threshold\n    return decision\n\nprint(is_acceptable(0.91, minimum_score))\n# print(decision)  # NameError: decision is local",
+                "explain": "The caller passes the threshold explicitly. decision is created inside the function and is not available as a module-level name. Passing the threshold makes the function easier to reuse with another rule."
+              },
+              {
+                "type": "note",
+                "label": "Prefer explicit inputs",
+                "text": "A function that depends on a global variable hides part of its input contract. Passing the value as a parameter makes the dependency visible and makes the function easier to test."
+              },
+              {
+                "type": "heading",
+                "text": "9. Decompose a batch-processing task"
+              },
+              {
+                "type": "diagram",
+                "steps": [
+                  "records: source data",
+                  "find_review_items(records): select matching records",
+                  "calculate_average(records): compute metric",
+                  "build_report(records): coordinate calculations",
+                  "main(): run the application"
+                ]
+              },
+              {
+                "type": "code",
+                "filename": "function_decomposition.py",
+                "language": "python",
+                "caption": "Three focused functions and one coordinating workflow",
+                "code": "def find_review_items(records):\n    review_items = []\n    for record in records:\n        if record[\"status\"] == \"review\":\n            review_items.append(record[\"clip_id\"])\n    return review_items\n\n\ndef calculate_average(records):\n    if not records:\n        return None\n\n    total = 0.0\n    for record in records:\n        total += record[\"score\"]\n    return total / len(records)\n\n\ndef build_report(records):\n    review_items = find_review_items(records)\n    average = calculate_average(records)\n    return {\n        \"total\": len(records),\n        \"review_items\": review_items,\n        \"average_score\": average,\n    }\n\n\ndef main():\n    records = [\n        {\"clip_id\": \"C101\", \"status\": \"ready\", \"score\": 0.94},\n        {\"clip_id\": \"C102\", \"status\": \"review\", \"score\": 0.78},\n        {\"clip_id\": \"C103\", \"status\": \"ready\", \"score\": 0.91},\n    ]\n    report = build_report(records)\n    print(report)\n\n\nif __name__ == \"__main__\":\n    main()",
+                "explain": "Each function has a defined responsibility. find_review_items selects identifiers, calculate_average calculates one metric, build_report combines results into a dictionary and main coordinates the run. The final guard prevents main() from running when this file is imported as a module; this pattern will become more important when the course reaches modules."
+              },
+              {
+                "type": "heading",
+                "text": "10. Read the function contract"
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Function",
+                  "Input",
+                  "Output / behaviour"
+                ],
+                "rows": [
+                  [
+                    "`find_review_items(records)`",
+                    "A list of record dictionaries",
+                    "A new list of identifiers"
+                  ],
+                  [
+                    "`calculate_average(records)`",
+                    "A list of records with numeric scores",
+                    "A float, or None for empty input"
+                  ],
+                  [
+                    "`build_report(records)`",
+                    "The source record list",
+                    "A dictionary containing summary fields"
+                  ],
+                  [
+                    "`main()`",
+                    "No external arguments in this example",
+                    "Coordinates the application and prints the report"
+                  ]
+                ]
+              },
+              {
+                "type": "callout",
+                "label": "REMEMBER THIS DESIGN RULE",
+                "text": "A function should have a clear name, explicit inputs and a result or side effect that can be explained in one sentence. Decompose by meaningful responsibility, not by arbitrary line count."
+              }
+            ],
+            "checkpoints": [
+              {
+                "prompt": "What is the difference between defining a function and calling it?",
+                "answer": "Defining a function with def creates the function and records its body. Calling it with parentheses executes that body."
+              },
+              {
+                "prompt": "A function prints 12.5 but the caller stores its result as None. Why?",
+                "answer": "The function displayed the value with print() but did not return it. Without an explicit return statement, a Python function returns None."
+              },
+              {
+                "prompt": "Why is `threshold` a parameter in `is_acceptable(score, threshold)` better than reading a global threshold?",
+                "answer": "The dependency is explicit at the call site. The function can be reused with different thresholds and is easier to reason about and test."
+              },
+              {
+                "prompt": "Why is `items=[]` a risky default when a function appends to items?",
+                "answer": "The default list is created once when the function is defined and reused across calls. Calls can unexpectedly share mutations. Use None and create a fresh list inside the function."
+              }
+            ],
+            "takeaways": [
+              "A function gives a meaningful group of instructions a reusable name.",
+              "A definition creates a function; a call executes it.",
+              "Parameters name the inputs; arguments supply values at the call site.",
+              "return sends a value to the caller; print displays information.",
+              "A function without an explicit return statement returns None.",
+              "Default arguments should be predictable; avoid mutable defaults for accumulating state.",
+              "Local variables belong to the function call; pass dependencies explicitly.",
+              "Decompose programs around clear responsibilities and useful interfaces."
+            ]
+          },
+          "application": {
+            "scenario": "Refactor the Day 4 batch-inspection report into functions. The new version should select review identifiers, calculate an average score and build a summary dictionary. The main workflow should coordinate the work rather than contain every calculation.",
+            "setup": [
+              "Open the applied-ai-labs project folder in VS Code.",
+              "Create `day_05_batch_functions.py` in the project root.",
+              "Use the Day 4 list-of-dictionaries structure as the starting data model.",
+              "Run the file from the integrated PowerShell terminal with `python day_05_batch_functions.py` or `py day_05_batch_functions.py`."
+            ],
+            "steps": [
+              [
+                "Write down responsibilities first",
+                "Identify three jobs: find records needing review, calculate the average score and assemble a report. Decide the input and output of each job before writing code."
+              ],
+              [
+                "Implement the selection function",
+                "Define `find_review_items(records)`. Create a new list, loop over the records, append the identifier when status is review and return the list."
+              ],
+              [
+                "Implement the calculation function",
+                "Define `calculate_average(records)`. Handle an empty list deliberately, accumulate scores and return the average."
+              ],
+              [
+                "Coordinate the work",
+                "Define `build_report(records)` to call the two smaller functions and return a dictionary containing total count, review identifiers and average score."
+              ],
+              [
+                "Create a main workflow",
+                "Put the sample records and the call to build_report() inside main(). Print the returned report in a readable way."
+              ],
+              [
+                "Inspect and checkpoint",
+                "Run the script, change one record and rerun it. Confirm that the functions return data and that the source records remain unchanged. Save and commit the file."
+              ]
+            ],
+            "code": "def find_review_items(records):\n    review_items = []\n\n    for record in records:\n        if record[\"status\"] == \"review\":\n            review_items.append(record[\"clip_id\"])\n\n    return review_items\n\n\ndef calculate_average(records):\n    if not records:\n        return None\n\n    total = 0.0\n    for record in records:\n        total += record[\"score\"]\n\n    return total / len(records)\n\n\ndef build_report(records):\n    return {\n        \"total\": len(records),\n        \"review_ids\": find_review_items(records),\n        \"average_score\": calculate_average(records),\n    }\n\n\ndef main():\n    records = [\n        {\"clip_id\": \"C101\", \"status\": \"ready\", \"score\": 0.94},\n        {\"clip_id\": \"C102\", \"status\": \"review\", \"score\": 0.78},\n        {\"clip_id\": \"C103\", \"status\": \"ready\", \"score\": 0.91},\n        {\"clip_id\": \"C104\", \"status\": \"review\", \"score\": 0.72},\n    ]\n\n    report = build_report(records)\n    print(f\"Total records: {report['total']}\")\n    print(\"Review IDs:\", report[\"review_ids\"])\n\n    average = report[\"average_score\"]\n    if average is None:\n        print(\"Average score: unavailable (no records)\")\n    else:\n        print(f\"Average score: {average:.2f}\")\n\n\nif __name__ == \"__main__\":\n    main()",
+            "output": "Total records: 4\nReview IDs: ['C102', 'C104']\nAverage score: 0.84",
+            "explanation": "The data is still represented as a list of dictionaries, just as it was on Day 4. The difference is the program structure. find_review_items() owns the selection rule; calculate_average() owns the numeric calculation; build_report() combines the results; and main() coordinates the example run. Each function can be called separately with another list of records. The average function also defines its empty-input behaviour, so the caller can handle that case rather than receiving a division error.",
+            "codeWalkthrough": [
+              [
+                "`def find_review_items(records):`",
+                "Defines a function with one parameter. The function expects an iterable collection of records in the shape used by this example."
+              ],
+              [
+                "`review_items = []`",
+                "Creates a new local list for this call. The function does not modify the source records."
+              ],
+              [
+                "`return review_items`",
+                "Sends the completed list to the caller. The caller can store it or use it in another calculation."
+              ],
+              [
+                "`if not records:`",
+                "Checks whether the collection is empty. Empty lists are falsey in a condition."
+              ],
+              [
+                "`return total / len(records)`",
+                "Returns a numeric result. The caller receives the value rather than only seeing it printed."
+              ],
+              [
+                "`build_report(records)`",
+                "Coordinates smaller functions and packages their results into a dictionary with named fields."
+              ],
+              [
+                "`if __name__ == \"__main__\":`",
+                "Runs main() when this file is executed directly. When imported by another file, the guarded call is not executed. The import pattern is introduced here as a preview of Day 6."
+              ]
+            ],
+            "commands": "python day_05_batch_functions.py\ngit status\ngit add day_05_batch_functions.py\ngit commit -m \"Refactor batch report into functions\"",
+            "troubleshooting": [
+              [
+                "NameError: name 'calculate_average' is not defined",
+                "Check the spelling of the function name and make sure its def statement has executed before the call. Python executes the module from top to bottom."
+              ],
+              [
+                "TypeError: calculate_average() missing 1 required positional argument",
+                "The function requires an argument. Pass the records collection inside the parentheses."
+              ],
+              [
+                "The terminal displays a result, but another calculation receives None",
+                "The function may be printing rather than returning. Replace the intended result print with return, then print the returned value at the call site if needed."
+              ],
+              [
+                "UnboundLocalError or unexpected variable behaviour",
+                "A name may be assigned inside the function and treated as local. Pass the value as a parameter instead of relying on an outer variable."
+              ],
+              [
+                "The first call affects the result of a later call",
+                "Check whether a mutable object is being reused, especially as a default argument. Create a fresh collection inside the function when independent state is required."
+              ],
+              [
+                "Only the first record is processed",
+                "Check indentation and the position of return. If return is inside the loop unintentionally, the function exits after the first iteration."
+              ]
+            ],
+            "experiments": [
+              "Call find_review_items() with a different list and confirm that it does not depend on the sample data inside main().",
+              "Call calculate_average([]) and inspect the returned None value. Add a caller-side branch to handle it.",
+              "Change build_report() to accept a keyword-only-looking call style using named arguments at the call site where appropriate; compare readability.",
+              "Temporarily replace return review_items with print(review_items), then inspect what build_report receives. Restore the return statement afterward.",
+              "Add a function that counts ready records. Decide whether it should return an integer or print the count, and justify the choice."
+            ]
+          },
+          "exercises": [
+            {
+              "level": "01 · FOUNDATION",
+              "title": "Define and call a reusable greeting",
+              "problem": "Create `function_greeting.py`. Define a function named `greet_user` that accepts a name and prints a greeting. Call it with at least three different names.",
+              "objective": "Practise function definitions, parameters and calls.",
+              "requirements": [
+                "Use the def keyword and a descriptive snake_case name.",
+                "Accept one parameter.",
+                "Call the function at least three times with different arguments.",
+                "Keep the print statement inside the function."
+              ],
+              "expected": "Three greeting lines appear, each using the supplied name.",
+              "evaluation": [
+                "The function is defined before it is called.",
+                "The parameter is used inside the body.",
+                "Different arguments produce different greetings."
+              ],
+              "hint": "The function definition uses `def greet_user(name):`. The calls use parentheses and provide the argument.",
+              "solution": "def greet_user(name):\n    print(f\"Hello, {name}!\")\n\ngreet_user(\"Mira\")\ngreet_user(\"Dev\")\ngreet_user(\"Noor\")",
+              "explanation": "The function body is written once. Each call supplies a different argument, which becomes the local parameter value for that call."
+            },
+            {
+              "level": "02 · APPLICATION",
+              "title": "Build a score calculator that returns a value",
+              "problem": "Create `score_calculator.py`. Define `calculate_average(scores)` so it returns the average of a non-empty list of numbers. In the caller, store the returned value and print it to two decimal places. Then add an empty-input branch that returns None and handle that result in the caller.",
+              "objective": "Distinguish return from print and define a deliberate empty-input contract.",
+              "requirements": [
+                "Accept scores as a parameter.",
+                "Accumulate the total with a loop or sum().",
+                "Return the average rather than printing it inside the function.",
+                "Return None for an empty list.",
+                "Handle None in the caller."
+              ],
+              "expected": "A numeric average is printed for non-empty input, and a clear message appears for empty input.",
+              "evaluation": [
+                "The function returns the numeric value.",
+                "The empty case avoids division by zero.",
+                "The caller handles the optional result.",
+                "The output is formatted clearly."
+              ],
+              "hint": "Check `if not scores:` before dividing. Store the function result in a variable in the caller.",
+              "solution": "def calculate_average(scores):\n    if not scores:\n        return None\n    return sum(scores) / len(scores)\n\naverage = calculate_average([0.8, 0.9, 1.0])\nif average is None:\n    print(\"No scores available\")\nelse:\n    print(f\"Average: {average:.2f}\")\n\nempty_average = calculate_average([])\nif empty_average is None:\n    print(\"No scores available\")",
+              "explanation": "The function owns the calculation and returns a value. The caller owns the presentation and decides what to display when no average exists."
+            },
+            {
+              "level": "03 · PROBLEM-SOLVING",
+              "title": "Split a record report into responsibilities",
+              "problem": "Create `record_functions.py` using a list of dictionaries. Implement `find_review_items(records)`, `count_ready(records)` and `build_summary(records)`. The summary function should call the first two functions and return a dictionary containing the total, ready count and review identifiers.",
+              "objective": "Decompose a task into functions that each have one clear responsibility.",
+              "requirements": [
+                "Use a list of at least four dictionaries.",
+                "Each record must contain clip_id and status.",
+                "Return a list from find_review_items().",
+                "Return an integer from count_ready().",
+                "Return a summary dictionary from build_summary().",
+                "Print the summary in the main workflow."
+              ],
+              "expected": "A summary dictionary with correct total, ready count and review identifiers.",
+              "evaluation": [
+                "Each function has a clear responsibility.",
+                "Inputs are passed through parameters.",
+                "Results are returned rather than hidden in print statements.",
+                "build_summary() reuses the smaller functions."
+              ],
+              "hint": "Implement and verify the two smaller functions before writing build_summary().",
+              "solution": "def find_review_items(records):\n    review_ids = []\n    for record in records:\n        if record[\"status\"] == \"review\":\n            review_ids.append(record[\"clip_id\"])\n    return review_ids\n\n\ndef count_ready(records):\n    count = 0\n    for record in records:\n        if record[\"status\"] == \"ready\":\n            count += 1\n    return count\n\n\ndef build_summary(records):\n    return {\n        \"total\": len(records),\n        \"ready\": count_ready(records),\n        \"review_ids\": find_review_items(records),\n    }\n\n\nrecords = [\n    {\"clip_id\": \"C101\", \"status\": \"ready\"},\n    {\"clip_id\": \"C102\", \"status\": \"review\"},\n    {\"clip_id\": \"C103\", \"status\": \"ready\"},\n    {\"clip_id\": \"C104\", \"status\": \"review\"},\n]\nprint(build_summary(records))",
+              "explanation": "The two focused functions perform the selection and counting. build_summary() coordinates them and returns one structured result. Each function can be checked independently."
+            },
+            {
+              "level": "04 · ENGINEERING CHALLENGE",
+              "title": "Design a reusable batch-analysis module",
+              "problem": "Create a small batch analyser using at least four functions: `validate_records`, `find_review_items`, `calculate_average` and `build_report`. Define and document the expected input shape. Invalid or empty input must be handled deliberately. Do not print inside calculation functions; return data to the caller.",
+              "objective": "Design function interfaces, make input assumptions explicit and separate calculation from presentation.",
+              "requirements": [
+                "Use a list of dictionaries with clip_id, status and numeric score fields.",
+                "validate_records(records) should return a boolean indicating whether the records have the required fields and numeric scores.",
+                "find_review_items(records) should return identifiers with review status.",
+                "calculate_average(records) should return None for empty input or a numeric average.",
+                "build_report(records) should validate first and return either a report dictionary or a clear error result.",
+                "Keep printing in the main workflow, not in the calculation functions."
+              ],
+              "expected": "A small program whose functions can be called independently and whose main workflow handles both valid and invalid input.",
+              "evaluation": [
+                "Function names describe their responsibilities.",
+                "Inputs and return values are consistent and documented.",
+                "Validation occurs before calculations that rely on the fields.",
+                "No calculation function prints its result.",
+                "Empty and malformed input paths are considered."
+              ],
+              "hint": "Use `isinstance(record, dict)`, check required keys with `in`, and use `isinstance(score, (int, float))`. Decide how to handle bool, which is a subclass of int, if strict numeric validation matters.",
+              "solution": "def validate_records(records):\n    if not isinstance(records, list):\n        return False\n\n    required = {\"clip_id\", \"status\", \"score\"}\n    for record in records:\n        if not isinstance(record, dict):\n            return False\n        if not required.issubset(record):\n            return False\n        if not isinstance(record[\"score\"], (int, float)) or isinstance(record[\"score\"], bool):\n            return False\n    return True\n\n\ndef find_review_items(records):\n    return [record[\"clip_id\"] for record in records if record[\"status\"] == \"review\"]\n\n\ndef calculate_average(records):\n    if not records:\n        return None\n    return sum(record[\"score\"] for record in records) / len(records)\n\n\ndef build_report(records):\n    if not validate_records(records):\n        return {\"ok\": False, \"error\": \"Records have an invalid structure.\"}\n    return {\n        \"ok\": True,\n        \"total\": len(records),\n        \"review_ids\": find_review_items(records),\n        \"average_score\": calculate_average(records),\n    }\n\n\ndef main():\n    records = [\n        {\"clip_id\": \"C401\", \"status\": \"ready\", \"score\": 0.93},\n        {\"clip_id\": \"C402\", \"status\": \"review\", \"score\": 0.77},\n    ]\n    report = build_report(records)\n    if not report[\"ok\"]:\n        print(\"Cannot build report:\", report[\"error\"])\n        return\n    print(\"Total:\", report[\"total\"])\n    print(\"Review IDs:\", report[\"review_ids\"])\n    print(\"Average:\", report[\"average_score\"])\n\n\nif __name__ == \"__main__\":\n    main()",
+              "explanation": "The solution separates validation, selection, calculation, orchestration and presentation. Each function communicates through parameters and return values. The validation function rejects a malformed record before downstream functions access its fields. This is still a small teaching example; later lessons will introduce exceptions and tests for stronger contracts."
+            }
+          ],
+          "quiz": [
+            {
+              "q": "What happens when Python executes a function definition?",
+              "options": [
+                "The function body runs immediately",
+                "A function is created, but its body waits for a call",
+                "The function is automatically added to a list",
+                "The function returns None to the terminal"
+              ],
+              "answer": 1,
+              "why": "The def statement creates a function object and binds it to a name. The body runs when the function is called."
+            },
+            {
+              "q": "In `def calculate_total(scores):`, what is scores?",
+              "options": [
+                "An argument",
+                "A return value",
+                "A parameter",
+                "A function call"
+              ],
+              "answer": 2,
+              "why": "scores is the parameter named in the function definition. A value supplied in a call is an argument."
+            },
+            {
+              "q": "What is the main difference between print() and return?",
+              "options": [
+                "They are interchangeable",
+                "print sends output; return sends a value to the caller",
+                "return always writes to a file",
+                "print ends the function"
+              ],
+              "answer": 1,
+              "why": "print displays information. return provides a value to the calling code and ends that function call."
+            },
+            {
+              "q": "What does a function return if execution reaches the end without a return statement?",
+              "options": [
+                "0",
+                "An empty string",
+                "False",
+                "None"
+              ],
+              "answer": 3,
+              "why": "Python functions return None by default when no explicit return value is provided."
+            },
+            {
+              "q": "Which call uses a keyword argument?",
+              "options": [
+                "`calculate_average(scores)`",
+                "`greet(\"Mira\")`",
+                "`connect(timeout=10)`",
+                "`len(items)`"
+              ],
+              "answer": 2,
+              "why": "timeout=10 names the parameter in the call. The other examples pass positional arguments or call a built-in function."
+            },
+            {
+              "q": "Why can a mutable default such as `items=[]` cause surprising behaviour?",
+              "options": [
+                "Lists cannot be parameters",
+                "The default list is reused across calls",
+                "Python converts it into a tuple",
+                "The function cannot return a list"
+              ],
+              "answer": 1,
+              "why": "Default argument expressions are evaluated once when the function is defined. A mutated default list can therefore retain data between calls."
+            },
+            {
+              "q": "Where is a variable created inside a function normally available?",
+              "options": [
+                "Everywhere in the program",
+                "Only inside that function call",
+                "Only in the terminal",
+                "In every imported module"
+              ],
+              "answer": 1,
+              "why": "A local variable belongs to the function's local scope. It is not automatically available to the caller."
+            },
+            {
+              "q": "What is the strongest reason to split a batch report into several focused functions?",
+              "options": [
+                "More functions always make code faster",
+                "Each responsibility can be understood, reused and checked separately",
+                "Every line must have its own function",
+                "Functions remove the need for data structures"
+              ],
+              "answer": 1,
+              "why": "Decomposition creates clear responsibilities and interfaces. It improves readability and makes individual behaviour easier to verify."
+            }
+          ],
+          "competency": "Define and call functions; pass data through parameters; return reusable values; explain print versus return, default arguments and local scope; and decompose a small data-processing workflow into functions with clear responsibilities."
         },
         {
           "day": 6,
