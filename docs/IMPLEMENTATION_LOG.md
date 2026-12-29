@@ -152,3 +152,13 @@ The earlier Pages permission failure recorded in the initial implementation log 
 - Reworked curriculum lesson rows so availability appears beside each lesson title instead of in a distant column. Removed the duplicated phase availability label and tightened the phase header, count strip and row rhythm.
 - Preserved curriculum ordering, lesson availability, navigation targets, the six-phase structure, and progress storage key `aaea-progress-v1`.
 - Validation: source-level review only; no browser rendering, keyboard, responsive theme, or automated workflow result is claimed in this change.
+
+
+## 2026-12-30 — Sticky phase navigation and lesson workspace hierarchy
+- Made each phase summary sticky within the independently scrollable learning-path list. As learners scroll lesson links, the current phase header remains visible; the next phase header takes over when its section reaches the top of the list.
+- Increased contrast for the active phase using a stronger raised surface, clear accent edge and higher-weight phase title. Inactive phases remain subdued.
+- Grouped the streak and learning-workspace profile into a distinct footer card beneath the scrollable phase list, separating persistent account/progress controls from curriculum navigation.
+- Restyled the compact sticky lesson title with a more substantial raised surface, stronger contrast, an accent edge and larger type so it reads as a contextual title rather than a floating notification.
+- Corrected a malformed collection-selector token in sidebar rendering that would otherwise interrupt phase disclosure event registration.
+- Preserved lesson content, phase/day sequence, four-section lesson contract and progress key `aaea-progress-v1`.
+- Validation: source-level review only. Automated workflow, responsive rendering, sticky-scroll interaction, keyboard checks and Pages deployment remain to be confirmed.
