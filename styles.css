@@ -2439,3 +2439,165 @@ body.course-started .main-area {
   .sidebar-bottom { margin-top:8px; padding:10px 9px 8px; }
   .lesson-title-pin span { font-size:17px; }
 }
+
+
+/* Mobile navigation and curriculum repair — 2026-12-30 */
+@media (max-width:760px) {
+  :root { --nav-height:154px; }
+  .topbar {
+    display:grid;
+    grid-template-columns:44px minmax(0,1fr) auto;
+    grid-template-rows:48px auto;
+    align-items:center;
+    gap:8px 10px;
+    min-height:0;
+    padding:10px 14px 8px;
+  }
+  .menu-toggle {
+    display:inline-grid !important;
+    grid-column:1;
+    grid-row:1;
+    width:42px;
+    height:42px;
+    margin:0;
+    position:relative;
+    z-index:2;
+  }
+  .top-brand {
+    grid-column:2;
+    grid-row:1;
+    min-width:0;
+    margin:0;
+    gap:8px;
+    font-size:11px;
+  }
+  .top-brand-mark { width:38px; height:38px; }
+  .top-brand-copy { min-width:0; font-size:11px; line-height:1.25; }
+  .top-brand-copy small { display:none; }
+  .top-actions {
+    grid-column:3;
+    grid-row:1;
+    display:flex;
+    gap:5px;
+    justify-self:end;
+  }
+  .top-actions > .icon-button,
+  .settings-wrap > .icon-button { width:40px; height:40px; }
+  .top-nav {
+    grid-column:1/-1;
+    grid-row:2;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    align-items:stretch;
+    justify-content:stretch;
+    gap:5px;
+    width:100%;
+    min-width:0;
+    margin:0;
+    padding:2px 0 3px;
+    overflow:visible;
+    scrollbar-width:auto;
+  }
+  .top-nav-link {
+    display:flex;
+    min-width:0;
+    min-height:40px;
+    justify-content:center;
+    padding:7px 5px;
+    border-radius:9px;
+    font-size:12px;
+    line-height:1.2;
+    white-space:normal;
+    text-align:center;
+  }
+  .sidebar {
+    top:var(--nav-height);
+    z-index:70;
+    width:min(88vw,340px);
+    height:calc(100dvh - var(--nav-height));
+  }
+  .sidebar-backdrop {
+    position:fixed;
+    inset:var(--nav-height) 0 0;
+    z-index:65;
+    display:block;
+    border:0;
+    background:rgba(4,10,20,.58);
+  }
+  .sidebar-backdrop[hidden] { display:none; }
+  .sidebar.open { z-index:70; }
+  #view-curriculum .curriculum-phase-head {
+    grid-template-columns:34px minmax(0,1fr) 28px;
+    align-items:start;
+    gap:8px;
+    padding:14px 12px;
+  }
+  #view-curriculum .phase-summary-copy { min-width:0; }
+  #view-curriculum .phase-summary-copy strong { font-size:16px; line-height:1.35; }
+  #view-curriculum .phase-summary-copy > span { overflow-wrap:anywhere; font-size:12px; }
+  #view-curriculum .phase-days { grid-column:2; grid-row:2; }
+  #view-curriculum .phase-expand-icon { grid-column:3; grid-row:1; }
+  #view-curriculum .phase-availability { padding:0 12px 12px 54px; }
+  #view-curriculum .lesson-list { padding:0 8px 6px; }
+  #view-curriculum .lesson-row {
+    display:grid !important;
+    grid-template-columns:50px minmax(0,1fr) 18px !important;
+    width:100%;
+    min-width:0;
+    align-items:start;
+    gap:8px;
+    padding:12px 4px;
+  }
+  #view-curriculum .lesson-row .lesson-day {
+    grid-column:1;
+    grid-row:1 / span 2;
+    width:auto;
+    white-space:nowrap;
+    font-size:10px;
+  }
+  #view-curriculum .lesson-row-copy {
+    grid-column:2;
+    grid-row:1;
+    display:grid;
+    width:100%;
+    min-width:0;
+    gap:4px;
+    overflow-wrap:anywhere;
+  }
+  #view-curriculum .lesson-row-title {
+    display:flex;
+    min-width:0;
+    align-items:flex-start;
+    flex-wrap:wrap;
+    gap:6px;
+  }
+  #view-curriculum .lesson-row-copy strong {
+    min-width:0;
+    font-size:13px;
+    line-height:1.4;
+    overflow-wrap:anywhere;
+  }
+  #view-curriculum .lesson-row-copy small {
+    font-size:12px;
+    line-height:1.5;
+    overflow-wrap:anywhere;
+  }
+  #view-curriculum .lesson-row .availability-badge {
+    margin-left:0;
+    max-width:100%;
+  }
+  #view-curriculum .lesson-row .lesson-state {
+    grid-column:3;
+    grid-row:1;
+    margin:0;
+    text-align:center;
+  }
+}
+@media (max-width:520px) {
+  :root { --nav-height:154px; }
+  .topbar { padding-inline:12px; }
+  .top-brand-copy { font-size:10px; }
+  .top-nav-link { font-size:11px; padding-inline:3px; }
+  #view-curriculum .curriculum-phase { min-width:0; }
+  #view-curriculum .lesson-row { grid-template-columns:46px minmax(0,1fr) 16px !important; gap:7px; }
+}
