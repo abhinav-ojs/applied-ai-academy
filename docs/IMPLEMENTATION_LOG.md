@@ -94,3 +94,12 @@ The earlier Pages permission failure recorded in the initial implementation log 
 - Added the validator to the Academy quality workflow and refreshed the asset cache token to `highlight-validation-20261230-1`.
 - The existing Day 1–8 focus highlights were otherwise preserved, including the three Day 7 principles. No new decorative highlights were added.
 - Validation status: repository source changes are committed. The automated quality workflow and GitHub Pages deployment triggered by these commits must complete before their results can be reported. Browser-rendered verification remains outstanding.
+
+
+## 2026-12-30 — Learning Studio navigation refinement
+- Removed duplicate four-section navigation treatments from the lesson header and horizontal tab row. The right-hand Learning Studio lesson map is now the single canonical section navigator; the section completion count and progress bar remain in that rail.
+- Moved the Learning Studio rail to the right on desktop and tablet, with a sticky, independently scrollable rail. On narrow screens it moves below the lesson content to preserve reading flow.
+- Section-map selection now activates the requested section and scrolls its heading to the top of the reading area, accounting for the global header and compact sticky lesson title.
+- Added a compact sticky lesson-title strip that appears after the full lesson header scrolls out of view.
+- Preserved all four lesson sections, lesson content, completion controls, active-section persistence and the existing progress storage key.
+- Updated asset cache tokens for the renderer and stylesheet. Source-level implementation only; browser rendering, viewport, keyboard and assistive-technology checks remain outstanding.
