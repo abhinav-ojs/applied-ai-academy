@@ -1150,7 +1150,7 @@ window.ACADEMY = {
               ],
               [
                 "for loops: repeat once for each item",
-                "A `for` loop takes each item from an iterable, one at a time, and runs the indented block for that item. A string provides characters; a list provides its elements; `range()` provides a sequence of integers. In `for attempt in range(3):`, the loop variable is assigned 0, then 1, then 2. ==The stop value is excluded.== A `for` loop is a good choice when you have a collection to process or a known sequence of items. It avoids manually maintaining a counter for many common tasks."
+                "A `for` loop takes each item from an iterable, one at a time, and runs the indented block for that item. A string provides characters; a list provides its elements; `range()` provides a sequence of integers. In `for attempt in range(3):`, the loop variable is assigned 0, then 1, then 2. The stop value is excluded. A `for` loop is a good choice when you have a collection to process or a known sequence of items. It avoids manually maintaining a counter for many common tasks."
               ],
               [
                 "range(): controlling a counted loop",
