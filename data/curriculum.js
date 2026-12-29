@@ -537,7 +537,569 @@ window.ACADEMY = {
           "title": "Python fundamentals: values, variables and types",
           "subtitle": "Understand how Python represents information and how expressions produce results.",
           "duration": "2–3 hours",
-          "level": "Beginner"
+          "level": "Beginner",
+          "objectives": [
+            "Explain the difference between a value, an expression and a variable.",
+            "Create meaningful variable names and assign values using Python syntax.",
+            "Recognise core built-in types: int, float, str and bool.",
+            "Inspect values with type() and convert compatible values deliberately.",
+            "Use arithmetic, comparison and string operations without confusing text and numbers.",
+            "Trace simple expressions and diagnose common type-related errors."
+          ],
+          "prerequisites": [
+            "Day 1 completed: a working Python interpreter and VS Code project folder.",
+            "Ability to create, save and run a .py file from the integrated terminal.",
+            "No prior knowledge of programming variables or data types is required."
+          ],
+          "concept": {
+            "intro": "Programs work with information. A project name, a count of uploaded files, a quality score and a yes/no setting are all data, but they are not interchangeable. Python represents information as values, gives those values types, and lets us refer to them through variables. This lesson builds that mental model carefully. You will predict expression results, inspect values in a running program and write a small data-summary script. The goal is not to memorise syntax; it is to understand what Python is doing and why.",
+            "sections": [
+              [
+                "Values, expressions and statements",
+                "A **value** is a piece of data that a program can work with: 42, 3.14, \"hello\" and True are examples. An **expression** is code that Python evaluates to produce a value. For example, 10 + 5 is an expression whose result is 15. A **statement** is an instruction, such as assigning a value to a variable or calling print(). The expression 10 + 5 produces a value; the statement total = 10 + 5 stores that result under a name. Learning to identify what a line produces versus what it does helps you read unfamiliar code."
+              ],
+              [
+                "Variables are names bound to objects",
+                "A **variable** is a name that refers to a value (more precisely, an object) so your program can use it again. In attempts = 3, Python evaluates the right-hand expression and binds the name attempts to the resulting integer object. The single equals sign is the assignment operator; it does not mean mathematical equality. A later assignment such as attempts = attempts + 1 evaluates the current value, adds one, then rebinds the name to the new result. Choose names that communicate meaning: clip_count is easier to understand than x. Names are labels for values, not little boxes that permanently determine what kind of data can be stored."
+              ],
+              [
+                "Types describe what values are and what operations mean",
+                "A **type** classifies a value and determines which operations make sense for it. Python's four everyday built-in types are **int** for whole numbers, **float** for numbers with a fractional component, **str** for text, and **bool** for truth values True and False. The same symbol can behave differently depending on type: + adds numbers, but joins strings. The expression \"2\" + \"3\" produces the text \"23\"; 2 + 3 produces the integer 5. Type is not decoration. It affects what your program can do and what errors you may encounter."
+              ],
+              [
+                "Inspecting values with type() and repr()",
+                "Do not guess what a variable contains when you can inspect it. type(value) returns the object's type, while print(value) displays a human-readable representation. For debugging, repr(value) can make invisible details clearer: repr(\"hello\\nworld\") shows the newline escape rather than placing the words on separate lines. A useful habit is to inspect both a value and its type while learning or diagnosing unexpected behaviour. In production code, use logging or a debugger rather than leaving temporary print statements everywhere."
+              ],
+              [
+                "Numbers, arithmetic and operator precedence",
+                "Python supports familiar arithmetic operators: +, -, *, /, //, %, and **. Division with / produces a float, even when the result is mathematically whole; floor division // rounds down to the nearest whole-number boundary; modulo % returns the remainder; exponentiation ** raises a number to a power. Parentheses make intended order explicit. For example, 2 + 3 * 4 is 14, while (2 + 3) * 4 is 20. In data applications, the difference between / and //, or between a count and a measurement, can affect calculations and validation."
+              ],
+              [
+                "Strings, booleans and comparisons",
+                "A **string** is text enclosed in quotes. Single and double quotes both create strings, and an **f-string** such as f\"Files: {file_count}\" inserts evaluated expressions into text. A **boolean** has exactly two values: True and False. Comparison operators such as ==, !=, <, <=, > and >= produce booleans. Do not confuse = (assignment) with == (comparison). Python is case-sensitive: True is a boolean literal, while true is treated as a name and will fail unless you defined it. Comparisons are the foundation for later conditions and input validation."
+              ],
+              [
+                "Conversion, input and the boundary between text and numbers",
+                "Data often arrives as text: keyboard input, CSV cells and many API fields are strings even when they look numeric. input() always returns a string. If you need arithmetic, convert deliberately with int() or float() and handle invalid input. Conversion is not magic: int(\"12\") works, while int(\"twelve\") raises ValueError. Converting a float to int truncates the fractional part toward zero; it does not round to the nearest integer. Keep raw input, validated input and converted values conceptually separate so the program's assumptions remain visible."
+              ],
+              [
+                "Common type errors and a debugging method",
+                "A **TypeError** often means an operation was attempted on incompatible types, such as adding an integer to a string. A **ValueError** often means the conversion was valid in principle but the supplied content could not be converted, such as int(\"abc\"). When an expression fails, inspect the exact values and their types, then check the operation and the source of the data. Avoid immediately wrapping everything in str() or int() just to silence an error: that can hide a data-quality problem. The right conversion belongs at a clear boundary where you understand what the input is supposed to represent."
+              ]
+            ],
+            "teaching": [
+              {
+                "type": "callout",
+                "label": "DAY 2 OUTCOME",
+                "text": "You will be able to explain what a Python value is, give it a meaningful name, inspect its type, perform basic operations and convert text to numbers for a small command-line script."
+              },
+              {
+                "type": "heading",
+                "text": "1. Read values and expressions"
+              },
+              {
+                "type": "code",
+                "filename": "values_and_expressions.py",
+                "language": "python",
+                "caption": "Expressions produce values; print() displays them",
+                "code": "print(42)\nprint(10 + 5)\nprint(\"Applied AI\")\nprint(10 > 5)",
+                "explain": "The first expression is an integer value. The second evaluates to 15. The third is a string literal. The fourth is a comparison that evaluates to the boolean True. print() displays each resulting value."
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Expression",
+                  "Result",
+                  "Result type"
+                ],
+                "rows": [
+                  [
+                    "42",
+                    "42",
+                    "int"
+                  ],
+                  [
+                    "3.5",
+                    "3.5",
+                    "float"
+                  ],
+                  [
+                    "\"42\"",
+                    "\"42\"",
+                    "str"
+                  ],
+                  [
+                    "10 + 5",
+                    "15",
+                    "int"
+                  ],
+                  [
+                    "\"10\" + \"5\"",
+                    "\"105\"",
+                    "str"
+                  ],
+                  [
+                    "10 > 5",
+                    "True",
+                    "bool"
+                  ]
+                ]
+              },
+              {
+                "type": "heading",
+                "text": "2. Assign values to meaningful names"
+              },
+              {
+                "type": "code",
+                "filename": "variables.py",
+                "language": "python",
+                "caption": "Assignment binds names to values",
+                "code": "project_name = \"Dataset Quality Monitor\"\nclip_count = 1250\nreview_rate = 0.96\nis_approved = True\n\nprint(project_name)\nprint(clip_count)\nprint(review_rate)\nprint(is_approved)",
+                "explain": "Each assignment evaluates the expression on the right and binds the name on the left to its result. The names describe the meaning of the values. Python does not require you to declare a variable's type before assigning it."
+              },
+              {
+                "type": "note",
+                "label": "Naming rules",
+                "text": "Use letters, digits and underscores; do not begin a name with a digit; avoid spaces and Python keywords. Names are case-sensitive, so clip_count and Clip_Count are different names. Prefer snake_case for ordinary Python variables. A descriptive name reduces the amount of explanation a reader needs."
+              },
+              {
+                "type": "heading",
+                "text": "3. Inspect the type instead of guessing"
+              },
+              {
+                "type": "code",
+                "filename": "inspect_types.py",
+                "language": "python",
+                "caption": "Use type() and repr() to inspect data",
+                "code": "clip_count = 1250\nreview_rate = 0.96\nproject_name = \"Dataset Quality Monitor\"\nis_approved = True\n\nprint(type(clip_count))\nprint(type(review_rate))\nprint(type(project_name))\nprint(type(is_approved))\nprint(repr(project_name))",
+                "explain": "type() reports the class of each value. repr() returns a representation useful for inspection. Expect int, float, str and bool respectively."
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Type",
+                  "Typical use",
+                  "Example"
+                ],
+                "rows": [
+                  [
+                    "int",
+                    "Counts and whole-number quantities",
+                    "1250"
+                  ],
+                  [
+                    "float",
+                    "Measurements, rates and decimal quantities",
+                    "0.96"
+                  ],
+                  [
+                    "str",
+                    "Names, labels, identifiers and text",
+                    "\"batch-A\""
+                  ],
+                  [
+                    "bool",
+                    "A true/false state",
+                    "True"
+                  ]
+                ]
+              },
+              {
+                "type": "heading",
+                "text": "4. Perform arithmetic deliberately"
+              },
+              {
+                "type": "code",
+                "filename": "numeric_operations.py",
+                "language": "python",
+                "caption": "Compare division, floor division, remainder and exponentiation",
+                "code": "total_clips = 17\nclips_per_batch = 5\n\nprint(total_clips / clips_per_batch)   # 3.4\nprint(total_clips // clips_per_batch)  # 3\nprint(total_clips % clips_per_batch)   # 2\nprint(2 ** 3)                          # 8",
+                "explain": "Regular division returns a float. Floor division returns the floor of the quotient. Modulo returns the remainder, useful for checking whether work divides evenly into batches. Exponentiation uses two asterisks."
+              },
+              {
+                "type": "note",
+                "label": "Predict, then run",
+                "text": "Before running an unfamiliar expression, write down what you think it will produce. Then run it and compare. This prediction-and-check habit develops a reliable mental model and makes debugging much easier."
+              },
+              {
+                "type": "heading",
+                "text": "5. Build readable strings with f-strings"
+              },
+              {
+                "type": "code",
+                "filename": "formatted_summary.py",
+                "language": "python",
+                "caption": "Insert variable values into a sentence",
+                "code": "project_name = \"Dataset Quality Monitor\"\ncompleted_clips = 840\ntotal_clips = 1000\ncompletion_rate = completed_clips / total_clips\n\nprint(f\"Project: {project_name}\")\nprint(f\"Progress: {completed_clips}/{total_clips}\")\nprint(f\"Completion rate: {completion_rate:.0%}\")",
+                "explain": "An f-string begins with f before its opening quote. Expressions inside braces are evaluated. The format specifier .0% displays a ratio as a percentage with zero decimal places: 0.84 becomes 84%."
+              },
+              {
+                "type": "heading",
+                "text": "6. Convert external text carefully"
+              },
+              {
+                "type": "code",
+                "filename": "convert_input.py",
+                "language": "python",
+                "caption": "input() returns text; convert it before numeric operations",
+                "code": "raw_count = input(\"How many clips were reviewed? \")\n\nclip_count = int(raw_count)\nremaining = 1000 - clip_count\n\nprint(f\"Reviewed: {clip_count}\")\nprint(f\"Remaining: {remaining}\")",
+                "explain": "input() returns a str. int() converts digit text such as \"250\" to the integer 250. If the user enters text that is not a valid integer, conversion raises ValueError. We will add explicit exception handling in a later lesson."
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Input text",
+                  "Conversion",
+                  "Outcome"
+                ],
+                "rows": [
+                  [
+                    "\"250\"",
+                    "int(\"250\")",
+                    "250"
+                  ],
+                  [
+                    "\"3.5\"",
+                    "int(\"3.5\")",
+                    "ValueError"
+                  ],
+                  [
+                    "\"3.5\"",
+                    "float(\"3.5\")",
+                    "3.5"
+                  ],
+                  [
+                    "\"three\"",
+                    "int(\"three\")",
+                    "ValueError"
+                  ]
+                ]
+              },
+              {
+                "type": "heading",
+                "text": "7. Trace errors using values and types"
+              },
+              {
+                "type": "code",
+                "filename": "type_error_example.py",
+                "language": "python",
+                "caption": "A common mistake: text is not automatically a number",
+                "code": "reviewed = input(\"Reviewed clips: \")\ntarget = 1000\n\nprint(reviewed + target)",
+                "explain": "This fails because reviewed is a string while target is an integer. Python does not infer that digit-looking text should be converted. Fix the boundary explicitly with reviewed_count = int(reviewed), after deciding that an integer is the intended data type."
+              },
+              {
+                "type": "code",
+                "filename": "corrected_type_handling.py",
+                "language": "python",
+                "caption": "Convert once, then use the converted value",
+                "code": "reviewed_text = input(\"Reviewed clips: \")\nreviewed_count = int(reviewed_text)\ntarget = 1000\nremaining = target - reviewed_count\n\nprint(f\"Remaining: {remaining}\")",
+                "explain": "The variable names make the boundary visible: reviewed_text is raw text; reviewed_count is an integer. This clarity becomes especially important when reading files, processing API responses and validating user input."
+              },
+              {
+                "type": "heading",
+                "text": "8. Revision summary"
+              },
+              {
+                "type": "callout",
+                "label": "REMEMBER THIS MODEL",
+                "text": "Values carry types. Expressions produce values. Variables give values useful names. Operators act according to operand types. External text must be validated and converted before numeric use."
+              }
+            ],
+            "checkpoints": [
+              {
+                "prompt": "What is the difference between = and == in Python?",
+                "answer": "= assigns a value to a name. == compares two values and produces a boolean result."
+              },
+              {
+                "prompt": "Why does input() followed by raw_count + 10 often fail when raw_count contains digits?",
+                "answer": "input() returns a string. The program is trying to add text and an integer. Convert the input to int or float first, after deciding which numeric type is appropriate."
+              },
+              {
+                "prompt": "What does 17 // 5 produce, and how is it different from 17 % 5?",
+                "answer": "17 // 5 produces 3, the floor-divided quotient. 17 % 5 produces 2, the remainder."
+              }
+            ],
+            "takeaways": [
+              "A value is data; an expression evaluates to a value; a statement performs an instruction.",
+              "A variable is a meaningful name bound to a value.",
+              "The core beginner types are int, float, str and bool.",
+              "Use type() and repr() to inspect unfamiliar values.",
+              "Operators behave according to the types of their operands.",
+              "input() returns text; convert it deliberately before numeric operations.",
+              "TypeError and ValueError point to different kinds of problems."
+            ]
+          },
+          "application": {
+            "scenario": "Build a small dataset-batch summary tool. It stores project information, calculates completion metrics, formats a readable report and accepts a numeric count from the terminal.",
+            "setup": [
+              "Open the applied-ai-labs folder created on Day 1 in VS Code.",
+              "Create a new file named day_02_data_summary.py in the project root.",
+              "Open Terminal → New Terminal and confirm that the terminal is in the project folder using Get-Location.",
+              "Run the file with python day_02_data_summary.py or py day_02_data_summary.py, depending on the working command from Day 1."
+            ],
+            "steps": [
+              [
+                "Define the project data",
+                "Create variables for the project name, total clips, reviewed clips and approval status. Choose a suitable type for each value."
+              ],
+              [
+                "Inspect the data",
+                "Print each value and its type. Check that counts are integers, a rate is a float, labels are strings and a status is a boolean."
+              ],
+              [
+                "Calculate useful metrics",
+                "Calculate remaining clips and completion rate. Use regular division for the rate and an f-string to display it as a percentage."
+              ],
+              [
+                "Add terminal input",
+                "Ask the user for an additional reviewed count. Convert the returned text to an integer before adding it to the existing count."
+              ],
+              [
+                "Review and checkpoint",
+                "Test with a valid numeric input, inspect the output, save the file and create a Git commit with a meaningful message."
+              ]
+            ],
+            "code": "project_name = \"Dataset Quality Monitor\"\ntotal_clips = 1000\nreviewed_clips = 640\nis_active = True\n\ncompletion_rate = reviewed_clips / total_clips\nremaining_clips = total_clips - reviewed_clips\n\nprint(f\"Project: {project_name}\")\nprint(f\"Active: {is_active}\")\nprint(f\"Reviewed: {reviewed_clips}/{total_clips}\")\nprint(f\"Completion: {completion_rate:.1%}\")\nprint(f\"Remaining: {remaining_clips}\")\n\nadditional_text = input(\"Additional clips reviewed: \")\nadditional_clips = int(additional_text)\nreviewed_clips = reviewed_clips + additional_clips\nprint(f\"Updated reviewed count: {reviewed_clips}\")",
+            "output": "Project: Dataset Quality Monitor\nActive: True\nReviewed: 640/1000\nCompletion: 64.0%\nRemaining: 360\nAdditional clips reviewed: 40\nUpdated reviewed count: 680",
+            "explanation": "The script combines strings, integers, a boolean and a calculated float. It computes the completion ratio using division, formats the ratio as a percentage and converts terminal input from str to int before adding it. The example assumes the entered value is valid and does not yet enforce a range; input validation and exception handling are taught in later lessons.",
+            "codeWalkthrough": [
+              [
+                "project_name = ...",
+                "Stores a descriptive string that can be reused in the report."
+              ],
+              [
+                "total_clips and reviewed_clips",
+                "Represent counts, so int is appropriate. Counts should not contain fractional clips."
+              ],
+              [
+                "is_active = True",
+                "Stores a boolean status. Use the exact capitalisation True or False."
+              ],
+              [
+                "completion_rate = reviewed_clips / total_clips",
+                "Divides the two integers. The / operator produces a float, appropriate for a ratio."
+              ],
+              [
+                "f\"Completion: {completion_rate:.1%}\"",
+                "Formats the ratio as a percentage with one decimal place. A ratio of 0.64 is displayed as 64.0%."
+              ],
+              [
+                "additional_text = input(...)",
+                "Collects keyboard input as a string, even if the user types digits."
+              ],
+              [
+                "additional_clips = int(additional_text)",
+                "Converts digit text to an integer. Invalid text raises ValueError, which a later lesson will teach you to handle."
+              ]
+            ],
+            "commands": "python day_02_data_summary.py\ngit status\ngit add day_02_data_summary.py\ngit commit -m \"Build Python data summary script\"",
+            "troubleshooting": [
+              [
+                "TypeError when adding input to a count",
+                "Inspect the input variable with type(). Convert the text to int or float before numeric arithmetic."
+              ],
+              [
+                "ValueError during int() conversion",
+                "The supplied text is not a valid integer, or it contains a decimal point. Try a whole-number input; use float() only if fractional values are genuinely valid."
+              ],
+              [
+                "A percentage is displayed as 0.6 instead of 60%",
+                "Use a percentage format specifier such as :.0% or multiply by 100 for a manually formatted value. Do not multiply and also use percentage formatting."
+              ],
+              [
+                "The remaining count is negative",
+                "The example has not yet added range validation. Check whether reviewed_clips exceeds total_clips; validation will be developed in later lessons."
+              ],
+              [
+                "The old output still appears",
+                "Save with Ctrl+S, confirm the filename and run the intended script from the project folder."
+              ]
+            ],
+            "experiments": [
+              "Change reviewed_clips to 725 and predict the completion percentage before running the script.",
+              "Replace the integer 1000 with the string \"1000\" and observe what happens to subtraction. Inspect the types and correct the data model.",
+              "Try entering 40.5 when the script asks for an integer. Read the ValueError and explain why int() rejects it.",
+              "Change the f-string format from :.1% to :.0% and compare the displayed precision."
+            ]
+          },
+          "exercises": [
+            {
+              "level": "01 · FOUNDATION",
+              "title": "Classify and inspect values",
+              "problem": "Create value_inspector.py with one example each of an integer, float, string and boolean. Print each value and its type.",
+              "objective": "Recognise the four core built-in types and inspect values at runtime.",
+              "requirements": [
+                "Create four descriptively named variables.",
+                "Use type() for each variable.",
+                "Print both a label and the resulting type."
+              ],
+              "expected": "Four clearly labelled values whose types are int, float, str and bool.",
+              "evaluation": [
+                "All four values use the intended literal forms.",
+                "The output makes it clear which value is being inspected.",
+                "The program runs without errors."
+              ],
+              "hint": "Use values such as 12, 4.5, \"batch-A\" and True. Remember that text needs quotes.",
+              "solution": "clip_count = 12\nquality_score = 4.5\nbatch_name = \"batch-A\"\nis_complete = True\n\nprint(\"clip_count:\", clip_count, type(clip_count))\nprint(\"quality_score:\", quality_score, type(quality_score))\nprint(\"batch_name:\", batch_name, type(batch_name))\nprint(\"is_complete:\", is_complete, type(is_complete))",
+              "explanation": "The values are written using different literal forms, and Python assigns each its corresponding built-in type. type() lets you verify rather than infer."
+            },
+            {
+              "level": "02 · APPLICATION",
+              "title": "Calculate a review summary",
+              "problem": "A dataset contains 2400 records and 1860 have been reviewed. Calculate the remaining records and completion percentage, then print a readable summary.",
+              "objective": "Combine integer arithmetic, division and f-string formatting.",
+              "requirements": [
+                "Use variables for total and reviewed records.",
+                "Calculate remaining records with subtraction.",
+                "Calculate the completion ratio with /.",
+                "Display the completion rate as a percentage with one decimal place."
+              ],
+              "expected": "Remaining records: 540; completion rate: 77.5%.",
+              "evaluation": [
+                "The arithmetic is correct.",
+                "The completion rate is calculated from the two variables rather than hard-coded.",
+                "The output uses an f-string and percentage formatting."
+              ],
+              "hint": "The completion ratio is reviewed / total. The f-string format specifier :.1% displays one decimal place as a percentage.",
+              "solution": "total_records = 2400\nreviewed_records = 1860\nremaining_records = total_records - reviewed_records\ncompletion_rate = reviewed_records / total_records\n\nprint(f\"Remaining records: {remaining_records}\")\nprint(f\"Completion rate: {completion_rate:.1%}\")",
+              "explanation": "The ratio is 0.775, which percentage formatting displays as 77.5%. Deriving the result from variables means the report updates when the inputs change."
+            },
+            {
+              "level": "03 · PROBLEM-SOLVING",
+              "title": "Repair a type mismatch",
+              "problem": "The following code fails. Explain why, inspect the relevant values and correct it so the user can enter a number of completed tasks and the program calculates the remaining tasks: completed = input(\"Completed tasks: \"); total = 50; remaining = total - completed.",
+              "objective": "Identify a string/integer mismatch and convert input at the correct boundary.",
+              "requirements": [
+                "Explain the type returned by input().",
+                "Convert the entered value to an integer before subtraction.",
+                "Print the result with a clear label.",
+                "Test with a valid input such as 12."
+              ],
+              "expected": "For an input of 12, the program reports 38 remaining tasks.",
+              "evaluation": [
+                "The explanation identifies input() as returning str.",
+                "Conversion occurs before arithmetic.",
+                "The corrected program produces the expected result."
+              ],
+              "hint": "Use a second variable such as completed_text for the raw input and completed_count for the converted integer.",
+              "solution": "completed_text = input(\"Completed tasks: \")\ncompleted_count = int(completed_text)\ntotal = 50\nremaining = total - completed_count\nprint(f\"Remaining tasks: {remaining}\")",
+              "explanation": "The original code attempted to subtract a string from an integer. Converting the text to int makes the operands compatible. This version assumes valid integer input; defensive handling is a later topic."
+            },
+            {
+              "level": "04 · ENGINEERING CHALLENGE",
+              "title": "Build a typed batch report",
+              "problem": "Create a script that records a batch name, total items, completed items, a quality score and an active/inactive flag. Print a report with a completion percentage and remaining count. Ask the user for an additional completed count and print the updated total.",
+              "objective": "Combine variable naming, type selection, arithmetic, formatted output and input conversion in one small program.",
+              "requirements": [
+                "Use str, int, float and bool for appropriate data.",
+                "Calculate the completion rate rather than hard-coding it.",
+                "Use f-strings for the report.",
+                "Convert the additional input before adding it.",
+                "Keep raw input and converted numeric values in clearly named variables."
+              ],
+              "expected": "A readable report followed by an updated completed count.",
+              "evaluation": [
+                "Every variable has a meaningful name and appropriate type.",
+                "All calculated values are derived from source variables.",
+                "The input is converted before arithmetic.",
+                "The output is clearly formatted and the program runs from the terminal."
+              ],
+              "hint": "Separate the script into data setup, calculations, report output, input conversion and updated output. Do not add loops or exception handling yet; those belong to later lessons.",
+              "solution": "batch_name = \"batch-07\"\ntotal_items = 800\ncompleted_items = 520\nquality_score = 0.97\nis_active = True\n\ncompletion_rate = completed_items / total_items\nremaining_items = total_items - completed_items\nprint(f\"Batch: {batch_name}\")\nprint(f\"Active: {is_active}\")\nprint(f\"Quality score: {quality_score:.0%}\")\nprint(f\"Completed: {completed_items}/{total_items} ({completion_rate:.1%})\")\nprint(f\"Remaining: {remaining_items}\")\n\nadditional_text = input(\"Additional completed items: \")\nadditional_items = int(additional_text)\ncompleted_items += additional_items\nprint(f\"Updated completed items: {completed_items}\")",
+              "explanation": "The script uses each core type for a suitable purpose, derives metrics from the stored data, formats them for a reader and converts user input at the boundary before performing arithmetic. It intentionally leaves range checking and exception handling for later lessons."
+            }
+          ],
+          "quiz": [
+            {
+              "q": "What is the result of the expression 10 + 5?",
+              "options": [
+                "The string \"105\"",
+                "The integer 15",
+                "The boolean True",
+                "A syntax error"
+              ],
+              "answer": 1,
+              "why": "Both operands are integers, so + performs numeric addition and produces the integer 15."
+            },
+            {
+              "q": "Which statement best describes a variable in Python?",
+              "options": [
+                "A permanent storage box with a fixed type",
+                "A name bound to a value/object",
+                "A special kind of loop",
+                "A file on disk"
+              ],
+              "answer": 1,
+              "why": "A variable name refers to an object. Python allows the name to be rebound to another value, including one of a different type."
+            },
+            {
+              "q": "What is the type of \"42\"?",
+              "options": [
+                "int",
+                "float",
+                "str",
+                "bool"
+              ],
+              "answer": 2,
+              "why": "Quotes make it a string literal. Its contents look numeric, but the value is text until converted."
+            },
+            {
+              "q": "What does type(3.0) return?",
+              "options": [
+                "int",
+                "float",
+                "str",
+                "bool"
+              ],
+              "answer": 1,
+              "why": "A numeric literal containing a decimal point is a float, even when its fractional part is zero."
+            },
+            {
+              "q": "What is the difference between = and ==?",
+              "options": [
+                "They both assign values",
+                "One assigns; the other compares",
+                "One is for strings only",
+                "There is no difference"
+              ],
+              "answer": 1,
+              "why": "= is the assignment operator. == compares two values and produces a boolean."
+            },
+            {
+              "q": "What does 17 % 5 evaluate to?",
+              "options": [
+                "3",
+                "3.4",
+                "2",
+                "5"
+              ],
+              "answer": 2,
+              "why": "Modulo returns the remainder. Five goes into seventeen three times, with two left over."
+            },
+            {
+              "q": "What type of value does input() return?",
+              "options": [
+                "int",
+                "float",
+                "str",
+                "It depends on what the user types"
+              ],
+              "answer": 2,
+              "why": "input() returns text in every case. Numeric-looking input must be converted before numeric operations."
+            },
+            {
+              "q": "Which error is most likely when int(\"twelve\") is evaluated?",
+              "options": [
+                "TypeError",
+                "ValueError",
+                "NameError",
+                "ImportError"
+              ],
+              "answer": 1,
+              "why": "The conversion target int is valid, but the supplied text does not represent an integer, so Python raises ValueError."
+            }
+          ],
+          "competency": "Write and run a small Python script that stores values using appropriate built-in types, inspects them, performs arithmetic and comparisons, formats a readable report and converts numeric text before using it in calculations."
         },
         {
           "day": 3,
