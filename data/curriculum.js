@@ -284,9 +284,9 @@ window.ACADEMY = {
           "application": {
             "scenario": "Create a small academy workspace, run a Python script from the **terminal** and save the first project checkpoint in **Git**.",
             "setup": [
-          "Install a current stable Python 3 release from python.org. During Windows installation, enable the option to add Python to PATH if offered. Reopen PowerShell after installation.",
-          "Install Visual Studio Code and open it. In Extensions, install the official Python extension published by Microsoft.",
-          "Install Git for Windows from https://git-scm.com/download/win. Use the standard installer options unless you have a specific preference, then reopen the terminal.",
+          "Install a current stable Python 3 release from the [official Python downloads page](https://www.python.org/downloads/). During Windows installation, enable the option to add Python to PATH if offered. Reopen PowerShell after installation.",
+          "Install [Visual Studio Code](https://code.visualstudio.com/) and open it. In Extensions, install the official Python extension published by Microsoft.",
+          "Install Git for Windows using the [official Git for Windows installer](https://git-scm.com/download/win). Use the standard installer options unless you have a specific preference, then reopen the terminal.",
           "Open the applied-ai-labs project folder in VS Code using File → Open Folder. Do not open only hello.py.",
           "Open Terminal → New Terminal in VS Code. Verify Python with python --version (or py --version) and Git with git --version."
             ],
