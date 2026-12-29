@@ -2374,3 +2374,68 @@ body.course-started .main-area {
   #view-curriculum .lesson-row-title { gap:6px; }
   #view-curriculum .lesson-row-copy strong { font-size:13px; }
 }
+
+
+/* Phase-pinned navigation and clearer lesson workspace grouping — 2026-12-30 */
+.side-phases {
+  position:relative;
+  isolation:isolate;
+}
+.side-phase-group > summary {
+  position:sticky;
+  top:0;
+  z-index:5;
+  background:var(--rail-bg);
+  box-shadow:0 1px 0 color-mix(in srgb,var(--line) 55%,transparent);
+}
+.side-phase-group.active > summary {
+  background:color-mix(in srgb,var(--mint) 19%,var(--rail-bg));
+  border-color:color-mix(in srgb,var(--mint) 44%,var(--line));
+  box-shadow:inset 3px 0 var(--mint),0 1px 0 color-mix(in srgb,var(--line) 65%,transparent);
+}
+.side-phase-group.active > summary .side-phase-copy strong {
+  color:var(--text);
+  font-weight:800;
+}
+.side-phase-group.active > summary .side-phase-copy small {
+  color:var(--muted);
+}
+.side-phase-group:not(.active) > summary {
+  background:var(--rail-bg);
+}
+.side-phase-group > summary:hover {
+  background:var(--surface-soft);
+}
+.sidebar-bottom {
+  margin-top:12px;
+  padding:12px 10px 9px;
+  border:1px solid color-mix(in srgb,var(--line) 82%,transparent);
+  border-radius:14px;
+  background:var(--surface);
+  box-shadow:0 -8px 20px color-mix(in srgb,#000 7%,transparent);
+}
+.sidebar-bottom .streak-card {
+  margin:0 0 8px;
+  background:var(--surface-raised);
+  border-color:color-mix(in srgb,var(--line) 75%,transparent);
+}
+.sidebar-bottom .profile-row {
+  padding:7px 3px 2px;
+}
+.lesson-title-pin span {
+  background:var(--surface-raised);
+  border-color:color-mix(in srgb,var(--mint) 24%,var(--line));
+  border-left:3px solid var(--mint);
+  box-shadow:0 8px 22px color-mix(in srgb,#101827 12%,transparent);
+  font-size:19px;
+  font-weight:800;
+}
+:root[data-theme="light"] .lesson-title-pin span {
+  background:#e2e8f2;
+  color:#18263b;
+}
+@media (max-width:900px) {
+  .side-phase-group > summary { top:0; }
+  .sidebar-bottom { margin-top:8px; padding:10px 9px 8px; }
+  .lesson-title-pin span { font-size:17px; }
+}
