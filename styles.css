@@ -3199,3 +3199,98 @@ body.course-started .main-area {
   .lesson-mobile-tabs { gap:3px; }
   .lesson-mobile-tabs .lesson-side-link { font-size:10px; }
 }
+
+
+/* Mobile drawer scroll sizing and stronger lesson navigation contrast — 2026-12-30 */
+@media (max-width:760px) {
+  .sidebar {
+    position:fixed;
+    inset:var(--nav-height) auto 0 0;
+    z-index:120;
+    width:min(86vw,340px);
+    height:calc(100dvh - var(--nav-height));
+    min-height:0;
+    max-height:none;
+    padding:16px 14px 14px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    background:var(--surface);
+    opacity:1;
+    filter:none;
+    isolation:isolate;
+    box-shadow:18px 0 48px rgb(0 0 0 / 34%);
+  }
+  .sidebar-backdrop {
+    position:fixed;
+    inset:var(--nav-height) 0 0;
+    z-index:110;
+    background:rgb(5 10 18 / 62%);
+  }
+  .side-nav-heading {
+    flex:0 0 auto;
+    min-height:42px;
+    padding-bottom:10px;
+  }
+  #side-phases {
+    display:block;
+    flex:1 1 0%;
+    height:0;
+    min-height:0;
+    max-height:none;
+    overflow-y:scroll;
+    overflow-x:hidden;
+    overscroll-behavior-y:contain;
+    -webkit-overflow-scrolling:touch;
+    touch-action:pan-y;
+    scrollbar-width:thin;
+    padding:2px 4px 14px 0;
+  }
+  .sidebar-bottom {
+    flex:0 0 auto;
+    margin-top:10px;
+    padding-top:10px;
+    border-top:1px solid var(--line);
+    background:var(--surface);
+  }
+  .streak-card { margin-bottom:10px; }
+  .lesson-title-pin span {
+    min-height:52px;
+    padding:12px 15px;
+    border:1px solid color-mix(in srgb,var(--mint) 52%,var(--line));
+    border-left:4px solid var(--mint);
+    border-radius:0 0 11px 11px;
+    background:var(--surface-raised);
+    color:var(--text);
+    box-shadow:0 8px 22px rgb(0 0 0 / 24%);
+    font-size:17px;
+    font-weight:800;
+    letter-spacing:-.015em;
+  }
+  .lesson-mobile-tabs {
+    top:calc(var(--nav-height) + 52px);
+    gap:6px;
+    margin:0 -4px 22px;
+    padding:9px 4px 11px;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    background:var(--surface);
+    box-shadow:0 7px 18px rgb(0 0 0 / 18%);
+  }
+  .lesson-mobile-tabs .lesson-side-link {
+    min-height:42px;
+    padding:8px 3px;
+    border:1px solid var(--line);
+    background:var(--surface-raised);
+    color:var(--text);
+    font-size:11px;
+    font-weight:750;
+  }
+  .lesson-mobile-tabs .lesson-side-link.active {
+    border-color:var(--mint);
+    background:var(--mint);
+    color:var(--mint-ink);
+    box-shadow:0 0 0 1px color-mix(in srgb,var(--mint) 25%,transparent);
+  }
+  .lesson-mobile-tabs .lesson-side-link.active .rail-status { color:var(--mint-ink); }
+}
