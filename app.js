@@ -77,7 +77,7 @@
         : '<p class="side-phase-note">Day-wise lessons for this phase have not been published yet.</p>';
       return '<details class="side-phase-group" data-phase="'+p.id+'" '+(p.id===getPhase(state.lastDay).id?'open':'')+'><summary><span class="side-phase-copy"><strong>'+p.id+'. '+esc(p.name)+'</strong><small>DAYS '+p.start+'–'+p.end+'</small></span><span class="side-phase-chevron" aria-hidden="true"></span></summary><div class="side-phase-lessons">'+lessonItems+'</div></details>';
     }).join('');
-    $('.side-phase-group').forEach(group=>group.addEventListener('toggle',updateSidebarExpandControl));
+    $$('.side-phase-group').forEach(group=>group.addEventListener('toggle',updateSidebarExpandControl));
     const toggle=$('#side-expand-all');
     if(toggle) toggle.addEventListener('click',()=>{
       const groups=$('.side-phase-group');
@@ -247,13 +247,13 @@
       if(!sectionOrder.includes(id)) return;
       state.activeSection[day]=id;
       save();
-      $('[data-tab-link]').forEach(link=>{const active=link.dataset.tabLink===id;link.classList.toggle('active',active);link.setAttribute('aria-current',active?'step':'false');});
-      $('.lesson-section').forEach(section=>section.classList.toggle('active',section.id==='section-'+id));
+      $$('[data-tab-link]').forEach(link=>{const active=link.dataset.tabLink===id;link.classList.toggle('active',active);link.setAttribute('aria-current',active?'step':'false');});
+      $$('.lesson-section').forEach(section=>section.classList.toggle('active',section.id==='section-'+id));
       const target=$('#section-'+id);
       if(target) target.scrollIntoView({behavior:prefs.reduceMotion?'auto':'smooth',block:'start'});
     };
     $$('[data-tab-link]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();activate(link.dataset.tabLink);}));
-    $('[data-next-section]').forEach(button=>button.addEventListener('click',()=>activate(button.dataset.nextSection)));
+    $$('[data-next-section]').forEach(button=>button.addEventListener('click',()=>activate(button.dataset.nextSection)));
     $$('.details-toggle').forEach(b=>b.addEventListener('click',()=>{const content=b.nextElementSibling;const open=content.classList.toggle('open');b.setAttribute('aria-expanded',String(open));b.textContent=open?(b.dataset.kind==='hint'?'Hide hint':'Hide solution'):(b.dataset.kind==='hint'?'Show hint':'Reveal solution');}));
     $$('.copy-code').forEach(b=>b.addEventListener('click',async()=>{const code=b.closest('.code-block').querySelector('code,pre')?.innerText||'';try{await navigator.clipboard.writeText(code);toast('Copied to clipboard');}catch(_){toast('Clipboard access unavailable');}}));
     $$('.section-complete').forEach(b=>b.addEventListener('click',()=>{state.sectionDone[sectionKey(day,b.dataset.completeSection)]=true;save();updateSectionProgress(day);toast('Section progress saved');}));
