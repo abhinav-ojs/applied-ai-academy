@@ -2015,3 +2015,70 @@ body.course-started .main-area {
 
 /* Overview roadmap: only the actual current phase receives emphasis. */
 .phase-card.current-phase { border-color:color-mix(in srgb,var(--mint) 32%,var(--line)); }
+
+
+/* Lesson reading focus and persistent title — 2026-12-30 */
+@media (min-width: 1251px) {
+  body.course-started .main-area {
+    padding-left:clamp(64px,5vw,92px);
+    padding-right:clamp(32px,3vw,56px);
+  }
+  .lesson-layout {
+    grid-template-columns:minmax(0,1fr) 238px;
+    gap:clamp(40px,4vw,64px);
+  }
+}
+@media (min-width: 901px) and (max-width: 1250px) {
+  body.course-started .main-area {
+    padding-left:clamp(42px,4vw,58px);
+    padding-right:26px;
+  }
+  .lesson-layout {
+    grid-template-columns:minmax(0,1fr) 210px;
+    gap:clamp(26px,3vw,38px);
+  }
+}
+/* A real sticky row (with layout height) is reliable across long lesson pages. */
+.lesson-title-pin {
+  position:sticky;
+  top:var(--nav-height,88px);
+  z-index:35;
+  display:flex;
+  align-items:flex-start;
+  height:44px;
+  min-height:44px;
+  margin-bottom:-44px;
+  overflow:visible;
+  pointer-events:none;
+}
+.lesson-title-pin span {
+  display:block;
+  width:100%;
+  min-width:0;
+  padding:9px 16px;
+  border:1px solid var(--line);
+  border-top:0;
+  border-radius:0 0 10px 10px;
+  background:var(--surface);
+  color:var(--text);
+  font-size:14px;
+  font-weight:800;
+  line-height:1.5;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  opacity:0;
+  transform:translateY(-110%);
+  transition:opacity .16s ease,transform .16s ease;
+}
+#lesson-content.is-title-pinned .lesson-title-pin span {
+  opacity:1;
+  transform:translateY(0);
+}
+@media (max-width:1250px) {
+  .lesson-title-pin { top:var(--nav-height,88px); }
+}
+@media (max-width:760px) {
+  body.course-started .main-area { padding-left:16px; padding-right:16px; }
+  .lesson-title-pin { top:64px; height:42px; min-height:42px; margin-bottom:-42px; }
+}
