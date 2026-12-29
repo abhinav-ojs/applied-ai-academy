@@ -4482,6 +4482,14 @@ window.ACADEMY = {
                 "text": "The normal path and the failure path"
               },
               {
+                "type": "code",
+                "filename": "data/records.txt",
+                "language": "text",
+                "caption": "Sample input for the guided application",
+                "code": "C101,ready,0.94\nC102,review,0.78\nC103,ready,0.91\nC104,review,0.72",
+                "explain": "Each non-empty line contains an identifier, a status and a score between 0 and 1. The parser validates all three fields before the report is written."
+              },
+              {
                 "type": "diagram",
                 "steps": [
                   "A function attempts an operation",
