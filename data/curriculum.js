@@ -356,7 +356,16 @@ window.ACADEMY = {
               "Change the learner variable and run the script again.",
               "Introduce a deliberate spelling error in print and observe the error message. Fix it and rerun.",
               "Run the script from a different current directory using its `path`; notice how paths affect execution."
-            ]
+            ],
+            "fileName": "hello.py",
+            "projectFolder": "applied-ai-labs",
+            "projectTree": [
+              "applied-ai-labs/",
+              "└── hello.py"
+            ],
+            "labTitle": "Set up and run your first Python project",
+            "resultDescription": "A working Python file, a verified interpreter and an initial Git checkpoint.",
+            "runCommand": "python hello.py"
           },
           "exercises": [
             {
@@ -920,7 +929,17 @@ window.ACADEMY = {
               "Replace the integer 1000 with the string \"1000\" and observe what happens to subtraction. Inspect the types and correct the data model.",
               "Try entering 40.5 when the script asks for an integer. Read the ValueError and explain why int() rejects it.",
               "Change the f-string format from :.1% to :.0% and compare the displayed precision."
-            ]
+            ],
+            "fileName": "day_02_data_summary.py",
+            "projectFolder": "applied-ai-labs",
+            "projectTree": [
+              "applied-ai-labs/",
+              "├── hello.py",
+              "└── day_02_data_summary.py"
+            ],
+            "labTitle": "Build a data summary with Python fundamentals",
+            "resultDescription": "A script that accepts values, converts types and produces a clear summary.",
+            "runCommand": "python day_02_data_summary.py"
           },
           "exercises": [
             {
@@ -1587,7 +1606,18 @@ window.ACADEMY = {
               "Replace the record score list with [0.75, 0.95, 0.68]. Observe how continue affects the messages.",
               "Move the zero score to the end of the list. Explain why the loop processes more records before stopping.",
               "Change range(1, 4) to range(1, 5). List the additional value and explain the stop-exclusive rule."
-            ]
+            ],
+            "fileName": "day_03_control_flow.py",
+            "projectFolder": "applied-ai-labs",
+            "projectTree": [
+              "applied-ai-labs/",
+              "├── hello.py",
+              "├── day_02_data_summary.py",
+              "└── day_03_control_flow.py"
+            ],
+            "labTitle": "Build a decision-driven batch review script",
+            "resultDescription": "A script that uses conditions and loops to classify records and report decisions.",
+            "runCommand": "python day_03_control_flow.py"
           },
           "exercises": [
             {
@@ -2264,7 +2294,19 @@ window.ACADEMY = {
               "Change one status to hold. Observe that it is not counted as ready or added to the review list. Add a deliberate branch if the new status should be reported.",
               "Create another name with records_copy = records and append a record through records_copy. Observe that records also changes. Repeat with records.copy() and compare.",
               "Print records[0][\"clip_id\"] and explain why the first index selects a dictionary before the key selects a field."
-            ]
+            ],
+            "fileName": "day_04_batch_report.py",
+            "projectFolder": "applied-ai-labs",
+            "projectTree": [
+              "applied-ai-labs/",
+              "├── hello.py",
+              "├── day_02_data_summary.py",
+              "├── day_03_control_flow.py",
+              "└── day_04_batch_report.py"
+            ],
+            "labTitle": "Build a batch report from structured records",
+            "resultDescription": "A report generated from a list of dictionaries, with record counts and review details.",
+            "runCommand": "python day_04_batch_report.py"
           },
           "exercises": [
             {
@@ -2905,7 +2947,20 @@ window.ACADEMY = {
               "Change build_report() to accept a keyword-only-looking call style using named arguments at the call site where appropriate; compare readability.",
               "Temporarily replace return review_items with print(review_items), then inspect what build_report receives. Restore the return statement afterward.",
               "Add a function that counts ready records. Decide whether it should return an integer or print the count, and justify the choice."
-            ]
+            ],
+            "fileName": "day_05_batch_functions.py",
+            "projectFolder": "applied-ai-labs",
+            "projectTree": [
+              "applied-ai-labs/",
+              "├── hello.py",
+              "├── day_02_data_summary.py",
+              "├── day_03_control_flow.py",
+              "├── day_04_batch_report.py",
+              "└── day_05_batch_functions.py"
+            ],
+            "labTitle": "Refactor the batch report into reusable functions",
+            "resultDescription": "A modular script with focused functions, explicit return values and a coordinating main workflow.",
+            "runCommand": "python day_05_batch_functions.py"
           },
           "exercises": [
             {
@@ -3611,7 +3666,20 @@ window.ACADEMY = {
               "Change the package import to `import batch_tools.metrics` and `import batch_tools.selection`. Update the calls and compare readability.",
               "Temporarily rename metrics.py to metric.py without changing the import. Observe the error, then restore the filename.",
               "Draw dependency arrows for main.py, metrics.py and selection.py. Add a hypothetical import from metrics.py back to main.py and explain why that would be an undesirable cycle."
-            ]
+            ],
+            "fileName": "main.py",
+            "projectFolder": "day_06_project",
+            "projectTree": [
+              "day_06_project/",
+              "├── main.py",
+              "└── batch_tools/",
+              "    ├── __init__.py",
+              "    ├── metrics.py",
+              "    └── selection.py"
+            ],
+            "labTitle": "Organise the batch analyser into a Python package",
+            "resultDescription": "A multi-file Python project with reusable package modules and a safe entry point.",
+            "runCommand": "python main.py"
           },
           "exercises": [
             {
