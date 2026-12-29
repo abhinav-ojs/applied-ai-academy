@@ -152,7 +152,8 @@
     return esc(normalized)
       .replace(/\*\*([^*]+)\*\*/g,'<strong class="term-emphasis">$1</strong>')
       .replace(/==([^=]+)==/g,'<mark class="focus-mark">$1</mark>')
-      .replace(/\x60([^\x60]+)\x60/g,'<code class="inline-notation">$1</code>');
+      .replace(/\x60([^\x60]+)\x60/g,'<code class="inline-notation">$1</code>')
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,'<a class="lesson-resource-link" href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
   }
   function renderCodeWindow(block) {
     const language=block.language||'text', code=esc(block.code||''), filename=esc(block.filename||'untitled');
