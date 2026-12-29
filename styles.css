@@ -1943,3 +1943,72 @@ body.course-started .main-area {
 @media (prefers-reduced-motion:reduce) {
   .lesson-title-pin span { transition:none; }
 }
+
+
+/* Academy identity and bounded learning-path navigation — 2026-12-30 */
+.academy-mark {
+  display:block;
+  width:44px;
+  height:44px;
+  flex:none;
+  object-fit:contain;
+}
+.brand { align-items:center; gap:12px; }
+.top-brand { display:flex; align-items:center; gap:10px; }
+.top-brand-mark.academy-mark { width:40px; height:40px; }
+.side-nav-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:0 4px 12px 10px;
+}
+.side-nav-heading .side-label { padding:0; }
+.side-expand-all {
+  min-height:34px;
+  padding:5px 9px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:transparent;
+  color:var(--mint);
+  font-size:11px;
+  font-weight:700;
+  white-space:nowrap;
+  cursor:pointer;
+}
+.side-expand-all:hover { background:var(--surface-soft); color:var(--text); }
+.side-expand-all:focus-visible { outline:3px solid var(--mint); outline-offset:3px; }
+.sidebar {
+  height:100vh;
+  height:100dvh;
+  min-height:0;
+  overflow:hidden;
+}
+.side-phases {
+  flex:1 1 auto;
+  min-height:0;
+  overflow-y:auto;
+  overflow-x:hidden;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  scrollbar-color:var(--subtle) transparent;
+  padding:0 3px 12px 0;
+  align-content:start;
+}
+.side-phases::-webkit-scrollbar { width:7px; }
+.side-phases::-webkit-scrollbar-track { background:transparent; }
+.side-phases::-webkit-scrollbar-thumb { background:var(--line); border-radius:8px; }
+.side-phases::-webkit-scrollbar-thumb:hover { background:var(--subtle); }
+.sidebar-bottom { flex:0 0 auto; padding-top:12px; background:var(--surface); }
+.side-phase-chevron::before { content:"+"; font-size:20px; line-height:1; }
+.side-phase-group[open] .side-phase-chevron::before { content:"−"; }
+@media (max-height:700px) {
+  .sidebar { padding-top:18px; padding-bottom:12px; }
+  .brand { padding-bottom:22px; }
+  .streak-card { margin-bottom:8px; padding:9px; }
+}
+@media (max-width:760px) {
+  .side-nav-heading { padding-bottom:10px; }
+  .side-expand-all { min-height:38px; }
+  .sidebar { padding-bottom:max(12px, env(safe-area-inset-bottom)); }
+}
