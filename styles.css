@@ -1955,7 +1955,7 @@ body.course-started .main-area {
 }
 .brand { align-items:center; gap:12px; }
 .top-brand { display:flex; align-items:center; gap:10px; }
-.top-brand-mark.academy-mark { width:40px; height:40px; }
+.top-brand-mark.academy-mark { display:block; width:40px; height:40px; place-content:initial; border-radius:0; background:none; color:inherit; font-size:initial; letter-spacing:normal; line-height:normal; }
 .side-nav-heading {
   display:flex;
   align-items:center;
