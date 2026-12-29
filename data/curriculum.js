@@ -3877,7 +3877,524 @@ window.ACADEMY = {
           "title": "Working with files and paths",
           "subtitle": "Read and write data safely using pathlib and context managers.",
           "duration": "2–3 hours",
-          "level": "Beginner"
+          "level": "Beginner",
+          "objectives": [
+            "Explain how programs use files to retain information after a process ends.",
+            "Distinguish a file path from the file's contents and understand relative versus absolute paths.",
+            "Use pathlib.Path to build, inspect and combine paths without hardcoding platform-specific separators.",
+            "Read and write text files with explicit UTF-8 encoding.",
+            "Use a with statement to manage file resources safely.",
+            "Choose between read, write and append modes and predict how each affects existing content.",
+            "Handle common filesystem errors and validate file operations without hiding failures.",
+            "Build a small file-based report workflow using functions and modules from earlier lessons."
+          ],
+          "prerequisites": [
+            "Days 1–6: Python environment, variables and types, control flow, collections, functions, imports and basic project structure.",
+            "You should be comfortable reading a list of dictionaries, defining helper functions and importing a local module.",
+            "You should be able to run a Python script from its project directory in PowerShell."
+          ],
+          "concept": {
+            "intro": "So far, the programs you have written have mostly received data from variables and kept their results in memory. That is useful while a program is running, but the values disappear when the process ends unless you deliberately store them somewhere. Files provide a simple bridge between one run and the next. A program can read a text file, transform its contents and write a result that another run—or another program—can use. This lesson introduces paths, text-file operations, resource management and safe handling of common filesystem problems. You will build on the batch-analysis work from Days 5 and 6, but give the workflow a durable input file and a generated report.",
+            "sections": [
+              [
+                "Why programs need files",
+                "A variable stores a value in the running Python process. When the process exits, that in-memory value is normally gone. A file is a named sequence of bytes stored by the operating system, usually on a disk or another storage device. Files let programs preserve configuration, logs, input records and generated reports between runs. Python does not need to know how a storage device physically works: it asks the operating system to open a path, read or write bytes, and close the resource. A text file adds an interpretation layer: bytes are decoded into characters using a character encoding such as UTF-8."
+              ],
+              [
+                "A path identifies a location; it is not the file itself",
+                "A **path** describes where a file or directory is located in a filesystem. A path such as `data/records.txt` identifies a location relative to a starting directory. It does not contain the file's text. This distinction matters when debugging: a correct filename can still fail if the program is looking from a different directory. A **relative path** is interpreted from the process's current working directory. An **absolute path** identifies a location from the filesystem root (or drive root on Windows). Prefer project-relative paths for portable exercises instead of embedding a particular user's home directory."
+              ],
+              [
+                "Use pathlib to work with paths",
+                "Python's `pathlib` module provides the `Path` class for representing filesystem paths. Create a path with `Path(\"data\") / \"records.txt\"`; the `/` operator joins path components using the correct separator for the current operating system. `Path.cwd()` reports the current working directory. `Path(__file__).resolve().parent` identifies the directory containing the current Python file. `exists()`, `is_file()`, `is_dir()` and `mkdir()` help inspect or create filesystem locations. A `Path` object is not a file handle: it describes a location and provides methods that ask the operating system to perform operations there."
+              ],
+              [
+                "Read text files and understand encoding",
+                "Use `Path.open()` or the built-in `open()` to open a text file. Specify `encoding=\"utf-8\"` so the program's interpretation of bytes is explicit and consistent across machines. The `read_text()` convenience method reads an entire text file and returns one string. `read_text()` is suitable for small files; for large files, reading the whole content at once can consume substantial memory. A file object can be iterated line by line when a file may be large. Text files often include a newline at the end of each line, so `line.strip()` is commonly used when the surrounding whitespace is not part of the data."
+              ],
+              [
+                "Write, overwrite and append",
+                "File modes define what happens when a file is opened. Mode `\"r\"` reads an existing file. Mode `\"w\"` creates a file if needed and truncates an existing file before writing. Mode `\"a\"` writes at the end, creating the file if it does not exist. Mode `\"x\"` creates a new file but fails if the path already exists. The `\"+\"` modifier enables both reading and writing, but it is not needed for this lesson. Choose the mode deliberately: a typo that changes `\"a\"` to `\"w\"` can erase a report. `Path.write_text()` is a concise way to write an entire string and also replaces existing content."
+              ],
+              [
+                "Context managers: let Python close the file",
+                "Opening a file asks the operating system for a resource. The program should release that resource when it has finished, including when an error occurs. A **context manager** is an object used with the `with` statement to manage setup and cleanup around a block. For files, `with path.open(...) as file:` ensures the file is closed when the block exits, whether it exits normally or because an exception is raised. Closing flushes buffered output and releases the handle. Do not rely on the program ending or Python's garbage collector to close files at a particular time."
+              ],
+              [
+                "Paths anchored to the project, not the terminal",
+                "The current working directory is chosen when the process starts; it is not automatically the folder containing every Python file. If `Path(\"data/input.txt\")` is used, Python resolves it from the current working directory. That can change depending on how you launch the script—from VS Code, PowerShell, a scheduled task or another program. For a small script that needs a stable project-relative location, derive the base directory from `__file__`, then join the desired folder and filename. This makes the file location independent of the terminal's starting folder, as long as the project structure remains intact."
+              ],
+              [
+                "Filesystem errors are part of normal program behaviour",
+                "A path may not exist, may refer to a directory instead of a file, or may be inaccessible because of permissions. A file can disappear between checking and opening it. These are not necessarily programming mistakes; they are conditions a robust application must handle. Python reports many filesystem failures through `OSError` subclasses such as `FileNotFoundError`, `PermissionError` and `IsADirectoryError`. Catch a specific exception when the program can respond meaningfully. Do not catch every exception and continue as if the operation succeeded: that hides defects and can create misleading output."
+              ],
+              [
+                "Choose the right reading strategy",
+                "`read_text()` is convenient for small configuration files and reports. `read_text().splitlines()` produces a list of lines without their line-ending characters. Iterating over an open file processes one line at a time and is more memory-efficient for large text files. A line-by-line approach also makes it possible to validate and process records incrementally. The right choice depends on file size, processing needs and whether the program needs random access to the full content. This lesson uses a small text file so the full-content approach is easy to inspect; later lessons introduce structured formats such as JSON and CSV."
+              ],
+              [
+                "A reliable file workflow",
+                "A dependable file workflow separates locating a file, reading it, validating its contents, transforming data and writing the result. Reuse functions from Day 5 to keep each responsibility clear, and modules from Day 6 to keep the project organised. Do not mix path construction, parsing, business rules and presentation into one long block. Decide what should happen when the input is missing or empty before writing the program. When a report is important, consider whether overwriting is appropriate, whether a backup is needed and how partial writes should be handled. The guided lab uses a simple report file and makes the overwrite decision explicit."
+              ]
+            ],
+            "teaching": [
+              {
+                "type": "callout",
+                "label": "DAY 7 OUTCOME",
+                "text": "Build a small Python workflow that locates a project file reliably, reads it safely, processes its contents and writes a report with explicit encoding and predictable resource cleanup."
+              },
+              {
+                "type": "heading",
+                "text": "A path and a file handle are different things"
+              },
+              {
+                "type": "diagram",
+                "steps": [
+                  "Path object identifies a filesystem location",
+                  "open() asks the operating system for access",
+                  "File object provides read/write operations",
+                  "with block exits and closes the file",
+                  "Program continues with the resource released"
+                ]
+              },
+              {
+                "type": "code",
+                "filename": "path_basics.py",
+                "language": "python",
+                "caption": "Build a path from components with pathlib",
+                "code": "from pathlib import Path\n\nproject_dir = Path.cwd()\ndata_dir = project_dir / \"data\"\ninput_file = data_dir / \"records.txt\"\n\nprint(\"Working directory:\", project_dir)\nprint(\"Input path:\", input_file)\nprint(\"Exists:\", input_file.exists())",
+                "explain": "Path.cwd() describes the process working directory. The / operator combines path components without manually inserting slash or backslash characters. The final path still needs to be opened before its contents can be read."
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Mode",
+                  "Purpose",
+                  "What happens if the file exists?",
+                  "What if it does not exist?"
+                ],
+                "rows": [
+                  [
+                    "r",
+                    "Read",
+                    "Reads existing content",
+                    "Raises FileNotFoundError"
+                  ],
+                  [
+                    "w",
+                    "Write",
+                    "Existing content is truncated",
+                    "Creates the file"
+                  ],
+                  [
+                    "a",
+                    "Append",
+                    "New content is added at the end",
+                    "Creates the file"
+                  ],
+                  [
+                    "x",
+                    "Exclusive create",
+                    "Raises FileExistsError",
+                    "Creates the file"
+                  ]
+                ]
+              },
+              {
+                "type": "code",
+                "filename": "read_text.py",
+                "language": "python",
+                "caption": "Read a small UTF-8 text file",
+                "code": "from pathlib import Path\n\ninput_path = Path(\"data\") / \"records.txt\"\ntext = input_path.read_text(encoding=\"utf-8\")\n\nfor line_number, line in enumerate(text.splitlines(), start=1):\n    print(f\"{line_number}: {line}\")",
+                "explain": "read_text() opens, reads and closes the file for you. splitlines() separates the text into lines and removes their line-ending characters. This example assumes the current working directory is the project directory and that the file exists."
+              },
+              {
+                "type": "code",
+                "filename": "safe_open.py",
+                "language": "python",
+                "caption": "Use a context manager when working with a file object",
+                "code": "from pathlib import Path\n\ninput_path = Path(\"data\") / \"records.txt\"\n\nwith input_path.open(\"r\", encoding=\"utf-8\") as file:\n    first_line = file.readline()\n\nprint(\"First line:\", first_line.rstrip(\"\\n\"))",
+                "explain": "The file object is available inside the with block. Python closes it automatically when the block exits, including if an exception interrupts the block."
+              },
+              {
+                "type": "code",
+                "filename": "write_report.py",
+                "language": "python",
+                "caption": "Write a report deliberately",
+                "code": "from pathlib import Path\n\noutput_path = Path(\"output\") / \"summary.txt\"\noutput_path.parent.mkdir(parents=True, exist_ok=True)\n\nreport = \"Batch summary\\nRecords processed: 4\\nReview items: 2\\n\"\noutput_path.write_text(report, encoding=\"utf-8\")\nprint(f\"Wrote report to {output_path}\")",
+                "explain": "mkdir(parents=True, exist_ok=True) creates the output directory and any missing parent directories. write_text() uses write mode, so an existing summary.txt is replaced. Use it only when replacing the previous report is intended."
+              },
+              {
+                "type": "note",
+                "text": "UTF-8 is a character encoding: it defines how Unicode text is represented as bytes. Always specify it for text files you create or read in beginner projects so behaviour does not depend on the machine's default encoding."
+              },
+              {
+                "type": "note",
+                "text": "A successful exists() check does not guarantee that a later open() will succeed. The filesystem can change between the two operations, so handle the actual operation's exceptions when reliability matters."
+              }
+            ],
+            "checkpoints": [
+              {
+                "prompt": "What does `Path(\"data\") / \"records.txt\"` produce, and does it read the file?",
+                "answer": "It produces a Path object describing the combined location. It does not read the contents; an operation such as read_text() or open() is still required."
+              },
+              {
+                "prompt": "What is the important difference between `\"w\"` and `\"a\"` modes?",
+                "answer": "Write mode truncates existing content before writing. Append mode preserves existing content and writes at the end."
+              },
+              {
+                "prompt": "Why use `with path.open(...) as file:` rather than opening a file and hoping it closes later?",
+                "answer": "The context manager closes the file when the block exits, including when an exception occurs, so resource cleanup is predictable."
+              },
+              {
+                "prompt": "Why might `Path(\"data/input.txt\")` work in PowerShell but fail when launched another way?",
+                "answer": "A relative path is resolved from the process's current working directory, which can differ depending on how the program was launched."
+              }
+            ],
+            "takeaways": [
+              "A path identifies a location; a file object provides access to the resource at that location.",
+              "Use pathlib.Path to compose and inspect paths portably.",
+              "Make text encoding explicit, normally with UTF-8.",
+              "Use a context manager to close file resources reliably.",
+              "Understand the destructive effect of write mode before using it.",
+              "Handle specific filesystem errors at the boundary where the program can respond meaningfully."
+            ]
+          },
+          "application": {
+            "scenario": "Extend the batch-analysis workflow from Days 5 and 6 so it reads simple text records from a project data file and writes a human-readable summary report. Each input line contains a clip identifier, a status and a numeric score separated by commas. The purpose is to practise file and path handling; this deliberately simple format is not a replacement for a real CSV parser, which is covered later.",
+            "setup": [
+              "Open the Academy practice workspace in VS Code.",
+              "Create a folder named day_07_project.",
+              "Inside it, create main.py, file_store.py and a data folder.",
+              "Create data/records.txt using the exact sample content shown below.",
+              "Use Python 3.11 or later and the standard library only; no third-party package is required."
+            ],
+            "steps": [
+              [
+                "Create the project structure",
+                "Create the files and folders exactly as shown. Keep main.py and file_store.py beside one another, with records.txt inside data."
+              ],
+              [
+                "Add the input data",
+                "Enter the four sample lines in data/records.txt. Each line has three comma-separated fields: identifier, status and score. Do not add a header row for this first version."
+              ],
+              [
+                "Build stable project paths",
+                "In file_store.py, derive the project directory from Path(__file__).resolve().parent. Build the input and output paths by joining that directory with data/records.txt and output/summary.txt."
+              ],
+              [
+                "Read the input file",
+                "Implement load_records(path). Use a context manager with UTF-8 encoding to read lines. Ignore blank lines, split each remaining line on commas, validate the number of fields and convert the score to float."
+              ],
+              [
+                "Separate parsing from reporting",
+                "Implement build_summary(records) to count records and review items and calculate the average score. Keep this function independent of filesystem operations."
+              ],
+              [
+                "Write the report",
+                "Implement write_report(path, report_text). Create the parent directory with mkdir(parents=True, exist_ok=True), then write the text with UTF-8 encoding. The report is intentionally replaced each time the script runs."
+              ],
+              [
+                "Coordinate the workflow",
+                "In main.py, import the functions from file_store.py, call them in order and print a short confirmation. Protect the call with the main guard."
+              ],
+              [
+                "Run and inspect",
+                "From the day_07_project directory, run python main.py. Open output/summary.txt and compare its content with the expected report."
+              ],
+              [
+                "Test a failure case",
+                "Temporarily rename records.txt and run the script again. Observe the FileNotFoundError, restore the filename and then add a focused error message at the application boundary."
+              ]
+            ],
+            "code": "from pathlib import Path\n\n\nPROJECT_DIR = Path(__file__).resolve().parent\nINPUT_PATH = PROJECT_DIR / \"data\" / \"records.txt\"\nOUTPUT_PATH = PROJECT_DIR / \"output\" / \"summary.txt\"\n\n\ndef load_records(path):\n    records = []\n\n    with path.open(\"r\", encoding=\"utf-8\") as file:\n        for line_number, raw_line in enumerate(file, start=1):\n            line = raw_line.strip()\n            if not line:\n                continue\n\n            fields = [field.strip() for field in line.split(\",\")]\n            if len(fields) != 3:\n                raise ValueError(\n                    f\"Line {line_number}: expected 3 fields, got {len(fields)}\"\n                )\n\n            clip_id, status, score_text = fields\n            try:\n                score = float(score_text)\n            except ValueError as error:\n                raise ValueError(\n                    f\"Line {line_number}: score must be numeric\"\n                ) from error\n\n            records.append({\n                \"clip_id\": clip_id,\n                \"status\": status,\n                \"score\": score,\n            })\n\n    return records\n\n\ndef build_summary(records):\n    review_count = sum(1 for record in records if record[\"status\"] == \"review\")\n    average = (\n        sum(record[\"score\"] for record in records) / len(records)\n        if records else None\n    )\n\n    lines = [\n        \"Batch summary\",\n        f\"Records processed: {len(records)}\",\n        f\"Review items: {review_count}\",\n    ]\n    if average is None:\n        lines.append(\"Average score: unavailable\")\n    else:\n        lines.append(f\"Average score: {average:.2f}\")\n\n    return \"\\n\".join(lines) + \"\\n\"\n\n\ndef write_report(path, report_text):\n    path.parent.mkdir(parents=True, exist_ok=True)\n    path.write_text(report_text, encoding=\"utf-8\")\n\n\ndef main():\n    try:\n        records = load_records(INPUT_PATH)\n    except FileNotFoundError:\n        print(f\"Input file not found: {INPUT_PATH}\")\n        return\n    except ValueError as error:\n        print(f\"Input data error: {error}\")\n        return\n\n    report = build_summary(records)\n    write_report(OUTPUT_PATH, report)\n    print(f\"Processed {len(records)} records.\")\n    print(f\"Report written to: {OUTPUT_PATH}\")\n\n\nif __name__ == \"__main__\":\n    main()",
+            "output": "Processed 4 records.\nReport written to: <project-folder>\\output\\summary.txt\n\nContents of output/summary.txt:\nBatch summary\nRecords processed: 4\nReview items: 2\nAverage score: 0.84",
+            "explanation": "The project directory is anchored to the location of file_store.py, so the input and output paths do not depend on which directory the terminal happens to start in. load_records() owns file reading and line validation. build_summary() works only with Python data and has no filesystem responsibility. write_report() creates the output directory and deliberately replaces the previous report. main() coordinates the workflow and handles expected input failures at the application boundary. The simple split(',') parser is suitable only for this controlled exercise data; real CSV files can contain quoted commas and newlines, so later lessons will use Python's csv module.",
+            "codeWalkthrough": [
+              [
+                "`Path(__file__).resolve().parent`",
+                "Finds the absolute directory containing file_store.py. This gives the project a stable base for its data and output paths."
+              ],
+              [
+                "`PROJECT_DIR / \"data\" / \"records.txt\"`",
+                "Combines path components with pathlib instead of manually writing platform-specific separators."
+              ],
+              [
+                "`with path.open(\"r\", encoding=\"utf-8\") as file:`",
+                "Opens the file in read mode as UTF-8 text and guarantees that the handle is closed when the block exits."
+              ],
+              [
+                "`enumerate(file, start=1)`",
+                "Iterates through the file one line at a time and gives each line a human-friendly line number for error messages."
+              ],
+              [
+                "`line.split(\",\")`",
+                "Splits this lesson's deliberately simple comma-separated line. It is not a general CSV parser."
+              ],
+              [
+                "`float(score_text)`",
+                "Converts the score text into a numeric value. Invalid numeric text raises ValueError, which is translated into a clearer line-specific message."
+              ],
+              [
+                "`path.parent.mkdir(parents=True, exist_ok=True)`",
+                "Creates the output directory if it is missing. Existing directories are accepted."
+              ],
+              [
+                "`path.write_text(..., encoding=\"utf-8\")`",
+                "Writes the report as UTF-8 text and replaces any existing report at that path."
+              ],
+              [
+                "`if __name__ == \"__main__\":`",
+                "Runs the workflow only when this file is executed directly, not when it is imported by another module."
+              ]
+            ],
+            "commands": "cd day_07_project\npython main.py\nGet-Content .\\output\\summary.txt\npython -c \"from pathlib import Path; print(Path('output/summary.txt').exists())\"\ngit status\ngit add main.py file_store.py data/records.txt output/summary.txt\ngit commit -m \"Add file-based batch summary report\"",
+            "troubleshooting": [
+              [
+                "FileNotFoundError for records.txt",
+                "Check the project tree and spelling. Confirm records.txt is inside data and that the code builds the path from the directory containing file_store.py."
+              ],
+              [
+                "The file exists but the program cannot find it",
+                "Print INPUT_PATH and inspect the exact location. If the path was built from Path.cwd(), remember that the current working directory may differ from the script directory."
+              ],
+              [
+                "UnicodeDecodeError while reading",
+                "Confirm the file is saved as UTF-8 in VS Code and that the code uses encoding=\"utf-8\". Do not switch to an arbitrary encoding without understanding the source file."
+              ],
+              [
+                "PermissionError while writing the report",
+                "Choose a directory where the current user has write permission. Close applications that may be locking the file and inspect the directory permissions."
+              ],
+              [
+                "IsADirectoryError",
+                "The path points to a directory when the program expects a file. Inspect the final path component and the project tree."
+              ],
+              [
+                "The old report disappears",
+                "That is expected with write mode. Use append mode only if the intended report format should accumulate entries; otherwise keep the explicit overwrite behaviour."
+              ],
+              [
+                "The score conversion fails",
+                "Inspect the reported line number and ensure the third field contains a valid number such as 0.94. The parser intentionally rejects malformed records."
+              ],
+              [
+                "The report file is empty",
+                "Check that build_summary() returns the report string and that write_report() receives that return value. Printing a value does not automatically write it to a file."
+              ]
+            ],
+            "experiments": [
+              "Launch the script from the project folder and then from its parent directory. Confirm the __file__-anchored paths still locate the same input file.",
+              "Add a blank line to records.txt. Confirm it is ignored without changing the record count.",
+              "Change one score to the word unknown. Read the line-specific error and explain why the program stops rather than silently substituting zero.",
+              "Change write_text() to open the report in append mode. Run the program twice, inspect the duplicated output and then restore overwrite mode.",
+              "Add a non-ASCII label to a separate text file and read it using UTF-8. Explain why explicit encoding makes the result more predictable.",
+              "Create an empty records.txt file. Confirm the report describes zero records and an unavailable average rather than dividing by zero."
+            ],
+            "fileName": "main.py",
+            "projectFolder": "day_07_project",
+            "projectTree": [
+              "day_07_project/",
+              "├── main.py",
+              "├── file_store.py",
+              "├── data/",
+              "│   └── records.txt",
+              "└── output/",
+              "    └── summary.txt  (created by the program)"
+            ],
+            "labTitle": "Build a file-based batch summary report",
+            "resultDescription": "A Python script that reads a project-relative text file, validates records and writes a UTF-8 summary report.",
+            "runCommand": "python main.py"
+          },
+          "exercises": [
+            {
+              "level": "01 · FOUNDATION",
+              "title": "Read a text file and count its lines",
+              "problem": "Create a small program that reads notes.txt from a data folder and reports how many non-empty lines it contains.",
+              "objective": "Use pathlib, UTF-8 text reading and line processing.",
+              "requirements": [
+                "Build the path with Path rather than a hardcoded absolute path.",
+                "Read the file with UTF-8 encoding.",
+                "Count non-empty lines after removing surrounding whitespace.",
+                "Print the count from the main script."
+              ],
+              "expected": "For a file containing two non-empty lines and one blank line, the program reports 2.",
+              "evaluation": [
+                "The path is represented by a Path object.",
+                "The file is opened or read with explicit UTF-8 encoding.",
+                "Blank lines are not counted.",
+                "The helper returns the count rather than printing it."
+              ],
+              "hint": "Use read_text(encoding=\"utf-8\") for this small file, then splitlines() and count lines whose stripped value is not empty.",
+              "solution": "from pathlib import Path\n\n\ndef count_non_empty_lines(path):\n    text = path.read_text(encoding=\"utf-8\")\n    return sum(1 for line in text.splitlines() if line.strip())\n\n\ninput_path = Path(\"data\") / \"notes.txt\"\nprint(count_non_empty_lines(input_path))",
+              "explanation": "read_text() returns the file contents as one string. splitlines() separates it into logical lines, and the generator expression counts only lines that contain non-whitespace characters."
+            },
+            {
+              "level": "02 · APPLICATION",
+              "title": "Create a report directory and write a summary",
+              "problem": "Write a function that receives a Path and a report string, creates the parent directory if necessary, and writes the report as UTF-8 text.",
+              "objective": "Create output directories safely and write a complete text file.",
+              "requirements": [
+                "Accept the destination as a Path argument.",
+                "Create missing parent directories.",
+                "Use explicit UTF-8 encoding.",
+                "Replace the old report intentionally.",
+                "Return no fabricated success value; the caller can print a confirmation after the write completes."
+              ],
+              "expected": "Running the program creates output/summary.txt containing exactly the supplied report text.",
+              "evaluation": [
+                "The function uses path.parent.mkdir(parents=True, exist_ok=True).",
+                "The file is written with UTF-8 encoding.",
+                "The caller controls the success message.",
+                "The function does not swallow filesystem errors."
+              ],
+              "hint": "Path.write_text() is a convenient method for small text reports. Create path.parent before calling it.",
+              "solution": "from pathlib import Path\n\n\ndef write_report(path, text):\n    path.parent.mkdir(parents=True, exist_ok=True)\n    path.write_text(text, encoding=\"utf-8\")\n\n\noutput_path = Path(\"output\") / \"summary.txt\"\nwrite_report(output_path, \"Processing complete.\\n\")\nprint(\"Report saved.\")",
+              "explanation": "mkdir() creates the parent directory and accepts it if it already exists. write_text() writes the supplied string and replaces existing content, so the overwrite behaviour is deliberate."
+            },
+            {
+              "level": "03 · PROBLEM-SOLVING",
+              "title": "Handle a missing or malformed input file",
+              "problem": "Adapt a line-processing script so a missing file produces a useful message and a malformed line reports its line number. Do not silently ignore invalid scores.",
+              "objective": "Handle expected filesystem and data errors at a meaningful boundary.",
+              "requirements": [
+                "Catch FileNotFoundError around the file-reading operation.",
+                "Validate that each non-empty line contains exactly two comma-separated fields: an identifier and a numeric score.",
+                "Raise or report a ValueError with the line number when the score is invalid.",
+                "Do not catch every Exception and continue with incomplete results."
+              ],
+              "expected": "A missing file is reported clearly. A line such as C103,unknown produces a message identifying the invalid score and its line number.",
+              "evaluation": [
+                "The missing-file case is distinguished from malformed data.",
+                "The error message identifies the line number.",
+                "Invalid data is not converted to zero or silently discarded.",
+                "The exception handler is narrow and does not hide unrelated bugs."
+              ],
+              "hint": "Use enumerate(file, start=1) inside a with block. Convert the score with float() and translate its ValueError into a line-specific ValueError.",
+              "solution": "from pathlib import Path\n\n\ndef read_scores(path):\n    results = []\n    with path.open(\"r\", encoding=\"utf-8\") as file:\n        for line_number, raw_line in enumerate(file, start=1):\n            line = raw_line.strip()\n            if not line:\n                continue\n            fields = [part.strip() for part in line.split(\",\")]\n            if len(fields) != 2:\n                raise ValueError(f\"Line {line_number}: expected two fields\")\n            try:\n                score = float(fields[1])\n            except ValueError as error:\n                raise ValueError(f\"Line {line_number}: score must be numeric\") from error\n            results.append((fields[0], score))\n    return results\n\n\npath = Path(\"data\") / \"scores.txt\"\ntry:\n    scores = read_scores(path)\nexcept FileNotFoundError:\n    print(f\"Input file not found: {path}\")\nexcept ValueError as error:\n    print(f\"Invalid input: {error}\")\nelse:\n    print(f\"Loaded {len(scores)} scores\")",
+              "explanation": "The function validates file content and reports the location of malformed data. The caller handles the expected failure types separately, while unrelated programming errors remain visible."
+            },
+            {
+              "level": "04 · ENGINEERING CHALLENGE",
+              "title": "Build a repeatable file-processing command",
+              "problem": "Extend the guided report workflow into a small, repeatable file-processing tool. It must read a text input, validate each record, create an output directory and write a report. The program should behave predictably when input is empty, missing or malformed.",
+              "objective": "Combine path management, context managers, validation, functions and module boundaries into a reliable workflow.",
+              "requirements": [
+                "Keep path construction, file reading and report generation in separate functions.",
+                "Anchor project paths to the script or module location rather than relying on the terminal's current directory.",
+                "Use UTF-8 explicitly for both reading and writing.",
+                "Ignore blank lines but reject malformed non-empty lines with a line number.",
+                "Handle a missing input file at the application boundary.",
+                "For an empty file, write a report with zero records and an unavailable average.",
+                "Document whether the output is overwritten or appended; choose overwrite for this challenge.",
+                "Do not use a third-party package or a general CSV parser; the next lesson covers structured data formats."
+              ],
+              "expected": "A valid input produces a summary report. Missing input and malformed records produce clear messages without a misleading success confirmation. An empty input produces a valid zero-record report.",
+              "evaluation": [
+                "Responsibilities are separated into focused functions.",
+                "Paths remain stable when launched from another working directory.",
+                "File handles are managed with a context manager or a safe convenience method.",
+                "Input validation is explicit and line-specific.",
+                "Empty input is handled without division by zero.",
+                "Output mode and encoding are deliberate.",
+                "The solution is readable and can be explained."
+              ],
+              "hint": "Start with three functions: load_records(path), build_report(records) and write_report(path, text). Then add a main() function that coordinates them and handles expected failures.",
+              "solution": "from pathlib import Path\n\nBASE_DIR = Path(__file__).resolve().parent\nINPUT_PATH = BASE_DIR / \"data\" / \"scores.txt\"\nOUTPUT_PATH = BASE_DIR / \"output\" / \"summary.txt\"\n\n\ndef load_records(path):\n    records = []\n    with path.open(\"r\", encoding=\"utf-8\") as file:\n        for line_number, raw_line in enumerate(file, start=1):\n            line = raw_line.strip()\n            if not line:\n                continue\n            fields = [part.strip() for part in line.split(\",\")]\n            if len(fields) != 2 or not fields[0]:\n                raise ValueError(f\"Line {line_number}: expected identifier,score\")\n            try:\n                score = float(fields[1])\n            except ValueError as error:\n                raise ValueError(f\"Line {line_number}: invalid score\") from error\n            records.append((fields[0], score))\n    return records\n\n\ndef build_report(records):\n    average = sum(score for _, score in records) / len(records) if records else None\n    lines = [f\"Records processed: {len(records)}\"]\n    lines.append(f\"Average score: {average:.2f}\" if average is not None else \"Average score: unavailable\")\n    return \"\\n\".join(lines) + \"\\n\"\n\n\ndef write_report(path, text):\n    path.parent.mkdir(parents=True, exist_ok=True)\n    path.write_text(text, encoding=\"utf-8\")\n\n\ndef main():\n    try:\n        records = load_records(INPUT_PATH)\n    except (FileNotFoundError, ValueError) as error:\n        print(f\"Cannot create report: {error}\")\n        return\n    write_report(OUTPUT_PATH, build_report(records))\n    print(f\"Report written to {OUTPUT_PATH}\")\n\n\nif __name__ == \"__main__\":\n    main()",
+              "explanation": "The project directory is anchored to the script file. File loading, transformation and writing are separate responsibilities. Empty input is valid and produces an unavailable average. Expected input failures are handled at the entry point, while unexpected programming errors are not hidden."
+            }
+          ],
+          "quiz": [
+            {
+              "q": "What does a pathlib Path object represent?",
+              "options": [
+                "The text stored inside a file",
+                "A location in the filesystem",
+                "An already-open file handle",
+                "A Python list of file contents"
+              ],
+              "answer": 1,
+              "why": "A Path describes a filesystem location. You still need to open or read it to access the file's contents."
+            },
+            {
+              "q": "A script uses Path(\"data\") / \"input.txt\". What determines where that relative path points?",
+              "options": [
+                "The directory containing the Python installation",
+                "The current working directory of the process",
+                "The user's desktop in every operating system",
+                "The directory where the file was last edited"
+              ],
+              "answer": 1,
+              "why": "Relative paths are resolved from the process's current working directory. That directory can differ depending on how the script is launched."
+            },
+            {
+              "q": "Why is `Path(__file__).resolve().parent` useful in a script?",
+              "options": [
+                "It reads the script's source code",
+                "It identifies the directory containing the script",
+                "It automatically creates the data directory",
+                "It changes the process working directory permanently"
+              ],
+              "answer": 1,
+              "why": "__file__ identifies the script file, resolve() makes the path absolute, and parent selects its containing directory. It does not change the working directory."
+            },
+            {
+              "q": "What happens when an existing file is opened in write mode (`\"w\"`)?",
+              "options": [
+                "New content is always added to the end",
+                "The existing content is truncated before writing",
+                "Python refuses to open it",
+                "The file is opened as read-only"
+              ],
+              "answer": 1,
+              "why": "Write mode replaces the existing content by truncating the file. Append mode is the mode that preserves old content and writes at the end."
+            },
+            {
+              "q": "What is the main benefit of using a file inside a `with` statement?",
+              "options": [
+                "It makes every file operation succeed",
+                "It automatically converts bytes to JSON",
+                "It ensures the file is closed when the block exits",
+                "It prevents other programs from reading the file forever"
+              ],
+              "answer": 2,
+              "why": "The context manager handles cleanup and closes the file on normal exit or when an exception interrupts the block."
+            },
+            {
+              "q": "Why specify `encoding=\"utf-8\"` when reading and writing text?",
+              "options": [
+                "It sorts the lines alphabetically",
+                "It makes the interpretation of text bytes explicit and portable",
+                "It compresses the file automatically",
+                "It prevents permission errors"
+              ],
+              "answer": 1,
+              "why": "An explicit encoding avoids relying on machine-specific defaults and makes the conversion between bytes and characters predictable."
+            },
+            {
+              "q": "A program checks `path.exists()` and then opens the file. Why should it still handle FileNotFoundError?",
+              "options": [
+                "exists() always returns false for text files",
+                "The file can change or disappear between the check and the open operation",
+                "Path objects cannot be opened",
+                "FileNotFoundError only occurs when writing"
+              ],
+              "answer": 1,
+              "why": "The filesystem may change after the check. The open operation itself is the point where the program must be prepared for failure."
+            },
+            {
+              "q": "A large text file must be processed without loading all its contents into memory. Which approach is most suitable?",
+              "options": [
+                "Call read_text() and keep the entire string",
+                "Iterate over the open file object line by line",
+                "Convert the file path to a string",
+                "Use write mode and inspect the empty file"
+              ],
+              "answer": 1,
+              "why": "Iterating over an open text file processes one line at a time, avoiding the need to hold the entire file contents in memory."
+            }
+          ],
+          "competency": "Build and explain a small file-based Python workflow that uses pathlib for stable project paths, reads and writes UTF-8 text, manages file resources safely, validates input and handles expected filesystem errors without hiding programming defects."
         },
         {
           "day": 8,
