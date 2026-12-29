@@ -284,11 +284,11 @@ window.ACADEMY = {
           "application": {
             "scenario": "Create a small academy workspace, run a Python script from the terminal and save the first project checkpoint in Git.",
             "setup": [
-          "Install a current stable Python 3 release from the [official Python downloads page](https://www.python.org/downloads/). During Windows installation, enable the option to add Python to PATH if offered. Reopen PowerShell after installation.",
-          "Install [Visual Studio Code](https://code.visualstudio.com/) and open it. In Extensions, install the official Python extension published by Microsoft.",
-          "Install Git for Windows using the [official Git for Windows installer](https://git-scm.com/download/win). Use the standard installer options unless you have a specific preference, then reopen the terminal.",
-          "Open the applied-ai-labs project folder in VS Code using File → Open Folder. Do not open only hello.py.",
-          "Open Terminal → New Terminal in VS Code. Verify Python with python --version (or py --version) and Git with git --version."
+              "Install a current stable Python 3 release from the [official Python downloads page](https://www.python.org/downloads/). During Windows installation, enable the option to add Python to PATH if offered. Reopen PowerShell after installation.",
+              "Install [Visual Studio Code](https://code.visualstudio.com/) and open it. In Extensions, install the official Python extension published by Microsoft.",
+              "Install Git for Windows using the [official Git for Windows installer](https://git-scm.com/download/win). Use the standard installer options unless you have a specific preference, then reopen the terminal.",
+              "Open the applied-ai-labs project folder in VS Code using File → Open Folder. Do not open only hello.py.",
+              "Open Terminal → New Terminal in VS Code. Verify Python with python --version (or py --version) and Git with git --version."
             ],
             "steps": [
               [
@@ -1106,7 +1106,667 @@ window.ACADEMY = {
           "title": "Control flow and boolean logic",
           "subtitle": "Make programs choose different paths using conditions and loops.",
           "duration": "2–3 hours",
-          "level": "Beginner"
+          "level": "Beginner",
+          "objectives": [
+            "Explain how a program normally executes statements in sequence and how control flow changes that sequence.",
+            "Evaluate comparison expressions and combine boolean values with and, or and not.",
+            "Write if, elif and else branches that handle mutually exclusive cases.",
+            "Use truthiness deliberately and distinguish a boolean value from a truthy or falsy value.",
+            "Repeat work with for and while loops, using range() and loop variables correctly.",
+            "Control repetition with break and continue, and avoid accidental infinite loops.",
+            "Trace a small program and test boundary cases rather than checking only the happy path."
+          ],
+          "prerequisites": [
+            "Day 1 and Day 2 completed: you can run a Python file and understand variables, built-in types, comparisons and expressions.",
+            "A project folder named applied-ai-labs and access to the VS Code integrated terminal.",
+            "You do not need prior experience with if statements or loops."
+          ],
+          "concept": {
+            "intro": "So far, your Python scripts have mostly run from top to bottom: one statement, then the next. Real applications must make decisions and repeat work. A review tool may accept a record only when it meets a quality threshold, classify a batch according to its completion rate, or process every item in a collection. These behaviours are built from control flow. This lesson develops the reasoning first, then turns it into Python code you can trace, test and explain.",
+            "sections": [
+              [
+                "Execution order: sequence, selection and repetition",
+                "A Python program normally executes statements in sequence, from top to bottom. **Control flow** describes which statement runs next. There are three basic patterns: sequence (do these steps in order), selection (choose a path based on a condition) and repetition (run a block again). An `if` statement provides selection; `for` and `while` provide repetition. Most application logic is built by combining these simple patterns. When debugging, ask which path the program actually took and what condition caused that path."
+              ],
+              [
+                "Conditions are expressions that produce booleans",
+                "A condition is an expression Python evaluates as true or false. Comparisons such as `score >= 0.8`, `status == \"ready\"` and `attempts != 0` produce a `bool`. The comparison operators are `<`, `<=`, `>`, `>=`, `==` and `!=`. Remember the distinction from Day 2: `=` assigns a value; `==` compares values. A condition is not a special kind of text or command. It is an expression whose result controls which branch runs."
+              ],
+              [
+                "Combining conditions with and, or and not",
+                "Boolean operators combine or reverse truth values. `and` is true only when both sides are true; `or` is true when at least one side is true; `not` reverses a truth value. For example, `score >= 0.8 and is_active` requires both requirements. `file_count == 0 or not is_active` is true when either condition holds. Use parentheses when they make the intended grouping easier to read. Python evaluates `not` before `and`, and `and` before `or`, but clarity is more important than relying on precedence from memory."
+              ],
+              [
+                "The if statement: run a block only when a condition is true",
+                "An `if` statement evaluates its condition. If the result is true, Python executes the indented block; if false, it skips that block and continues after it. The colon marks the start of the block, and indentation defines which statements belong to it. Python conventionally uses four spaces. Indentation is part of the language syntax, not merely visual formatting. Keep statements that belong to the same branch aligned, and avoid mixing tabs and spaces."
+              ],
+              [
+                "elif and else: choosing between alternatives",
+                "Use `elif` when another condition should be checked only if earlier conditions were false. Use `else` for the remaining cases when none of the earlier conditions matched. Python checks branches from top to bottom and executes at most one branch in an `if`/`elif`/`else` chain. Order matters: a broad condition placed first can make a narrower condition unreachable. For example, checking `score >= 0` before `score >= 90` means the high-score branch never runs. Put the most specific relevant cases first, or design non-overlapping ranges."
+              ],
+              [
+                "Truthiness: values can act as conditions",
+                "A condition does not always have to be an explicit comparison. Python treats some values as falsy: `False`, `None`, numeric zero, and empty strings or collections. Most other values are truthy. For example, `if project_name:` checks whether the string is non-empty. This can be concise, but use it only when the meaning is clear. `if reviewed_count:` means “the count is non-zero”, not “the count is valid” or “the count is positive”. For important business rules, an explicit comparison such as `reviewed_count > 0` is often easier to understand."
+              ],
+              [
+                "for loops: repeat once for each item",
+                "A `for` loop takes each item from an iterable, one at a time, and runs the indented block for that item. A string provides characters; a list provides its elements; `range()` provides a sequence of integers. In `for attempt in range(3):`, the loop variable is assigned 0, then 1, then 2. The stop value is excluded. A `for` loop is a good choice when you have a collection to process or a known sequence of items. It avoids manually maintaining a counter for many common tasks."
+              ],
+              [
+                "range(): controlling a counted loop",
+                "`range(stop)` produces integers starting at zero and ending before `stop`. `range(start, stop)` starts at `start` and still excludes `stop`. `range(start, stop, step)` changes the increment. Thus `range(1, 5)` produces 1, 2, 3, 4, not 5. This stop-exclusive behaviour is useful because the number of values in `range(n)` is exactly `n`. If a loop runs one time too few or too many, inspect the start and stop values before changing the loop body."
+              ],
+              [
+                "while loops: repeat while a condition remains true",
+                "A `while` loop checks a condition before each iteration. If it is true, the body runs; then Python checks the condition again. The loop stops when the condition becomes false. This is useful when the number of repetitions is not known in advance, such as asking for input until the user enters a valid choice. The body must make progress toward a stopping condition. If the condition never becomes false, the loop continues indefinitely. Update the relevant variable or use a clear exit path."
+              ],
+              [
+                "break and continue: changing a loop's path",
+                "`break` exits the nearest enclosing loop immediately. `continue` skips the rest of the current iteration and moves to the next one. Use `break` when a stopping event occurs, such as finding the record you were searching for. Use `continue` when the current item should be skipped, such as ignoring a blank label. These statements can simplify a loop, but too many exits can make behaviour hard to follow. Prefer a straightforward loop body and use them only when they make the intent clearer."
+              ],
+              [
+                "Common control-flow bugs and how to reason about them",
+                "Typical mistakes include using `=` instead of `==`, forgetting the colon, indenting a statement into the wrong block, ordering conditions incorrectly, misunderstanding `range()`'s excluded stop value, and writing a `while` loop that never updates its condition. Debug by tracing one concrete input: write down each condition and whether it is true, identify the branch taken, and track loop variables after each iteration. Test boundary values such as zero, the exact threshold and one value on either side. A program that works for one ordinary input may still fail at the boundaries."
+              ]
+            ],
+            "teaching": [
+              {
+                "type": "callout",
+                "label": "DAY 3 OUTCOME",
+                "text": "You will be able to make a Python program choose between paths, repeat a task over data or a count, and explain why each branch or loop iteration runs."
+              },
+              {
+                "type": "heading",
+                "text": "1. Compare values and predict the boolean result"
+              },
+              {
+                "type": "code",
+                "filename": "boolean_conditions.py",
+                "language": "python",
+                "caption": "Every comparison produces True or False",
+                "code": "quality_score = 0.92\nminimum_score = 0.85\nreviewed_count = 12\n\nprint(quality_score >= minimum_score)\nprint(reviewed_count == 0)\nprint(quality_score < 1.0)",
+                "explain": "The first comparison is True because 0.92 is at least 0.85. The second is False because the count is 12. The third is True because 0.92 is less than 1.0."
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Expression",
+                  "Result",
+                  "Reason"
+                ],
+                "rows": [
+                  [
+                    "8 > 5",
+                    "True",
+                    "8 is greater than 5."
+                  ],
+                  [
+                    "4 == 4",
+                    "True",
+                    "The values are equal."
+                  ],
+                  [
+                    "7 != 7",
+                    "False",
+                    "The values are not different."
+                  ],
+                  [
+                    "3 <= 2",
+                    "False",
+                    "3 is not less than or equal to 2."
+                  ]
+                ]
+              },
+              {
+                "type": "heading",
+                "text": "2. Combine conditions with boolean operators"
+              },
+              {
+                "type": "code",
+                "filename": "boolean_logic.py",
+                "language": "python",
+                "caption": "Combine independent requirements",
+                "code": "quality_score = 0.92\nis_active = True\nreviewed_count = 12\n\ncan_publish = quality_score >= 0.85 and is_active\nneeds_attention = reviewed_count == 0 or not is_active\n\nprint(can_publish)\nprint(needs_attention)",
+                "explain": "can_publish is True only when both the score threshold and active status are satisfied. needs_attention is True if there are no reviewed items or the project is inactive."
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "A",
+                  "B",
+                  "A and B",
+                  "A or B"
+                ],
+                "rows": [
+                  [
+                    "False",
+                    "False",
+                    "False",
+                    "False"
+                  ],
+                  [
+                    "False",
+                    "True",
+                    "False",
+                    "True"
+                  ],
+                  [
+                    "True",
+                    "False",
+                    "False",
+                    "True"
+                  ],
+                  [
+                    "True",
+                    "True",
+                    "True",
+                    "True"
+                  ]
+                ]
+              },
+              {
+                "type": "note",
+                "label": "Read the condition as a sentence",
+                "text": "Before writing a complex condition, say it in plain English. For example: “The batch can be published when its quality score meets the minimum and the project is active.” Then translate each requirement into a comparison and connect them with and."
+              },
+              {
+                "type": "heading",
+                "text": "3. Use if to select a path"
+              },
+              {
+                "type": "code",
+                "filename": "simple_decision.py",
+                "language": "python",
+                "caption": "The indented block runs only when the condition is true",
+                "code": "quality_score = 0.92\n\nif quality_score >= 0.85:\n    print(\"Quality threshold met\")\n\nprint(\"Assessment finished\")",
+                "explain": "Python evaluates the condition. Because it is true, the indented print statement runs. The final print statement is outside the if block, so it runs regardless of the condition."
+              },
+              {
+                "type": "diagram",
+                "steps": [
+                  "Evaluate the condition",
+                  "True → execute the indented block",
+                  "False → skip the block",
+                  "Continue after the if statement"
+                ]
+              },
+              {
+                "type": "heading",
+                "text": "4. Use elif and else for multiple outcomes"
+              },
+              {
+                "type": "code",
+                "filename": "classify_quality.py",
+                "language": "python",
+                "caption": "Order the ranges so every score receives one classification",
+                "code": "quality_score = 0.78\n\nif quality_score >= 0.90:\n    label = \"Excellent\"\nelif quality_score >= 0.80:\n    label = \"Acceptable\"\nelif quality_score >= 0.70:\n    label = \"Needs review\"\nelse:\n    label = \"Below minimum\"\n\nprint(f\"Quality classification: {label}\")",
+                "explain": "Python checks the conditions in order and runs only the first matching branch. A score of 0.78 fails the first two checks, meets the third, and is classified as Needs review."
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Score",
+                  "Classification",
+                  "Branch"
+                ],
+                "rows": [
+                  [
+                    "0.95",
+                    "Excellent",
+                    "First if"
+                  ],
+                  [
+                    "0.84",
+                    "Acceptable",
+                    "First elif"
+                  ],
+                  [
+                    "0.75",
+                    "Needs review",
+                    "Second elif"
+                  ],
+                  [
+                    "0.62",
+                    "Below minimum",
+                    "else"
+                  ]
+                ]
+              },
+              {
+                "type": "note",
+                "label": "Why branch order matters",
+                "text": "If you put if quality_score >= 0.70 first, every score above 0.70 enters that branch and the later 0.80 and 0.90 branches are never reached. Check narrower, higher thresholds before broader, lower thresholds."
+              },
+              {
+                "type": "heading",
+                "text": "5. Understand truthy and falsy values"
+              },
+              {
+                "type": "code",
+                "filename": "truthiness.py",
+                "language": "python",
+                "caption": "An empty string is falsy; a non-empty string is truthy",
+                "code": "project_name = \"Dataset Review\"\noptional_note = \"\"\n\nif project_name:\n    print(\"Project name is present\")\n\nif not optional_note:\n    print(\"No optional note was supplied\")",
+                "explain": "Python treats a non-empty string as truthy and an empty string as falsy. not reverses that result. This is a convenient presence check, but it does not validate the content of a value."
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Value",
+                  "Truth value in a condition"
+                ],
+                "rows": [
+                  [
+                    "False",
+                    "Falsy"
+                  ],
+                  [
+                    "0 or 0.0",
+                    "Falsy"
+                  ],
+                  [
+                    "\"\" (empty string)",
+                    "Falsy"
+                  ],
+                  [
+                    "[] (empty list)",
+                    "Falsy"
+                  ],
+                  [
+                    "\"ready\"",
+                    "Truthy"
+                  ],
+                  [
+                    "[1, 2]",
+                    "Truthy"
+                  ]
+                ]
+              },
+              {
+                "type": "heading",
+                "text": "6. Use for to process a known sequence"
+              },
+              {
+                "type": "code",
+                "filename": "process_labels.py",
+                "language": "python",
+                "caption": "The loop body runs once for each item",
+                "code": "labels = [\"approved\", \"needs_review\", \"approved\"]\n\nfor label in labels:\n    print(f\"Processing: {label}\")",
+                "explain": "The for loop takes each string from labels in order and assigns it to label. The body runs three times. The loop variable is updated automatically; you do not need to increment it yourself."
+              },
+              {
+                "type": "heading",
+                "text": "7. Count iterations with range()"
+              },
+              {
+                "type": "code",
+                "filename": "range_examples.py",
+                "language": "python",
+                "caption": "The stop value is not included",
+                "code": "for attempt in range(3):\n    print(f\"Attempt index: {attempt}\")\n\nfor batch_number in range(1, 4):\n    print(f\"Batch {batch_number}\")",
+                "explain": "range(3) produces 0, 1, 2. range(1, 4) produces 1, 2, 3. The second argument is an exclusive stop, so the value 4 is not produced."
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Expression",
+                  "Values produced",
+                  "Count"
+                ],
+                "rows": [
+                  [
+                    "range(4)",
+                    "0, 1, 2, 3",
+                    "4"
+                  ],
+                  [
+                    "range(2, 5)",
+                    "2, 3, 4",
+                    "3"
+                  ],
+                  [
+                    "range(1, 8, 2)",
+                    "1, 3, 5, 7",
+                    "4"
+                  ]
+                ]
+              },
+              {
+                "type": "heading",
+                "text": "8. Use while when the stopping point depends on a condition"
+              },
+              {
+                "type": "code",
+                "filename": "countdown.py",
+                "language": "python",
+                "caption": "Change the condition variable so the loop can finish",
+                "code": "remaining = 3\n\nwhile remaining > 0:\n    print(f\"Remaining: {remaining}\")\n    remaining -= 1\n\nprint(\"Finished\")",
+                "explain": "The condition is checked before every iteration. remaining decreases by one each time. When it reaches zero, remaining > 0 is false and the loop ends."
+              },
+              {
+                "type": "note",
+                "label": "Prevent an infinite loop",
+                "text": "A while loop needs a reliable route to a false condition or an explicit break. If the body never changes the state used by the condition, the loop may run forever. During development, test with small values and inspect each update."
+              },
+              {
+                "type": "heading",
+                "text": "9. Skip or stop loop iterations"
+              },
+              {
+                "type": "code",
+                "filename": "skip_and_stop.py",
+                "language": "python",
+                "caption": "continue skips one item; break exits the loop",
+                "code": "record_ids = [101, 0, 102, 103]\n\nfor record_id in record_ids:\n    if record_id == 0:\n        continue\n    if record_id == 103:\n        print(\"Stop before the final record\")\n        break\n    print(f\"Processing record {record_id}\")",
+                "explain": "The zero value is skipped by continue. The loop processes 101 and 102. When it reaches 103, break exits the loop before the final processing print."
+              },
+              {
+                "type": "heading",
+                "text": "10. Revision summary"
+              },
+              {
+                "type": "callout",
+                "label": "REMEMBER THIS MODEL",
+                "text": "Conditions produce truth values. if/elif/else select one path. for repeats over an iterable. while repeats while a condition is true. range() excludes its stop value. Every loop needs a clear stopping rule."
+              }
+            ],
+            "checkpoints": [
+              {
+                "prompt": "A score is 0.84 and the minimum is 0.80. What does score >= minimum evaluate to, and what type is the result?",
+                "answer": "It evaluates to True, and the result has type bool. A comparison produces a boolean value."
+              },
+              {
+                "prompt": "Why should a branch checking score >= 0.90 appear before one checking score >= 0.70?",
+                "answer": "Because the broader lower threshold would also match every score at or above 0.90. If it appears first, the more specific branch is unreachable."
+              },
+              {
+                "prompt": "What values are produced by range(2, 6), and why is 6 absent?",
+                "answer": "It produces 2, 3, 4 and 5. range() includes the start and excludes the stop value."
+              },
+              {
+                "prompt": "What must a while loop do to avoid running forever?",
+                "answer": "Its body must eventually make the condition false, or the loop must reach a deliberate break. Track the state used by the condition on every iteration."
+              }
+            ],
+            "takeaways": [
+              "Control flow determines which statements run and how often.",
+              "Comparisons produce bool values; and, or and not combine them.",
+              "if/elif/else evaluates branches from top to bottom and runs at most one.",
+              "Truthy and falsy checks are useful, but explicit comparisons can communicate business rules more clearly.",
+              "for loops process each item in an iterable; range() is stop-exclusive.",
+              "while loops continue while their condition remains true.",
+              "break exits a loop; continue skips to its next iteration.",
+              "Trace branches and test boundary values to find logic errors."
+            ]
+          },
+          "application": {
+            "scenario": "Build a batch-review decision tool. It classifies a dataset batch using its quality score and review count, processes a list of record scores, skips records that are not ready, and stops when it encounters a blocking status.",
+            "setup": [
+              "Open the applied-ai-labs folder from the earlier lessons in VS Code.",
+              "Create a new file named day_03_control_flow.py in the project root.",
+              "Open Terminal → New Terminal and confirm that the terminal is in the project folder using Get-Location.",
+              "Use python --version or py --version to confirm the same Python command you used on Day 1."
+            ],
+            "steps": [
+              [
+                "Define the batch information",
+                "Create variables for a batch name, quality score, active status and number of reviewed records. Use values with the types learned on Day 2."
+              ],
+              [
+                "Classify the batch",
+                "Use if, elif and else to assign a readable classification. Check high thresholds before lower thresholds."
+              ],
+              [
+                "Apply a publication rule",
+                "Combine the quality threshold and active status with and. Also check whether any records have been reviewed."
+              ],
+              [
+                "Process record scores",
+                "Loop over a list of record scores. Use continue for a score that is not ready and break when a blocking score is found."
+              ],
+              [
+                "Run and inspect the program",
+                "Predict the classification and loop output before running. Change one input at a time and explain how the path changes."
+              ]
+            ],
+            "code": "batch_name = \"batch-07\"\nquality_score = 0.87\nis_active = True\nreviewed_count = 12\n\nif quality_score >= 0.90:\n    classification = \"Excellent\"\nelif quality_score >= 0.80:\n    classification = \"Acceptable\"\nelif quality_score >= 0.70:\n    classification = \"Needs review\"\nelse:\n    classification = \"Below minimum\"\n\nif quality_score >= 0.85 and is_active and reviewed_count > 0:\n    decision = \"Ready for publication\"\nelse:\n    decision = \"Hold for further review\"\n\nprint(f\"Batch: {batch_name}\")\nprint(f\"Classification: {classification}\")\nprint(f\"Decision: {decision}\")\n\nrecord_scores = [0.94, 0.88, 0.00, 0.91, 0.97]\nprint(\"\\nRecord processing:\")\nfor index, score in enumerate(record_scores, start=1):\n    if score == 0:\n        print(f\"Record {index}: missing score; stop this batch\")\n        break\n    if score < 0.80:\n        print(f\"Record {index}: send for review\")\n        continue\n    print(f\"Record {index}: accepted\")",
+            "output": "Batch: batch-07\nClassification: Acceptable\nDecision: Ready for publication\n\nRecord processing:\nRecord 1: accepted\nRecord 2: accepted\nRecord 3: missing score; stop this batch",
+            "explanation": "The first if/elif/else chain classifies the score. The separate publication condition requires all three checks to be true. enumerate() supplies a position starting at 1 alongside each score. The loop stops at the zero score; a score below 0.80 would instead be sent for review and skipped with continue.",
+            "codeWalkthrough": [
+              [
+                "The classification chain",
+                "Checks the most selective score thresholds first. Exactly one classification is assigned."
+              ],
+              [
+                "The publication condition",
+                "and requires the quality threshold, active flag and positive review count to all be true."
+              ],
+              [
+                "enumerate(record_scores, start=1)",
+                "Produces an index and a score for each item, making the printed record numbers human-friendly."
+              ],
+              [
+                "if score == 0: ... break",
+                "Treats the zero score as a blocking missing value and exits the loop immediately."
+              ],
+              [
+                "if score < 0.80: ... continue",
+                "Sends a low score for review, then skips the accepted message for that iteration."
+              ]
+            ],
+            "commands": "python day_03_control_flow.py\ngit status\ngit add day_03_control_flow.py\ngit commit -m \"Build batch review control flow tool\"",
+            "troubleshooting": [
+              [
+                "A high score receives the wrong classification",
+                "Check the order of your elif conditions. A broad lower threshold may be capturing values before a higher threshold is tested."
+              ],
+              [
+                "The program prints both branch messages",
+                "The messages may belong to separate if statements, or the indentation may place a print outside the intended branch. Check the block structure."
+              ],
+              [
+                "A loop runs one fewer or one more time than expected",
+                "Write down the values produced by range(). The stop value is excluded."
+              ],
+              [
+                "A while loop never ends",
+                "Inspect the variable used in the condition and confirm that the loop body changes it or reaches a deliberate break."
+              ],
+              [
+                "continue does not skip the whole loop",
+                "continue skips only the remainder of the current iteration. The next iteration begins immediately."
+              ],
+              [
+                "A condition gives an unexpected result",
+                "Print or inspect each operand and its type. Check whether you intended and or or, and use parentheses to make grouping explicit."
+              ]
+            ],
+            "experiments": [
+              "Change quality_score to 0.93, 0.82, 0.72 and 0.60. Predict the classification for each value before running the program.",
+              "Set is_active to False while keeping the other publication conditions true. Explain why the decision changes.",
+              "Replace the record score list with [0.75, 0.95, 0.68]. Observe how continue affects the messages.",
+              "Move the zero score to the end of the list. Explain why the loop processes more records before stopping.",
+              "Change range(1, 4) to range(1, 5). List the additional value and explain the stop-exclusive rule."
+            ]
+          },
+          "exercises": [
+            {
+              "level": "01 · FOUNDATION",
+              "title": "Choose the correct branch",
+              "problem": "Create a script that reads a quality score stored in a variable and prints one of three messages: Excellent for a score of at least 0.90, Acceptable for a score of at least 0.80, or Needs review for anything lower.",
+              "objective": "Write an ordered if/elif/else chain and understand why branch order matters.",
+              "requirements": [
+                "Create a variable named quality_score.",
+                "Check the 0.90 threshold before the 0.80 threshold.",
+                "Use else for the remaining values.",
+                "Test one value in each classification range."
+              ],
+              "expected": "A score of 0.95 prints Excellent, 0.84 prints Acceptable, and 0.72 prints Needs review.",
+              "evaluation": [
+                "The branches are mutually exclusive.",
+                "The higher threshold is checked first.",
+                "All three test values receive the expected label."
+              ],
+              "hint": "Start with if quality_score >= 0.90, then elif quality_score >= 0.80, then else.",
+              "solution": "quality_score = 0.84\n\nif quality_score >= 0.90:\n    print(\"Excellent\")\nelif quality_score >= 0.80:\n    print(\"Acceptable\")\nelse:\n    print(\"Needs review\")",
+              "explanation": "Python runs only the first matching branch. Testing the higher threshold first prevents it from being captured by the broader lower threshold."
+            },
+            {
+              "level": "02 · APPLICATION",
+              "title": "Combine publication requirements",
+              "problem": "A batch can be published only when its quality score is at least 0.85, it is active, and at least one record has been reviewed. Create variables for all three facts and print either Ready to publish or Hold for review.",
+              "objective": "Translate a multi-part business rule into a boolean condition.",
+              "requirements": [
+                "Use a float for the quality score, a bool for active status and an int for the review count.",
+                "Combine the three requirements with and.",
+                "Test what happens when each individual requirement is false."
+              ],
+              "expected": "When all requirements are true, print Ready to publish. If any one requirement is false, print Hold for review.",
+              "evaluation": [
+                "All three checks are present.",
+                "and is used because every requirement must be satisfied.",
+                "Changing any one requirement to false changes the decision."
+              ],
+              "hint": "Read the rule aloud: score is high enough AND the batch is active AND the reviewed count is greater than zero.",
+              "solution": "quality_score = 0.91\nis_active = True\nreviewed_count = 10\n\nif quality_score >= 0.85 and is_active and reviewed_count > 0:\n    print(\"Ready to publish\")\nelse:\n    print(\"Hold for review\")",
+              "explanation": "The and operator returns true only when every condition is true. A single unmet requirement is enough to send the batch to the hold path."
+            },
+            {
+              "level": "03 · PROBLEM-SOLVING",
+              "title": "Repair a loop that never stops",
+              "problem": "The following program is intended to count down from 3, but it never finishes: remaining = 3; while remaining > 0: print(remaining). Explain the cause and repair the loop.",
+              "objective": "Understand how a while condition is reevaluated and why loop state must change.",
+              "requirements": [
+                "Explain why the condition remains true in the original program.",
+                "Update remaining inside the loop.",
+                "Print Finished after the loop ends.",
+                "Run the corrected version and verify the sequence."
+              ],
+              "expected": "The program prints 3, 2, 1 and then Finished.",
+              "evaluation": [
+                "The explanation identifies the unchanged loop variable.",
+                "The update is inside the while block.",
+                "The loop terminates at zero."
+              ],
+              "hint": "Subtract one from remaining on each iteration. Use remaining -= 1 inside the indented block.",
+              "solution": "remaining = 3\n\nwhile remaining > 0:\n    print(remaining)\n    remaining -= 1\n\nprint(\"Finished\")",
+              "explanation": "The original loop never changed remaining, so remaining > 0 stayed true. The corrected body reduces it on every iteration until the condition becomes false."
+            },
+            {
+              "level": "04 · ENGINEERING CHALLENGE",
+              "title": "Build a record triage loop",
+              "problem": "Create a list of numeric record scores. Process them in order: skip scores below 0.70 by printing Send for review, stop processing when a score is exactly 0, and print Accepted for all other scores. Include a human-readable record number in each message.",
+              "objective": "Combine a for loop, a compound branch, continue and break in a predictable processing flow.",
+              "requirements": [
+                "Use a list with at least five scores, including one low score and one zero.",
+                "Use enumerate(..., start=1) to number records.",
+                "Check the zero stop condition before the low-score condition.",
+                "Use continue for low scores and break for zero.",
+                "Print Accepted only for scores that reach the final statement."
+              ],
+              "expected": "Low scores are sent for review, the zero score stops the loop, and later records are not processed.",
+              "evaluation": [
+                "The zero check happens before the low-score check.",
+                "continue skips the accepted message for low scores.",
+                "break prevents later records from being processed.",
+                "Record numbering begins at 1."
+              ],
+              "hint": "A useful loop structure is: check stop condition, check skip condition, then process the remaining item.",
+              "solution": "scores = [0.91, 0.62, 0.84, 0.00, 0.96]\n\nfor record_number, score in enumerate(scores, start=1):\n    if score == 0:\n        print(f\"Record {record_number}: stop; score is missing\")\n        break\n    if score < 0.70:\n        print(f\"Record {record_number}: send for review\")\n        continue\n    print(f\"Record {record_number}: accepted\")",
+              "explanation": "The loop evaluates each score in order. A zero triggers break, a low non-zero score triggers continue, and only scores that pass both checks reach the accepted message."
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Which statement describes control flow?",
+              "options": [
+                "The names used for variables",
+                "The order in which statements are executed",
+                "The colour of the editor",
+                "The type of a Python file"
+              ],
+              "answer": 1,
+              "why": "Control flow determines which statements run, in what order and how often."
+            },
+            {
+              "q": "What type of value does the expression 8 >= 8 produce?",
+              "options": [
+                "int",
+                "str",
+                "bool",
+                "float"
+              ],
+              "answer": 2,
+              "why": "A comparison evaluates to a boolean. Since 8 is equal to 8, the result is True."
+            },
+            {
+              "q": "When is the expression A and B true?",
+              "options": [
+                "When either A or B is true",
+                "Only when both A and B are true",
+                "Only when both are false",
+                "Whenever A is false"
+              ],
+              "answer": 1,
+              "why": "and requires both operands to be truthy for the combined expression to be true."
+            },
+            {
+              "q": "Why should a score >= 0.90 branch come before score >= 0.70?",
+              "options": [
+                "Python requires alphabetical order",
+                "The lower threshold would capture high scores first",
+                "elif cannot compare floats",
+                "The higher threshold is always false"
+              ],
+              "answer": 1,
+              "why": "The lower threshold also matches values at or above 0.90. If checked first, the more specific high-score branch is unreachable."
+            },
+            {
+              "q": "What values does range(1, 4) produce?",
+              "options": [
+                "1, 2, 3, 4",
+                "0, 1, 2, 3",
+                "1, 2, 3",
+                "2, 3, 4"
+              ],
+              "answer": 2,
+              "why": "range() includes its start and excludes its stop, so the values are 1, 2 and 3."
+            },
+            {
+              "q": "Which loop is usually suitable when processing every item in a list?",
+              "options": [
+                "for",
+                "if",
+                "elif",
+                "break"
+              ],
+              "answer": 0,
+              "why": "A for loop takes each item from an iterable and runs the loop body for it."
+            },
+            {
+              "q": "What is the main risk when a while loop never changes the state used by its condition?",
+              "options": [
+                "It becomes a function",
+                "It may run indefinitely",
+                "It converts integers to strings",
+                "It skips the first iteration"
+              ],
+              "answer": 1,
+              "why": "If the condition remains true and no break is reached, the loop has no natural stopping point."
+            },
+            {
+              "q": "What is the difference between break and continue?",
+              "options": [
+                "They both exit the program",
+                "break skips one iteration; continue exits the loop",
+                "break exits the nearest loop; continue skips to its next iteration",
+                "There is no difference"
+              ],
+              "answer": 2,
+              "why": "break exits the nearest enclosing loop. continue skips the remainder of the current iteration and proceeds to the next one."
+            }
+          ],
+          "competency": "Write a Python script that uses comparisons and boolean operators to select correct business-rule branches, processes a sequence with a for loop, controls iteration with break or continue, and uses a while loop with a reliable stopping condition."
         },
         {
           "day": 4,
