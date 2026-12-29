@@ -234,3 +234,12 @@ The earlier Pages permission failure recorded in the initial implementation log 
 - Preserved curriculum content, route structure and local progress key `aaea-progress-v1`.
 - Updated CSS and JavaScript cache tokens to `mobile-drawer-tabs-20261230-1`.
 - Validation: source-level checks and JavaScript syntax validation completed. Browser rendering, mobile touch/scroll testing, theme checks and deployment verification remain pending.
+
+
+## 2026-12-30 — Mobile drawer scroll sizing and lesson navigation contrast
+- Reworked the mobile drawer into an explicitly viewport-bounded panel below the Academy header. The phase list now has a zero-basis flexible scroll viewport with a forced vertical scroll range; drawer heading and footer remain fixed within the panel.
+- Raised the drawer above its backdrop with an opaque isolated surface and a separate backdrop layer. Kept touch panning and overscroll containment on the phase list.
+- Increased the visual separation of the sticky lesson title with a raised surface, accent edge and stronger shadow.
+- Gave the sticky section navigation its own surface and separators; the active section now uses the primary accent fill with contrasting text, while inactive sections remain clearly outlined.
+- Preserved lesson content, navigation state and progress storage. Updated stylesheet/script cache token to `mobile-drawer-contrast-20261230-2`.
+- Validation: source review only. Mobile browser touch scrolling, screenshot rendering, theme checks and deployment verification remain pending.
