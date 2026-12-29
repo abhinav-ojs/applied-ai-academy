@@ -1773,7 +1773,683 @@ window.ACADEMY = {
           "title": "Collections: strings, lists, tuples and dictionaries",
           "subtitle": "Represent and organise related data with the right structure.",
           "duration": "2–3 hours",
-          "level": "Beginner"
+          "level": "Beginner",
+          "objectives": [
+            "Explain why collections are useful when a program must work with multiple related values.",
+            "Read, index, slice and iterate over strings and lists.",
+            "Choose between a list and a tuple based on whether a sequence should change.",
+            "Create and update dictionaries using meaningful keys and values.",
+            "Work with nested collections such as a list of dictionaries.",
+            "Select an appropriate collection for a small data-processing task and avoid common mutation and lookup errors."
+          ],
+          "prerequisites": [
+            "Day 1 completed: a working Python interpreter, VS Code project folder and terminal workflow.",
+            "Day 2 completed: variables, strings, numbers, booleans, indexing-ready values and basic type inspection.",
+            "Day 3 completed: conditions, for loops, while loops, break and continue.",
+            "No prior knowledge of Python collections is required."
+          ],
+          "concept": {
+            "intro": "Real applications rarely process one isolated value at a time. A dataset may contain hundreds of record identifiers; a project record may have a name, status and quality score; a sentence may need to be inspected character by character. Python collections let you group related information and work with it systematically. This lesson builds from strings to lists, tuples and dictionaries, then combines them into a realistic structure: a list of records where each record is represented by a dictionary. You will learn not only the syntax, but how to choose a structure, predict how it behaves and avoid mistakes such as changing a collection unexpectedly or confusing a list position with a dictionary key.",
+            "sections": [
+              [
+                "Why collections exist",
+                "A variable can hold one value, but a real task often involves many values that belong together. Imagine reviewing 500 clip identifiers. Creating a separate variable for every identifier would be awkward, repetitive and difficult to process with a loop. A **collection** groups multiple values under one name. You can inspect its size, retrieve an item, iterate over its contents and pass the whole group to a function. Different collections solve different problems: strings represent text, lists represent ordered changeable sequences, tuples represent ordered fixed groupings, and dictionaries represent mappings from keys to values."
+              ],
+              [
+                "Strings are ordered sequences of characters",
+                "A **string** (`str`) is text. Python treats a string as an ordered sequence of characters, so each character has a position called an index. Indexing starts at zero: in `\"TITAN\"`, index `0` is `\"T\"` and index `1` is `\"I\"`. Negative indexes count from the end: `-1` refers to the final character. You can use `len()` to find the number of characters. Strings are useful for names, labels, identifiers and file content. They are sequences, but they are not lists: a string is immutable, which means you cannot replace one character in place."
+              ],
+              [
+                "Indexing and slicing: retrieve part of a sequence",
+                "Use square brackets to retrieve an item by index: `items[0]` gets the first item. A **slice** retrieves a range using `sequence[start:stop]`; the start is included and the stop is excluded. For example, `\"PYTHON\"[1:4]` produces `\"YTH\"`. Leaving out the start begins at the beginning; leaving out the stop continues to the end. A step can be added as `sequence[start:stop:step]`. Indexing asks for one position and raises `IndexError` if it does not exist. Slicing is more forgiving: a stop beyond the end is clipped to the sequence boundary."
+              ],
+              [
+                "Lists: ordered collections that can change",
+                "A **list** stores an ordered sequence of items. Create one with square brackets: `clip_ids = [\"C101\", \"C102\", \"C103\"]`. Lists preserve order, allow duplicate values and can contain values of different types, although a consistent element type is often easier to work with. Access items with indexes, check the number of items with `len()`, and iterate with `for`. Lists are **mutable**: you can append, remove, replace and reorder items after creating the list. This makes them useful for queues, batches of records, results and data that grows as a program runs."
+              ],
+              [
+                "List methods: add, remove and inspect items",
+                "Common list operations include `append()` to add one item at the end, `extend()` to add items from another iterable, `insert()` to add at a position, `remove()` to remove the first matching value, `pop()` to remove and return an item, and `sort()` to sort the list in place. `count()` counts occurrences and `index()` finds the first matching position. These methods do not all behave the same way: `pop()` returns a value, while `append()` changes the list and returns `None`. Use `in` to test membership. Choose the operation that expresses the intent rather than rebuilding a list unnecessarily."
+              ],
+              [
+                "Mutability and aliasing: two names can refer to one list",
+                "A list can be changed after it is created. If you assign `second = first`, Python does not create a second independent list; both names refer to the same list object. Changing it through either name is visible through the other. This is called **aliasing**. If you need a shallow copy of the outer list, use `first.copy()` or `first[:]`. A shallow copy does not recursively copy nested objects, so nested lists or dictionaries may still be shared. Understanding this distinction prevents surprising side effects when a collection is passed to another part of a program."
+              ],
+              [
+                "Tuples: ordered groupings that should not be reassigned",
+                "A **tuple** is an ordered sequence, usually written with parentheses: `dimensions = (1920, 1080)`. Tuples support indexing, slicing, `len()` and iteration, just like lists. Their key difference is that a tuple is immutable: you cannot replace or append its elements after creation. This makes tuples useful for fixed groupings such as coordinates, width-and-height pairs or a function result with a stable shape. A one-item tuple needs a trailing comma: `(42,)`; `(42)` is just the integer `42` inside parentheses. A tuple containing a mutable object does not make that inner object immutable."
+              ],
+              [
+                "Dictionaries: map meaningful keys to values",
+                "A **dictionary** (`dict`) stores key-value pairs. Instead of retrieving a value by its position, you retrieve it using a key that describes what the value means. For example, `record = {\"clip_id\": \"C101\", \"status\": \"ready\", \"score\": 0.94}`. Keys must be hashable; beginner code most often uses strings. Values can be any Python objects, including lists and other dictionaries. Dictionaries preserve insertion order in modern Python, but they are not primarily used as positional sequences. Use a dictionary when each value has a named role, such as a person's profile, an API response or a dataset record."
+              ],
+              [
+                "Read, update and safely access dictionary values",
+                "Use `record[\"status\"]` to retrieve a required key. If the key is missing, this raises `KeyError`. Use `record.get(\"status\")` when a key may be absent; `get()` returns `None` by default, or a fallback you provide. Assigning `record[\"status\"] = \"reviewed\"` updates an existing key or creates it if it does not exist. `update()` applies multiple key-value changes. `keys()`, `values()` and `items()` expose views of dictionary contents; `items()` is especially useful when iterating over key-value pairs. Choose direct indexing when missing data should be treated as an error, and `get()` when absence is an expected case."
+              ],
+              [
+                "Nested collections: represent records as dictionaries in a list",
+                "Applications often combine collection types. A **list of dictionaries** is a natural representation for multiple records that share named fields: `records = [{\"clip_id\": \"C101\", \"score\": 0.94}, ...]`. The list represents the group and its order; each dictionary represents one record and names its fields. You can loop over the list, then read each record's fields by key. A dictionary can also contain a list, and a list can contain nested lists. Nest only when the data has a real structure; excessive nesting makes access and debugging harder. Consistent keys and value types make downstream processing much more reliable."
+              ],
+              [
+                "Choose the right collection and debug collection errors",
+                "Ask what the data represents. Use a string for text, a list for an ordered group that may change, a tuple for a fixed ordered grouping, and a dictionary for named fields or key-based lookup. Common errors reveal mismatches: `IndexError` usually means a sequence position is outside its valid range; `KeyError` means a dictionary key is absent; `TypeError` may mean an operation is unsupported or a key is unhashable; `AttributeError` may mean you called a method on the wrong type. When debugging, inspect the object's type, its length, a small sample and the exact key or index being used. Do not guess the structure of incoming data."
+              ]
+            ],
+            "teaching": [
+              {
+                "type": "callout",
+                "label": "DAY 4 OUTCOME",
+                "text": "You will be able to choose a suitable Python collection, retrieve and update its contents, and process a list of structured records with a loop."
+              },
+              {
+                "type": "heading",
+                "text": "1. Compare the four collection types"
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Type",
+                  "What it represents",
+                  "Ordered?",
+                  "Changeable?",
+                  "Typical use"
+                ],
+                "rows": [
+                  [
+                    "str",
+                    "Text / characters",
+                    "Yes",
+                    "No",
+                    "Names, labels, identifiers"
+                  ],
+                  [
+                    "list",
+                    "Sequence of items",
+                    "Yes",
+                    "Yes",
+                    "Batches, results, queues"
+                  ],
+                  [
+                    "tuple",
+                    "Fixed sequence",
+                    "Yes",
+                    "No",
+                    "Coordinates, fixed groups"
+                  ],
+                  [
+                    "dict",
+                    "Key-value mapping",
+                    "Insertion ordered",
+                    "Yes",
+                    "Records, settings, API data"
+                  ]
+                ]
+              },
+              {
+                "type": "note",
+                "label": "A useful selection question",
+                "text": "Ask: am I storing text, a sequence that changes, a fixed grouping, or named fields? Choose the structure that matches the meaning of the data."
+              },
+              {
+                "type": "heading",
+                "text": "2. Index and slice a string"
+              },
+              {
+                "type": "code",
+                "filename": "string_sequences.py",
+                "language": "python",
+                "caption": "Positions start at zero; negative indexes count from the end",
+                "code": "project_code = \"TITANYARDS\"\n\nprint(len(project_code))\nprint(project_code[0])\nprint(project_code[1])\nprint(project_code[-1])\nprint(project_code[0:5])\nprint(project_code[5:])",
+                "explain": "The string contains ten characters. Index 0 is the first character; index -1 is the last. The slice [0:5] includes positions 0 through 4 and excludes position 5. The final slice begins at position 5 and continues to the end."
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Expression",
+                  "Result",
+                  "Meaning"
+                ],
+                "rows": [
+                  [
+                    "text[0]",
+                    "First character",
+                    "One item at index 0"
+                  ],
+                  [
+                    "text[-1]",
+                    "Last character",
+                    "Negative index from end"
+                  ],
+                  [
+                    "text[1:4]",
+                    "Characters at 1, 2, 3",
+                    "Stop is excluded"
+                  ],
+                  [
+                    "text[:3]",
+                    "First three characters",
+                    "Start defaults to 0"
+                  ],
+                  [
+                    "text[3:]",
+                    "From index 3 onward",
+                    "Stop defaults to end"
+                  ],
+                  [
+                    "text[::2]",
+                    "Every second character",
+                    "Step is 2"
+                  ]
+                ]
+              },
+              {
+                "type": "note",
+                "label": "Strings cannot be edited in place",
+                "text": "An expression such as project_code[0] = \"X\" raises TypeError. Build a new string instead, for example new_code = \"X\" + project_code[1:]."
+              },
+              {
+                "type": "heading",
+                "text": "3. Create and process a list"
+              },
+              {
+                "type": "code",
+                "filename": "list_basics.py",
+                "language": "python",
+                "caption": "Lists preserve order and can grow",
+                "code": "clip_ids = [\"C101\", \"C102\", \"C103\"]\n\nprint(clip_ids[0])\nprint(len(clip_ids))\n\nclip_ids.append(\"C104\")\nclip_ids.extend([\"C105\", \"C106\"])\n\nfor clip_id in clip_ids:\n    print(clip_id)",
+                "explain": "The list begins with three identifiers. append() adds one item; extend() adds each item from another iterable. The for loop processes the resulting list in order."
+              },
+              {
+                "type": "heading",
+                "text": "4. Use list methods intentionally"
+              },
+              {
+                "type": "code",
+                "filename": "list_operations.py",
+                "language": "python",
+                "caption": "Some methods change a list; pop() also returns the removed item",
+                "code": "review_queue = [\"C101\", \"C102\", \"C103\"]\n\nreview_queue.insert(0, \"C100\")\nreview_queue.remove(\"C102\")\nnext_clip = review_queue.pop(0)\n\nprint(\"Next:\", next_clip)\nprint(\"Remaining:\", review_queue)\nprint(\"Has C103?\", \"C103\" in review_queue)",
+                "explain": "insert() places an item at a position. remove() deletes the first matching value. pop(0) removes and returns the first item. The in operator checks whether a value is present."
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Operation",
+                  "Effect",
+                  "Returns / note"
+                ],
+                "rows": [
+                  [
+                    "append(x)",
+                    "Adds x at end",
+                    "Returns None"
+                  ],
+                  [
+                    "extend(items)",
+                    "Adds each item",
+                    "Returns None"
+                  ],
+                  [
+                    "insert(i, x)",
+                    "Inserts at index i",
+                    "Returns None"
+                  ],
+                  [
+                    "remove(x)",
+                    "Removes first matching x",
+                    "Raises ValueError if absent"
+                  ],
+                  [
+                    "pop(i)",
+                    "Removes item at i",
+                    "Returns removed item"
+                  ],
+                  [
+                    "sort()",
+                    "Sorts list in place",
+                    "Returns None"
+                  ],
+                  [
+                    "copy()",
+                    "Creates shallow copy",
+                    "New outer list"
+                  ]
+                ]
+              },
+              {
+                "type": "heading",
+                "text": "5. Understand shared references"
+              },
+              {
+                "type": "code",
+                "filename": "list_aliasing.py",
+                "language": "python",
+                "caption": "Assignment creates another reference, not another list",
+                "code": "original = [\"C101\", \"C102\"]\nshared = original\ncopied = original.copy()\n\nshared.append(\"C103\")\n\nprint(original)  # ['C101', 'C102', 'C103']\nprint(shared)    # same list\nprint(copied)    # ['C101', 'C102']",
+                "explain": "shared and original refer to the same list, so the append is visible through both names. copy() creates a new outer list, so copied does not receive the appended item."
+              },
+              {
+                "type": "callout",
+                "label": "IMPORTANT DISTINCTION",
+                "text": "`second = first` does not copy a list. It creates another name for the same list object. Use `first.copy()` when you need a separate shallow copy of the outer list."
+              },
+              {
+                "type": "heading",
+                "text": "6. Use tuples for fixed groupings"
+              },
+              {
+                "type": "code",
+                "filename": "tuple_basics.py",
+                "language": "python",
+                "caption": "Tuples support sequence operations but cannot be reassigned item by item",
+                "code": "frame_size = (1920, 1080)\nwidth, height = frame_size\n\nprint(frame_size[0])\nprint(width)\nprint(height)\nprint(len(frame_size))",
+                "explain": "The tuple stores a fixed width-and-height pair. Unpacking assigns its two values to width and height. A tuple is iterable and indexable, but its elements cannot be reassigned."
+              },
+              {
+                "type": "note",
+                "label": "One-item tuple",
+                "text": "Use a trailing comma: single_value = (42,). Without the comma, (42) is simply the integer 42."
+              },
+              {
+                "type": "heading",
+                "text": "7. Create and read a dictionary"
+              },
+              {
+                "type": "code",
+                "filename": "dictionary_basics.py",
+                "language": "python",
+                "caption": "Keys describe what each value means",
+                "code": "record = {\n    \"clip_id\": \"C101\",\n    \"status\": \"ready\",\n    \"score\": 0.94,\n}\n\nprint(record[\"clip_id\"])\nprint(record.get(\"reviewer\", \"unassigned\"))\n\nrecord[\"status\"] = \"reviewed\"\nrecord[\"reviewer\"] = \"Asha\"\n\nprint(record)",
+                "explain": "The dictionary maps descriptive string keys to values. Direct indexing reads a required key. get() supplies a fallback for a missing reviewer. Assignments update or add fields."
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Expression",
+                  "Purpose",
+                  "If key is missing"
+                ],
+                "rows": [
+                  [
+                    "record[\"status\"]",
+                    "Read a required field",
+                    "Raises KeyError"
+                  ],
+                  [
+                    "record.get(\"status\")",
+                    "Read an optional field",
+                    "Returns None by default"
+                  ],
+                  [
+                    "record.get(\"status\", \"new\")",
+                    "Read with fallback",
+                    "Returns \"new\""
+                  ],
+                  [
+                    "record[\"status\"] = \"ready\"",
+                    "Add or update field",
+                    "Creates the key"
+                  ],
+                  [
+                    "record.items()",
+                    "Iterate over key-value pairs",
+                    "Empty view if dict is empty"
+                  ]
+                ]
+              },
+              {
+                "type": "heading",
+                "text": "8. Iterate over dictionary contents"
+              },
+              {
+                "type": "code",
+                "filename": "dictionary_iteration.py",
+                "language": "python",
+                "caption": "Use items() when you need both the key and value",
+                "code": "record = {\"clip_id\": \"C101\", \"status\": \"ready\", \"score\": 0.94}\n\nfor key, value in record.items():\n    print(f\"{key}: {value}\")",
+                "explain": "items() provides key-value pairs. The loop unpacks each pair into key and value, so the body can use both."
+              },
+              {
+                "type": "heading",
+                "text": "9. Combine collections: a list of dictionaries"
+              },
+              {
+                "type": "code",
+                "filename": "nested_records.py",
+                "language": "python",
+                "caption": "A list represents the batch; each dictionary represents one record",
+                "code": "records = [\n    {\"clip_id\": \"C101\", \"status\": \"ready\", \"score\": 0.94},\n    {\"clip_id\": \"C102\", \"status\": \"review\", \"score\": 0.78},\n    {\"clip_id\": \"C103\", \"status\": \"ready\", \"score\": 0.91},\n]\n\nfor record in records:\n    print(record[\"clip_id\"], record[\"status\"], record[\"score\"])",
+                "explain": "The outer list stores multiple records in order. Each inner dictionary uses named fields. The loop variable record refers to one dictionary at a time, so its fields are accessed with keys."
+              },
+              {
+                "type": "heading",
+                "text": "10. Filter and summarise structured records"
+              },
+              {
+                "type": "code",
+                "filename": "record_summary.py",
+                "language": "python",
+                "caption": "Combine collection access with the conditions and loops from Day 3",
+                "code": "records = [\n    {\"clip_id\": \"C101\", \"status\": \"ready\", \"score\": 0.94},\n    {\"clip_id\": \"C102\", \"status\": \"review\", \"score\": 0.78},\n    {\"clip_id\": \"C103\", \"status\": \"ready\", \"score\": 0.91},\n]\n\nready_ids = []\nscore_total = 0.0\n\nfor record in records:\n    score_total += record[\"score\"]\n    if record[\"status\"] == \"ready\":\n        ready_ids.append(record[\"clip_id\"])\n\naverage_score = score_total / len(records)\nprint(\"Ready clips:\", ready_ids)\nprint(f\"Average score: {average_score:.2f}\")",
+                "explain": "The loop reads each dictionary. It adds each score to a running total and appends the identifier when the status is ready. The final average uses the number of records. This example assumes the list is non-empty and every record has the expected keys and numeric score; later lessons will add defensive handling."
+              },
+              {
+                "type": "callout",
+                "label": "REMEMBER THIS MODEL",
+                "text": "Use strings for text, lists for changeable ordered sequences, tuples for fixed ordered groupings and dictionaries for named fields. A list of dictionaries is a practical starting point for many small data-processing tasks."
+              }
+            ],
+            "checkpoints": [
+              {
+                "prompt": "Why is a list usually a better fit than several separate variables when processing 100 clip identifiers?",
+                "answer": "A list groups the identifiers under one name, supports iteration and can grow or shrink. A loop can process every item without writing 100 separate statements."
+              },
+              {
+                "prompt": "What is the difference between `items[1]` and `items[1:2]`?",
+                "answer": "items[1] retrieves one item. items[1:2] returns a new list containing the slice from index 1 up to, but not including, index 2."
+              },
+              {
+                "prompt": "If `second = first` and first is a list, why can changing second also affect first?",
+                "answer": "Both names refer to the same list object. Assignment does not copy a mutable list. Use first.copy() for a separate shallow copy of the outer list."
+              },
+              {
+                "prompt": "When would you use `record.get(\"reviewer\")` instead of `record[\"reviewer\"]`?",
+                "answer": "Use get() when the key may legitimately be missing and you want a default result. Use direct indexing when the field is required and a missing key should raise an error."
+              }
+            ],
+            "takeaways": [
+              "Collections group related values so programs can process them systematically.",
+              "Strings are immutable sequences; use indexes and slices to retrieve characters.",
+              "Lists are ordered and mutable; methods such as append(), extend() and pop() change them.",
+              "Assignment does not copy a list; names can share the same mutable object.",
+              "Tuples are ordered and immutable, making them useful for fixed groupings.",
+              "Dictionaries map keys to values; get() is useful for optional fields.",
+              "A list of dictionaries is a practical representation for multiple structured records.",
+              "Choose a collection based on the meaning and expected behaviour of the data."
+            ]
+          },
+          "application": {
+            "scenario": "Build a small batch-inspection report from structured clip records. Each record has an identifier, status and quality score. The program will count statuses, collect identifiers needing review and calculate an average score.",
+            "setup": [
+              "Open the applied-ai-labs folder in VS Code.",
+              "Create a new file named day_04_batch_report.py in the project root.",
+              "Use the integrated terminal and confirm that it is in the project folder with Get-Location.",
+              "Run the script with python day_04_batch_report.py or py day_04_batch_report.py."
+            ],
+            "steps": [
+              [
+                "Represent the batch",
+                "Create a list named records. Each element should be a dictionary with clip_id, status and score keys."
+              ],
+              [
+                "Inspect the structure",
+                "Print the number of records and inspect one record. Use type() if you are unsure which object is the list and which is a dictionary."
+              ],
+              [
+                "Process the records",
+                "Loop over the list. Read each dictionary's fields by key and update counters or result lists."
+              ],
+              [
+                "Build a summary",
+                "Collect identifiers whose status is review, count ready records and calculate the average score."
+              ],
+              [
+                "Test and checkpoint",
+                "Change one record, rerun the script, inspect the changed report, save the file and commit the working version with Git."
+              ]
+            ],
+            "code": "records = [\n    {\"clip_id\": \"C101\", \"status\": \"ready\", \"score\": 0.94},\n    {\"clip_id\": \"C102\", \"status\": \"review\", \"score\": 0.78},\n    {\"clip_id\": \"C103\", \"status\": \"ready\", \"score\": 0.91},\n    {\"clip_id\": \"C104\", \"status\": \"review\", \"score\": 0.72},\n]\n\nready_count = 0\nreview_ids = []\nscore_total = 0.0\n\nfor record in records:\n    score_total += record[\"score\"]\n\n    if record[\"status\"] == \"ready\":\n        ready_count += 1\n    elif record[\"status\"] == \"review\":\n        review_ids.append(record[\"clip_id\"])\n\naverage_score = score_total / len(records)\n\nprint(f\"Total records: {len(records)}\")\nprint(f\"Ready: {ready_count}\")\nprint(f\"Needs review: {len(review_ids)}\")\nprint(f\"Average score: {average_score:.2f}\")\nprint(\"Review queue:\", review_ids)",
+            "output": "Total records: 4\nReady: 2\nNeeds review: 2\nAverage score: 0.84\nReview queue: ['C102', 'C104']",
+            "explanation": "The outer list holds four records. Each record is a dictionary, so the loop uses keys such as status and score to access its fields. The program maintains a counter for ready records and a list for identifiers that need review. It also accumulates the scores and divides by the number of records to calculate an average. This first version assumes the input list is non-empty and every record has all three fields with the expected types; defensive validation comes later.",
+            "codeWalkthrough": [
+              [
+                "records = [...]",
+                "Creates a list. Each element is a dictionary describing one clip. The list preserves the order of the records."
+              ],
+              [
+                "record[\"score\"]",
+                "Reads the score field from the current dictionary. Direct indexing is appropriate here because the example defines score as a required field."
+              ],
+              [
+                "score_total += record[\"score\"]",
+                "Adds the current score to the running total. The total starts at 0.0 so the calculation uses a float."
+              ],
+              [
+                "if record[\"status\"] == \"ready\":",
+                "Reads a named field and uses a condition to choose the correct processing path."
+              ],
+              [
+                "review_ids.append(record[\"clip_id\"])",
+                "Adds the current identifier to a separate list when the record needs review."
+              ],
+              [
+                "len(records)",
+                "Returns the number of dictionaries in the batch. The average calculation assumes this number is greater than zero."
+              ],
+              [
+                "f\"Average score: {average_score:.2f}\"",
+                "Formats the calculated float to two decimal places for a readable report."
+              ]
+            ],
+            "commands": "python day_04_batch_report.py\ngit status\ngit add day_04_batch_report.py\ngit commit -m \"Build structured batch report\"",
+            "troubleshooting": [
+              [
+                "TypeError: list indices must be integers or slices, not str",
+                "You may be trying to access a list with a dictionary key. First select a record by position or loop variable, then use a string key on that dictionary."
+              ],
+              [
+                "KeyError: 'score' or another field",
+                "The dictionary does not contain the requested key. Inspect the record and confirm that the key spelling is consistent."
+              ],
+              [
+                "IndexError: list index out of range",
+                "The requested list position does not exist. Check len(the_list), remember that indexes start at zero and avoid assuming the list is non-empty."
+              ],
+              [
+                "AttributeError: 'tuple' object has no attribute 'append'",
+                "Tuples cannot be changed with list methods. If the sequence must grow, use a list."
+              ],
+              [
+                "The original list changes unexpectedly after assigning another name",
+                "Both variables may refer to the same list. Use .copy() when a separate shallow outer list is required."
+              ],
+              [
+                "ZeroDivisionError while calculating the average",
+                "The records list is empty. Check that it contains at least one record before dividing by len(records)."
+              ]
+            ],
+            "experiments": [
+              "Add a fifth dictionary with status ready and score 0.88. Predict the new counts and average before running the program.",
+              "Change one status to hold. Observe that it is not counted as ready or added to the review list. Add a deliberate branch if the new status should be reported.",
+              "Create another name with records_copy = records and append a record through records_copy. Observe that records also changes. Repeat with records.copy() and compare.",
+              "Print records[0][\"clip_id\"] and explain why the first index selects a dictionary before the key selects a field."
+            ]
+          },
+          "exercises": [
+            {
+              "level": "01 · FOUNDATION",
+              "title": "Inspect a sequence",
+              "problem": "Create sequence_inspector.py. Store a short project code in a string and a list of five clip identifiers. Print the first and last character of the string, the first and last identifiers, and the length of each sequence.",
+              "objective": "Practise indexing, negative indexes and len() on strings and lists.",
+              "requirements": [
+                "Create one string and one list with meaningful names.",
+                "Use index 0 and index -1.",
+                "Use len() for both values.",
+                "Print clear labels."
+              ],
+              "expected": "A readable output showing the requested first/last values and lengths.",
+              "evaluation": [
+                "Indexes are correct and start at zero.",
+                "Negative indexes are used correctly.",
+                "The program runs without errors."
+              ],
+              "hint": "The last item can be accessed with sequence[-1]. Remember that len() counts items, not the last index.",
+              "solution": "project_code = \"TITAN\"\nclip_ids = [\"C101\", \"C102\", \"C103\", \"C104\", \"C105\"]\n\nprint(\"First character:\", project_code[0])\nprint(\"Last character:\", project_code[-1])\nprint(\"Code length:\", len(project_code))\nprint(\"First clip:\", clip_ids[0])\nprint(\"Last clip:\", clip_ids[-1])\nprint(\"Clip count:\", len(clip_ids))",
+              "explanation": "Both strings and lists are ordered sequences. They support indexing and len(), but a string's items are characters while a list's items can be arbitrary Python objects."
+            },
+            {
+              "level": "02 · APPLICATION",
+              "title": "Manage a review queue",
+              "problem": "Create review_queue.py with a list of clip identifiers. Add two new identifiers, remove one that has already been reviewed, then take the next identifier from the front of the queue and print the remaining queue.",
+              "objective": "Use list mutation methods and understand the value returned by pop().",
+              "requirements": [
+                "Start with at least three identifiers.",
+                "Use append() to add an identifier.",
+                "Use remove() to remove a known identifier.",
+                "Use pop(0) to retrieve and remove the next item.",
+                "Print the selected item and remaining queue."
+              ],
+              "expected": "The selected identifier is no longer in the remaining queue, and the output clearly shows the updated list.",
+              "evaluation": [
+                "The list operations happen in the requested order.",
+                "The returned value from pop() is stored and displayed.",
+                "The final queue matches the operations."
+              ],
+              "hint": "pop(0) both removes the first item and returns it. append() changes the existing list.",
+              "solution": "review_queue = [\"C101\", \"C102\", \"C103\"]\nreview_queue.append(\"C104\")\nreview_queue.append(\"C105\")\nreview_queue.remove(\"C102\")\n\nnext_clip = review_queue.pop(0)\nprint(\"Next clip:\", next_clip)\nprint(\"Remaining queue:\", review_queue)",
+              "explanation": "The list is mutable. append() grows it, remove() deletes a matching value and pop(0) returns the first item while removing it from the list."
+            },
+            {
+              "level": "03 · PROBLEM-SOLVING",
+              "title": "Summarise dictionary records",
+              "problem": "Create record_summary.py with a list of at least four dictionaries. Each dictionary must contain clip_id, status and score. Count ready records, collect the identifiers that need review and calculate the average score.",
+              "objective": "Combine lists, dictionaries, loops, conditions and numeric accumulation.",
+              "requirements": [
+                "Use a list of dictionaries with consistent keys.",
+                "Loop over each dictionary.",
+                "Use dictionary keys to access fields.",
+                "Use a counter and a result list.",
+                "Calculate and print the average score."
+              ],
+              "expected": "A summary containing total records, ready count, review identifiers and average score.",
+              "evaluation": [
+                "The outer list and inner dictionaries are used correctly.",
+                "The status branches classify records correctly.",
+                "The average uses the record count and is formatted clearly.",
+                "The program handles the known example data correctly."
+              ],
+              "hint": "Initialise ready_count = 0, review_ids = [] and score_total = 0.0 before the loop. Check the list length before dividing if you extend the program to accept arbitrary data.",
+              "solution": "records = [\n    {\"clip_id\": \"C201\", \"status\": \"ready\", \"score\": 0.91},\n    {\"clip_id\": \"C202\", \"status\": \"review\", \"score\": 0.76},\n    {\"clip_id\": \"C203\", \"status\": \"ready\", \"score\": 0.95},\n    {\"clip_id\": \"C204\", \"status\": \"review\", \"score\": 0.82},\n]\n\nready_count = 0\nreview_ids = []\nscore_total = 0.0\n\nfor record in records:\n    score_total += record[\"score\"]\n    if record[\"status\"] == \"ready\":\n        ready_count += 1\n    elif record[\"status\"] == \"review\":\n        review_ids.append(record[\"clip_id\"])\n\naverage_score = score_total / len(records)\nprint(\"Total:\", len(records))\nprint(\"Ready:\", ready_count)\nprint(\"Review IDs:\", review_ids)\nprint(f\"Average: {average_score:.2f}\")",
+              "explanation": "The list provides the ordered group of records. Each dictionary gives a record named fields. The loop processes one record at a time and builds summary values."
+            },
+            {
+              "level": "04 · ENGINEERING CHALLENGE",
+              "title": "Build a collection-based batch analyser",
+              "problem": "Extend the batch report into a small analyser. It must retain all input records, identify the highest-scoring record, build a list of records below a chosen threshold and print a summary without modifying the original record list.",
+              "objective": "Use the right collection for each responsibility and reason about iteration, references and derived results.",
+              "requirements": [
+                "Store at least five records as dictionaries inside a list.",
+                "Use a tuple for a fixed pair such as (minimum_score, maximum_score) or a threshold configuration.",
+                "Find the highest-scoring record using a loop.",
+                "Create a separate list of records below a threshold.",
+                "Print the original record count, highest-scoring clip and low-score identifiers.",
+                "Do not sort or mutate the original records list."
+              ],
+              "expected": "A repeatable report that derives results from the original structured records while preserving their original order.",
+              "evaluation": [
+                "The list of dictionaries has consistent fields.",
+                "The tuple is used for a genuinely fixed grouping.",
+                "The highest record is found by comparing scores.",
+                "The low-score list is separate from the source list.",
+                "The original list and its order remain unchanged."
+              ],
+              "hint": "Keep a variable such as best_record and update it only when the current score is higher. Build a new low_score_ids list rather than deleting records from records.",
+              "solution": "records = [\n    {\"clip_id\": \"C301\", \"score\": 0.91},\n    {\"clip_id\": \"C302\", \"score\": 0.72},\n    {\"clip_id\": \"C303\", \"score\": 0.96},\n    {\"clip_id\": \"C304\", \"score\": 0.84},\n    {\"clip_id\": \"C305\", \"score\": 0.68},\n]\n\nscore_limits = (0.0, 1.0)\nthreshold = 0.80\nbest_record = records[0]\nlow_score_ids = []\n\nfor record in records:\n    if record[\"score\"] > best_record[\"score\"]:\n        best_record = record\n    if record[\"score\"] < threshold:\n        low_score_ids.append(record[\"clip_id\"])\n\nprint(\"Allowed score range:\", score_limits)\nprint(\"Record count:\", len(records))\nprint(\"Highest score:\", best_record[\"clip_id\"], best_record[\"score\"])\nprint(\"Below threshold:\", low_score_ids)\nprint(\"Original order:\", [record[\"clip_id\"] for record in records])",
+              "explanation": "The tuple stores a fixed pair of limits. The list of dictionaries remains the source data. The loop finds a reference to the best record and builds a separate list of identifiers below the threshold, without sorting or deleting source records. The example assumes at least one record exists."
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Which collection is the most natural choice for an ordered batch of clip identifiers that will grow as new clips arrive?",
+              "options": [
+                "A string",
+                "A list",
+                "A tuple",
+                "A dictionary"
+              ],
+              "answer": 1,
+              "why": "A list is an ordered, mutable sequence. append() can add identifiers as the batch grows."
+            },
+            {
+              "q": "What does `\"PYTHON\"[1:4]` produce?",
+              "options": [
+                "PYT",
+                "YTH",
+                "YTHO",
+                "THO"
+              ],
+              "answer": 1,
+              "why": "The slice starts at index 1 and stops before index 4, so it includes Y, T and H."
+            },
+            {
+              "q": "What happens when you execute `second = first` and first is a list?",
+              "options": [
+                "A deep copy is created",
+                "A shallow copy is created",
+                "Both names refer to the same list object",
+                "The list becomes a tuple"
+              ],
+              "answer": 2,
+              "why": "Assignment binds another name to the same object. Mutating the list through either name is visible through both."
+            },
+            {
+              "q": "Which expression creates a one-item tuple containing 42?",
+              "options": [
+                "(42)",
+                "[42]",
+                "(42,)",
+                "tuple(42)"
+              ],
+              "answer": 2,
+              "why": "The trailing comma makes it a tuple. Parentheses alone do not; (42) is the integer 42."
+            },
+            {
+              "q": "What is the main difference between a list and a tuple?",
+              "options": [
+                "Lists can contain numbers; tuples cannot",
+                "Lists are mutable; tuples are immutable",
+                "Tuples are always faster for every task",
+                "Lists use keys; tuples use values"
+              ],
+              "answer": 1,
+              "why": "Both are ordered sequences and can contain many types. A list can be changed; a tuple cannot have its elements reassigned."
+            },
+            {
+              "q": "What happens if `record[\"reviewer\"]` is evaluated when reviewer is not a key?",
+              "options": [
+                "It returns an empty string",
+                "It returns None",
+                "It raises KeyError",
+                "It adds the key automatically"
+              ],
+              "answer": 2,
+              "why": "Direct dictionary indexing raises KeyError for a missing key. Use get() when absence is expected."
+            },
+            {
+              "q": "Which expression safely returns \"unassigned\" when reviewer is missing?",
+              "options": [
+                "record[\"reviewer\"]",
+                "record.get(\"reviewer\", \"unassigned\")",
+                "record.append(\"reviewer\")",
+                "record[0]"
+              ],
+              "answer": 1,
+              "why": "get() accepts a fallback value and returns it when the key is absent."
+            },
+            {
+              "q": "In a list of dictionaries named records, what does `for record in records:` make record refer to on each iteration?",
+              "options": [
+                "The index number",
+                "The whole list",
+                "One dictionary from the list",
+                "A dictionary key"
+              ],
+              "answer": 2,
+              "why": "Each iteration assigns the next list element to record. In this structure, each element is a dictionary representing one record."
+            }
+          ],
+          "competency": "Choose between strings, lists, tuples and dictionaries based on the data's meaning; retrieve and update values correctly; explain list mutability and shared references; and process a list of dictionaries with loops and conditions."
         },
         {
           "day": 5,
