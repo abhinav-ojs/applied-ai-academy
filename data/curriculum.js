@@ -4922,7 +4922,550 @@ window.ACADEMY = {
           "title": "Data formats: JSON and CSV",
           "subtitle": "Exchange structured data with common application formats.",
           "duration": "2–3 hours",
-          "level": "Beginner"
+          "level": "Beginner",
+          "objectives": [
+            "Explain why applications use standard formats to exchange and persist structured data.",
+            "Distinguish JSON objects, arrays, strings, numbers, booleans and null from Python data types.",
+            "Read and write JSON using the standard-library json module.",
+            "Explain how JSON keys, values and nesting map to Python dictionaries and lists.",
+            "Read and write CSV records using the csv module and correctly handle headers and quoting.",
+            "Choose between JSON and CSV based on data shape, interoperability and downstream use.",
+            "Validate parsed data before relying on its structure or values.",
+            "Build a small file-based workflow that imports structured records and exports a summary in both formats."
+          ],
+          "prerequisites": [
+            "Days 4 and 7: dictionaries, lists, strings, loops, pathlib and reading/writing text files.",
+            "Day 8: exceptions, validation and handling expected file or data failures.",
+            "Basic comfort with Python functions and running a script from PowerShell."
+          ],
+          "concept": {
+            "intro": "Until now, most of the records in our examples have lived inside Python lists and dictionaries or in a simple text file with commas between fields. Real applications rarely keep all their data in one place. They exchange information with APIs, spreadsheets, databases, command-line tools and other services. Those systems need an agreed way to represent data so that one program can write it and another can interpret it. JSON and CSV are two common formats for that purpose. They solve related but different problems: JSON represents nested structured data, while CSV represents rows and columns.",
+            "sections": [
+              [
+                "Why data formats matter",
+                "A data format is an agreed textual or binary representation of information. A Python dictionary exists as an in-memory object; another program written in JavaScript, Java or Go cannot directly receive that Python object. It needs a representation both sides understand. **Serialization** converts an in-memory value into a format that can be stored or transmitted. **Deserialization** reads that representation and reconstructs a usable value. JSON and CSV are text formats, so they can be inspected with a text editor, transferred between systems and stored as files. A format is a contract: producers and consumers must agree on field names, types, missing values and structure."
+              ],
+              [
+                "JSON represents structured values",
+                "**JSON** stands for JavaScript Object Notation. Despite its name, it is language-independent and widely used by APIs and configuration files. A JSON object is a collection of key-value pairs enclosed in braces. A JSON array is an ordered sequence enclosed in square brackets. Values can be strings, numbers, booleans, null, objects or arrays. JSON strings use double quotes; object keys must also be strings. JSON does not support Python comments, tuples, sets, dates or arbitrary Python objects. A nested JSON object can represent a record with an address object or a list of tags, which is difficult to express cleanly in a flat table."
+              ],
+              [
+                "JSON values and Python values",
+                "The standard-library `json` module converts between compatible JSON values and Python values. A JSON object becomes a Python `dict`; a JSON array becomes a `list`; a JSON string becomes `str`; a JSON number becomes `int` or `float`; `true` and `false` become `True` and `False`; and `null` becomes `None`. The conversion is not a byte-for-byte copy of Python syntax. For example, Python dictionaries use `True`, while JSON uses `true`. Python's `None` is written as JSON `null`. These differences matter when you inspect files manually or build a parser."
+              ],
+              [
+                "Serialize and deserialize JSON",
+                "Use `json.dumps(value)` to create a JSON string and `json.loads(text)` to parse a JSON string. For files, use `json.dump(value, file)` and `json.load(file)`. The file functions work with an already-open text file; they do not create paths or directories for you. Use `encoding=\"utf-8\"` when opening text files. For readable output, `indent=2` adds indentation and `ensure_ascii=False` keeps non-ASCII characters readable. `sort_keys=True` can make output more stable for review, though it is not required by JSON. Use `dump` and `load` when the source or destination is a file; use `dumps` and `loads` when the value is already a string."
+              ],
+              [
+                "JSON syntax errors and structural validation",
+                "Valid JSON syntax does not guarantee valid application data. `json.loads()` can raise `json.JSONDecodeError` when the text is malformed, such as a missing comma, an unquoted key or a trailing comma. After parsing, the result may still be the wrong shape: a list when your code expects an object, a missing field, or a string where a number is required. Parsing checks syntax; validation checks your application's contract. Check types and required keys before accessing nested values. Avoid assuming that a successful parse means the data is trustworthy or complete."
+              ],
+              [
+                "CSV represents rows and columns",
+                "**CSV** means comma-separated values. It is a simple tabular format in which each record is represented by a row and fields are separated by a delimiter, commonly a comma. The first row often contains column names, called a header. CSV is a good fit for flat records with a consistent set of fields, such as identifier, status and score. It is less suitable for nested structures like a list of tags or an object containing address details. CSV cells are text when read; a value such as `0.91` must be converted to a float if calculations require a number. Do not assume that CSV automatically preserves Python types."
+              ],
+              [
+                "Why use the csv module instead of split",
+                "Do not parse CSV by calling `line.split(\",\")`. A field can contain a comma inside quotes, a quote can be escaped, and a field can span multiple lines. The `csv` module handles these rules. `csv.reader()` returns rows as lists of strings. `csv.DictReader()` uses the header to return each row as a dictionary, which makes field access more descriptive. When opening CSV files, use `newline=\"\"` so the module can manage newline handling consistently. Specify `encoding=\"utf-8\"` to make the text encoding explicit."
+              ],
+              [
+                "Write CSV with a writer or DictWriter",
+                "Use `csv.writer()` to write rows as sequences, or `csv.DictWriter()` when each record is a dictionary. With `DictWriter`, declare `fieldnames` to define the output column order, then call `writeheader()` and `writerow()` or `writerows()`. The writer handles quoting when a value contains a comma, quote or newline. This is safer than joining strings with commas yourself. CSV output is still a table: if each record contains a nested list or dictionary, decide on a separate representation or use JSON instead of silently flattening it."
+              ],
+              [
+                "Choose JSON or CSV based on the data",
+                "Choose JSON when the structure is nested, when field values have meaningful types, or when exchanging data with a web API. Choose CSV when records are flat and tabular, when people need to inspect or open the data in spreadsheet software, or when a downstream analysis tool expects rows and columns. Neither format is universally better. JSON can be more verbose and may need schema validation; CSV is compact and convenient but does not natively preserve types or nested relationships. The shape and consumers of the data should determine the format."
+              ],
+              [
+                "Treat external data as untrusted input",
+                "Files can be malformed, unexpectedly large, encoded differently or contain fields your application did not expect. Validate required columns, missing values, data types and allowed ranges before using records. Catch `JSONDecodeError` for malformed JSON and appropriate file exceptions at the application boundary. CSV parsing can also raise errors, and values can fail during conversion. Do not replace invalid scores with zero or silently discard malformed rows unless that behaviour is an explicit, documented policy. Preserve row or record context so a user can locate the problem."
+              ],
+              [
+                "A reliable import-transform-export workflow",
+                "A common engineering pattern is to load external data, validate its structure, transform it into a consistent internal representation, calculate or enrich the records, then export the result in a format suited to the next consumer. Keep these responsibilities separate. The loader handles format-specific parsing; validation checks the contract; transformation operates on ordinary Python data; and export code serializes the result. This separation makes it possible to change the input format without rewriting business calculations. It also gives each stage a clear place to report errors."
+              ]
+            ],
+            "teaching": [
+              {
+                "type": "callout",
+                "label": "DAY 9 OUTCOME",
+                "text": "Read and write JSON and CSV deliberately, validate the data you receive, and choose a format that matches the structure and consumer."
+              },
+              {
+                "type": "heading",
+                "text": "The same record in Python, JSON and CSV"
+              },
+              {
+                "type": "code",
+                "filename": "one_record.json",
+                "language": "json",
+                "caption": "A JSON object can contain typed and nested values",
+                "code": "{\n  \"record_id\": \"R101\",\n  \"status\": \"ready\",\n  \"score\": 0.94,\n  \"tags\": [\"reviewed\", \"priority\"],\n  \"metadata\": {\n    \"source\": \"batch_import\",\n    \"verified\": true\n  }\n}",
+                "explain": "The record contains strings, a number, an array, a nested object and a Boolean. This structure maps naturally to a Python dictionary containing a list and another dictionary."
+              },
+              {
+                "type": "code",
+                "filename": "equivalent_python.py",
+                "language": "python",
+                "caption": "The Python in-memory representation",
+                "code": "record = {\n    \"record_id\": \"R101\",\n    \"status\": \"ready\",\n    \"score\": 0.94,\n    \"tags\": [\"reviewed\", \"priority\"],\n    \"metadata\": {\n        \"source\": \"batch_import\",\n        \"verified\": True,\n    },\n}",
+                "explain": "JSON true becomes Python True. The data is represented by ordinary Python dictionaries, lists, strings, numbers and booleans after parsing."
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "JSON value",
+                  "Python value",
+                  "Example"
+                ],
+                "rows": [
+                  [
+                    "object",
+                    "dict",
+                    "{\"status\": \"ready\"}"
+                  ],
+                  [
+                    "array",
+                    "list",
+                    "[\"a\", \"b\"]"
+                  ],
+                  [
+                    "string",
+                    "str",
+                    "\"ready\""
+                  ],
+                  [
+                    "number",
+                    "int or float",
+                    "12 or 0.94"
+                  ],
+                  [
+                    "true / false",
+                    "bool",
+                    "True / False"
+                  ],
+                  [
+                    "null",
+                    "None",
+                    "None"
+                  ]
+                ]
+              },
+              {
+                "type": "heading",
+                "text": "JSON file operations"
+              },
+              {
+                "type": "code",
+                "filename": "json_round_trip.py",
+                "language": "python",
+                "caption": "Write a Python value to JSON and read it back",
+                "code": "import json\nfrom pathlib import Path\n\npath = Path(\"record.json\")\nrecord = {\"record_id\": \"R101\", \"score\": 0.94, \"active\": True}\n\nwith path.open(\"w\", encoding=\"utf-8\") as file:\n    json.dump(record, file, indent=2)\n\nwith path.open(\"r\", encoding=\"utf-8\") as file:\n    loaded = json.load(file)\n\nprint(loaded[\"record_id\"])\nprint(type(loaded[\"score\"]).__name__)\nprint(loaded[\"active\"])",
+                "explain": "dump() serializes a Python value directly into an open file. load() parses the file and returns Python values. The file is closed reliably by each with block."
+              },
+              {
+                "type": "code",
+                "filename": "json_error.py",
+                "language": "python",
+                "caption": "Malformed JSON is a parsing failure",
+                "code": "import json\n\ntext = '{\"record_id\": \"R101\", \"score\": 0.94,}'\n\ntry:\n    record = json.loads(text)\nexcept json.JSONDecodeError as error:\n    print(f\"Invalid JSON at line {error.lineno}, column {error.colno}\")",
+                "explain": "The trailing comma is not valid JSON. JSONDecodeError includes location information that helps identify the syntax problem."
+              },
+              {
+                "type": "heading",
+                "text": "CSV needs a real parser"
+              },
+              {
+                "type": "code",
+                "filename": "records.csv",
+                "language": "csv",
+                "caption": "A header and three flat records",
+                "code": "record_id,status,score,note\nR101,ready,0.94,Reviewed\nR102,review,0.78,\"Needs second, independent check\"\nR103,ready,0.91,Reviewed",
+                "explain": "The second row contains a comma inside a quoted field. A simple split(',') would incorrectly treat that comma as a new column."
+              },
+              {
+                "type": "code",
+                "filename": "read_csv.py",
+                "language": "python",
+                "caption": "Use DictReader for named fields",
+                "code": "import csv\nfrom pathlib import Path\n\npath = Path(\"records.csv\")\n\nwith path.open(\"r\", encoding=\"utf-8\", newline=\"\") as file:\n    reader = csv.DictReader(file)\n    for row in reader:\n        score = float(row[\"score\"])\n        print(row[\"record_id\"], row[\"status\"], score)",
+                "explain": "DictReader uses the header row as dictionary keys. Values initially arrive as strings, so score is converted explicitly before numeric use."
+              },
+              {
+                "type": "code",
+                "filename": "write_csv.py",
+                "language": "python",
+                "caption": "Write dictionaries with a declared column order",
+                "code": "import csv\nfrom pathlib import Path\n\nrows = [\n    {\"record_id\": \"R101\", \"status\": \"ready\", \"score\": 0.94},\n    {\"record_id\": \"R102\", \"status\": \"review\", \"score\": 0.78},\n]\n\npath = Path(\"summary.csv\")\nwith path.open(\"w\", encoding=\"utf-8\", newline=\"\") as file:\n    writer = csv.DictWriter(\n        file, fieldnames=[\"record_id\", \"status\", \"score\"]\n    )\n    writer.writeheader()\n    writer.writerows(rows)",
+                "explain": "DictWriter writes the header and maps each dictionary to the declared columns. It handles CSV quoting rather than requiring manual string joining."
+              },
+              {
+                "type": "diagram",
+                "steps": [
+                  "External JSON or CSV file",
+                  "Format-specific parser: json.load() or csv.DictReader()",
+                  "Validate required keys, columns and value types",
+                  "Convert to a consistent Python data model",
+                  "Transform or calculate results",
+                  "Serialize output as JSON or CSV"
+                ]
+              },
+              {
+                "type": "note",
+                "text": "JSON parsing validates JSON syntax, not your business rules. A syntactically valid object can still be missing required keys or contain values outside the allowed range."
+              },
+              {
+                "type": "note",
+                "text": "CSV files are text tables, not typed databases. Convert values deliberately and define how blank cells, invalid numbers and missing columns should be handled."
+              }
+            ],
+            "checkpoints": [
+              {
+                "prompt": "Why can another language consume JSON but not directly consume a Python dictionary object?",
+                "answer": "JSON is a shared text representation with defined syntax and value types. A Python dictionary is a runtime object specific to Python; it must be serialized into a shared format before another program can interpret it."
+              },
+              {
+                "prompt": "What Python type does a JSON array become after json.load()?",
+                "answer": "A Python list. JSON objects become dictionaries."
+              },
+              {
+                "prompt": "Why should CSV be read with csv.DictReader instead of line.split(',')?",
+                "answer": "CSV supports quoted fields containing commas, quotes and newlines. DictReader applies CSV parsing rules and uses the header names as dictionary keys."
+              },
+              {
+                "prompt": "Does successfully parsing JSON prove that the data is valid for your application?",
+                "answer": "No. Parsing proves the text follows JSON syntax. The application must still validate required keys, expected types, allowed values and business rules."
+              }
+            ],
+            "takeaways": [
+              "Serialization converts in-memory data into a portable representation; deserialization reconstructs values from that representation.",
+              "JSON represents nested objects and arrays and maps naturally to Python dictionaries and lists.",
+              "Use json.dump/load for files and json.dumps/loads for strings.",
+              "JSON syntax validity and application-level data validity are separate checks.",
+              "Use the csv module because quoted CSV fields cannot be handled reliably with split(',').",
+              "CSV values are read as strings; convert and validate them explicitly.",
+              "Choose JSON for nested structured data and CSV for flat tabular records.",
+              "Separate parsing, validation, transformation and export so format changes do not spread through application logic."
+            ]
+          },
+          "application": {
+            "scenario": "A small review pipeline receives the same batch of records in two common formats. It must read either JSON or CSV, validate each record, calculate a summary, then export the normalized records as JSON and the summary as CSV. The business calculation should not care which input format was used.",
+            "setup": [
+              "Use Python 3.10 or later. The json, csv and pathlib modules are part of the standard library; no installation is required.",
+              "Create day_09_project with main.py and an input folder. Add the two sample files shown below.",
+              "Run the program from the project folder with python main.py. It creates an output folder and two export files."
+            ],
+            "steps": [
+              [
+                "Create the project structure",
+                "Create day_09_project/input. Add records.json and records.csv using the sample data blocks. Both files represent the same three records."
+              ],
+              [
+                "Implement format-specific loaders",
+                "Create load_json_records() and load_csv_records(). Each loader parses its own format and returns a list of dictionaries. Do not put score calculations in either loader."
+              ],
+              [
+                "Validate and normalize records",
+                "Use validate_records() to require record_id, status and score. Convert the score to a float and enforce the inclusive range from 0 to 1."
+              ],
+              [
+                "Build the shared summary",
+                "Pass normalized dictionaries to build_summary(). Count ready and review records and calculate the average score. The function does not know whether the source was JSON or CSV."
+              ],
+              [
+                "Export the results",
+                "Write normalized records to output/records.json and the summary rows to output/summary.csv. Use json.dump() and csv.DictWriter()."
+              ],
+              [
+                "Run and compare",
+                "Run python main.py. Then change the input selection to csv and rerun. Both input formats should produce the same summary values."
+              ]
+            ],
+            "code": "import csv\nimport json\nfrom pathlib import Path\n\nPROJECT_DIR = Path(__file__).resolve().parent\nINPUT_DIR = PROJECT_DIR / \"input\"\nOUTPUT_DIR = PROJECT_DIR / \"output\"\n\n\nclass RecordDataError(ValueError):\n    \"\"\"Raised when a parsed record violates the batch data contract.\"\"\"\n\n\ndef load_json_records(path):\n    with path.open(\"r\", encoding=\"utf-8\") as file:\n        data = json.load(file)\n    if not isinstance(data, list):\n        raise RecordDataError(\"JSON root must be an array of records\")\n    return data\n\n\ndef load_csv_records(path):\n    with path.open(\"r\", encoding=\"utf-8\", newline=\"\") as file:\n        reader = csv.DictReader(file)\n        required = {\"record_id\", \"status\", \"score\"}\n        if reader.fieldnames is None or not required.issubset(reader.fieldnames):\n            raise RecordDataError(\"CSV header must include record_id, status and score\")\n        return list(reader)\n\n\ndef validate_records(records):\n    normalized = []\n    required = {\"record_id\", \"status\", \"score\"}\n\n    for row_number, record in enumerate(records, start=1):\n        if not isinstance(record, dict) or not required.issubset(record):\n            raise RecordDataError(f\"Record {row_number}: missing required fields\")\n        record_id = record[\"record_id\"]\n        status = record[\"status\"]\n        if not isinstance(record_id, str) or not record_id.strip():\n            raise RecordDataError(f\"Record {row_number}: record_id must be non-empty text\")\n        if status not in {\"ready\", \"review\"}:\n            raise RecordDataError(f\"Record {row_number}: status must be ready or review\")\n        try:\n            score = float(record[\"score\"])\n        except (TypeError, ValueError) as error:\n            raise RecordDataError(f\"Record {row_number}: score must be numeric\") from error\n        if not 0 <= score <= 1:\n            raise RecordDataError(f\"Record {row_number}: score must be between 0 and 1\")\n        normalized.append({\n            \"record_id\": record_id.strip(),\n            \"status\": status,\n            \"score\": score,\n        })\n    return normalized\n\n\ndef build_summary(records):\n    ready_count = sum(record[\"status\"] == \"ready\" for record in records)\n    review_count = sum(record[\"status\"] == \"review\" for record in records)\n    average = sum(record[\"score\"] for record in records) / len(records) if records else None\n    return {\n        \"total_records\": len(records),\n        \"ready_records\": ready_count,\n        \"review_records\": review_count,\n        \"average_score\": average,\n    }\n\n\ndef export_results(records, summary):\n    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)\n    with (OUTPUT_DIR / \"records.json\").open(\"w\", encoding=\"utf-8\") as file:\n        json.dump(records, file, indent=2)\n\n    summary_rows = [\n        {\"metric\": \"total_records\", \"value\": summary[\"total_records\"]},\n        {\"metric\": \"ready_records\", \"value\": summary[\"ready_records\"]},\n        {\"metric\": \"review_records\", \"value\": summary[\"review_records\"]},\n        {\"metric\": \"average_score\", \"value\": (\n            f\"{summary['average_score']:.2f}\"\n            if summary[\"average_score\"] is not None else \"unavailable\"\n        )},\n    ]\n    with (OUTPUT_DIR / \"summary.csv\").open(\"w\", encoding=\"utf-8\", newline=\"\") as file:\n        writer = csv.DictWriter(file, fieldnames=[\"metric\", \"value\"])\n        writer.writeheader()\n        writer.writerows(summary_rows)\n\n\ndef main():\n    input_format = \"json\"  # Change to \"csv\" to use the other loader.\n    input_path = INPUT_DIR / f\"records.{input_format}\"\n\n    try:\n        if input_format == \"json\":\n            raw_records = load_json_records(input_path)\n        elif input_format == \"csv\":\n            raw_records = load_csv_records(input_path)\n        else:\n            raise ValueError(\"input_format must be json or csv\")\n\n        records = validate_records(raw_records)\n        summary = build_summary(records)\n        export_results(records, summary)\n    except FileNotFoundError:\n        print(f\"Input file not found: {input_path}\")\n    except json.JSONDecodeError as error:\n        print(f\"Invalid JSON at line {error.lineno}, column {error.colno}\")\n    except (RecordDataError, csv.Error) as error:\n        print(f\"Invalid input data: {error}\")\n    else:\n        print(f\"Processed {summary['total_records']} records.\")\n        print(f\"Ready: {summary['ready_records']}; review: {summary['review_records']}\")\n        print(f\"Average score: {summary['average_score']:.2f}\" if summary[\"average_score\"] is not None else \"Average score: unavailable\")\n        print(f\"Exports written to: {OUTPUT_DIR}\")\n\n\nif __name__ == \"__main__\":\n    main()",
+            "output": "Processed 3 records.\nReady: 2; review: 1\nAverage score: 0.88\nExports written to: <project>/output",
+            "explanation": "The two loaders handle format-specific parsing and return the same internal shape. validate_records() checks keys, types, allowed status values and score range, then creates normalized dictionaries. build_summary() contains no JSON or CSV code; it operates only on Python data. export_results() serializes normalized records to JSON and summary metrics to CSV. main() selects the input format and handles expected file, syntax and data-contract failures at the application boundary.",
+            "codeWalkthrough": [
+              [
+                "json.load(file)",
+                "Reads JSON from an open text file and returns Python values. The root is checked because the rest of the pipeline expects a list of record objects."
+              ],
+              [
+                "csv.DictReader(file)",
+                "Uses the first CSV row as field names and returns each following row as a dictionary of strings."
+              ],
+              [
+                "validate_records(records)",
+                "Checks the shape and domain rules, converts score to float and returns a clean internal representation. This is the boundary between external data and application logic."
+              ],
+              [
+                "raise RecordDataError(...) from error",
+                "Adds a record number and domain context while preserving the original numeric conversion error."
+              ],
+              [
+                "build_summary(records)",
+                "Calculates counts and average without knowing whether the records came from JSON or CSV. This is the key separation between format handling and business logic."
+              ],
+              [
+                "json.dump(records, file, indent=2)",
+                "Writes normalized records as readable JSON. The output is valid JSON rather than Python's repr() string."
+              ],
+              [
+                "csv.DictWriter(...)",
+                "Defines the summary's tabular schema and writes a header plus metric rows. newline=\"\" is used when opening the CSV file."
+              ],
+              [
+                "except JSONDecodeError and RecordDataError",
+                "Handles malformed JSON separately from data-contract violations. Unexpected programming errors are not swallowed."
+              ]
+            ],
+            "commands": "python main.py",
+            "troubleshooting": [
+              [
+                "JSONDecodeError appears",
+                "Open input/records.json and check double quotes, commas, braces and brackets. JSON does not allow trailing commas or Python-style True and None."
+              ],
+              [
+                "The JSON root must be an array",
+                "Wrap the record objects in square brackets. The loader expects a list of records, not a single object."
+              ],
+              [
+                "CSV header validation fails",
+                "Check exact column names: record_id, status and score. Extra columns are acceptable, but required names must be present."
+              ],
+              [
+                "A score must be numeric",
+                "CSV values are strings. Check the score cell and ensure it can be converted with float()."
+              ],
+              [
+                "A score is outside the allowed range",
+                "The lab contract accepts scores from 0 through 1 inclusive. Correct the source value instead of clipping it."
+              ],
+              [
+                "The output directory is missing",
+                "export_results() creates output with parents=True before writing files."
+              ],
+              [
+                "The JSON and CSV results differ",
+                "Confirm both input files contain the same records and that the input_format variable selects the intended file."
+              ]
+            ],
+            "experiments": [
+              "Change input_format from json to csv and compare the summary values.",
+              "Add a CSV note field containing a comma inside quotes. Confirm DictReader reads it as one field even though the loader does not use that optional column.",
+              "Remove a required JSON key and observe the validation error.",
+              "Set a score to 1.2 and then to unknown in each format. Compare the resulting messages.",
+              "Make the input file an empty list or header-only CSV. Confirm the summary reports zero records and an unavailable average."
+            ],
+            "fileName": "main.py",
+            "projectFolder": "day_09_project",
+            "projectTree": [
+              "day_09_project/",
+              "├── main.py",
+              "├── input/",
+              "│   ├── records.json",
+              "│   └── records.csv",
+              "└── output/",
+              "    ├── records.json  (created by the program)",
+              "    └── summary.csv   (created by the program)"
+            ],
+            "labTitle": "Import and export a batch in JSON and CSV",
+            "resultDescription": "A format-independent processing pipeline that loads JSON or CSV, validates and normalizes records, calculates a summary, and exports JSON plus CSV.",
+            "runCommand": "python main.py"
+          },
+          "exercises": [
+            {
+              "level": "01 · FOUNDATION",
+              "title": "Round-trip a JSON configuration",
+              "problem": "Create a Python dictionary containing an application name, a retry count and an enabled flag. Save it to settings.json and read it back.",
+              "objective": "Use json.dump() and json.load() with UTF-8 file handling.",
+              "requirements": [
+                "Import json and Path.",
+                "Write the dictionary using json.dump(..., indent=2).",
+                "Read the file using json.load().",
+                "Print the name, retry count and enabled flag from the loaded dictionary."
+              ],
+              "expected": "The saved file contains valid, readable JSON. The loaded values have Python types str, int and bool.",
+              "evaluation": [
+                "The standard json module is used.",
+                "The file is opened with encoding=\"utf-8\" and a context manager.",
+                "The program reads the parsed dictionary rather than manually parsing text."
+              ],
+              "hint": "Use one with block in write mode and another in read mode. dump writes a Python value; load reconstructs it.",
+              "solution": "import json\nfrom pathlib import Path\n\npath = Path(\"settings.json\")\nsettings = {\"app_name\": \"Review Desk\", \"retries\": 3, \"enabled\": True}\n\nwith path.open(\"w\", encoding=\"utf-8\") as file:\n    json.dump(settings, file, indent=2)\n\nwith path.open(\"r\", encoding=\"utf-8\") as file:\n    loaded = json.load(file)\n\nprint(loaded[\"app_name\"])\nprint(type(loaded[\"retries\"]).__name__)\nprint(loaded[\"enabled\"])",
+              "explanation": "JSON serialization writes a portable representation. Parsing it returns a Python dictionary, preserving compatible scalar types."
+            },
+            {
+              "level": "02 · APPLICATION",
+              "title": "Read a CSV file with headers",
+              "problem": "Read a CSV containing record_id,status,score and print the identifier and numeric score for every row. A quoted note field may contain commas.",
+              "objective": "Use DictReader and convert text fields deliberately.",
+              "requirements": [
+                "Open with encoding=\"utf-8\" and newline=\"\".",
+                "Use csv.DictReader().",
+                "Convert score to float.",
+                "Print each identifier and score."
+              ],
+              "expected": "Every row is read with its header names, and a comma inside a quoted optional field does not shift the columns.",
+              "evaluation": [
+                "The csv module is used instead of split(',').",
+                "The score is converted before numeric use.",
+                "The file is closed with a context manager."
+              ],
+              "hint": "Create the reader from the open file and loop over its dictionary rows. Access row[\"score\"] and convert it with float().",
+              "solution": "import csv\nfrom pathlib import Path\n\npath = Path(\"records.csv\")\nwith path.open(\"r\", encoding=\"utf-8\", newline=\"\") as file:\n    for row in csv.DictReader(file):\n        print(row[\"record_id\"], float(row[\"score\"]))",
+              "explanation": "DictReader handles quoted CSV fields and exposes each row by column name. Conversion is explicit because CSV cells are read as strings."
+            },
+            {
+              "level": "03 · PROBLEM-SOLVING",
+              "title": "Validate an imported JSON structure",
+              "problem": "A JSON file is expected to contain an array of records. Each record must have an identifier and a score between 0 and 1. Reject a non-array root, missing keys and invalid scores with a useful error.",
+              "objective": "Separate JSON syntax parsing from application-level validation.",
+              "requirements": [
+                "Catch json.JSONDecodeError for malformed JSON.",
+                "Check that the root value is a list.",
+                "Check each record is a dictionary with record_id and score.",
+                "Convert score to float and validate its range.",
+                "Include the record position in validation errors."
+              ],
+              "expected": "Malformed JSON and structurally invalid but syntactically valid JSON produce distinguishable errors. Valid records are returned in normalized form.",
+              "evaluation": [
+                "Syntax and schema errors are not conflated.",
+                "The root type is checked before iteration.",
+                "Every record is validated before being used."
+              ],
+              "hint": "First call json.load(). Then check isinstance(data, list). Within the loop, validate each dictionary and convert its score in a narrow try/except.",
+              "solution": "import json\nfrom pathlib import Path\n\n\ndef load_valid_records(path):\n    with Path(path).open(\"r\", encoding=\"utf-8\") as file:\n        data = json.load(file)\n    if not isinstance(data, list):\n        raise ValueError(\"root must be a list\")\n    result = []\n    for position, row in enumerate(data, start=1):\n        if not isinstance(row, dict) or not {\"record_id\", \"score\"}.issubset(row):\n            raise ValueError(f\"Record {position}: missing required fields\")\n        try:\n            score = float(row[\"score\"])\n        except (TypeError, ValueError) as error:\n            raise ValueError(f\"Record {position}: score must be numeric\") from error\n        if not 0 <= score <= 1:\n            raise ValueError(f\"Record {position}: score out of range\")\n        result.append({\"record_id\": str(row[\"record_id\"]), \"score\": score})\n    return result",
+              "explanation": "JSON parsing validates syntax only. The function separately checks the root, each record's shape and the score contract, preserving context when conversion fails."
+            },
+            {
+              "level": "04 · ENGINEERING CHALLENGE",
+              "title": "Build a format adapter for a shared processor",
+              "problem": "Design a small application that accepts either JSON or CSV records, normalizes both into the same Python dictionary structure, calculates a summary and exports a JSON archive plus CSV metrics.",
+              "objective": "Design format adapters around a stable internal data contract.",
+              "requirements": [
+                "Implement separate JSON and CSV loaders.",
+                "Validate required fields and score range in a shared function.",
+                "Keep summary calculations independent of input format.",
+                "Export normalized records as JSON and summary metrics as CSV.",
+                "Handle malformed JSON and expected file/data failures clearly.",
+                "Do not use manual comma splitting."
+              ],
+              "expected": "Changing the selected input format does not change the summary calculation or export schema. Invalid input does not produce a success message.",
+              "evaluation": [
+                "Each loader returns the same internal record shape.",
+                "Validation is shared rather than duplicated.",
+                "Business calculations do not depend on JSON or CSV APIs.",
+                "Writers use standard-library serialization.",
+                "Expected failures are handled narrowly."
+              ],
+              "hint": "Start by defining the normalized record shape. Then write one loader per format, one validator, one summary function and one exporter. Keep main() responsible for choosing the loader and reporting expected failures.",
+              "solution": "import csv\nimport json\nfrom pathlib import Path\n\n\ndef load_json(path):\n    with Path(path).open(encoding=\"utf-8\") as file:\n        data = json.load(file)\n    if not isinstance(data, list):\n        raise ValueError(\"JSON root must be an array\")\n    return data\n\n\ndef load_csv(path):\n    with Path(path).open(encoding=\"utf-8\", newline=\"\") as file:\n        reader = csv.DictReader(file)\n        if not {\"record_id\", \"score\"}.issubset(reader.fieldnames or []):\n            raise ValueError(\"CSV requires record_id and score columns\")\n        return list(reader)\n\n\ndef normalize(rows):\n    normalized = []\n    for number, row in enumerate(rows, start=1):\n        if not isinstance(row, dict) or not {\"record_id\", \"score\"}.issubset(row):\n            raise ValueError(f\"Record {number}: required fields are missing\")\n        try:\n            score = float(row[\"score\"])\n        except (TypeError, ValueError) as error:\n            raise ValueError(f\"Record {number}: invalid score\") from error\n        if not 0 <= score <= 1:\n            raise ValueError(f\"Record {number}: score out of range\")\n        normalized.append({\"record_id\": str(row[\"record_id\"]), \"score\": score})\n    return normalized\n\n\ndef main():\n    source = Path(\"records.json\")\n    try:\n        rows = load_json(source)\n        records = normalize(rows)\n    except (FileNotFoundError, json.JSONDecodeError, ValueError) as error:\n        print(f\"Cannot process input: {error}\")\n        return\n\n    average = sum(row[\"score\"] for row in records) / len(records) if records else None\n    result = {\"total\": len(records), \"average\": average}\n    Path(\"summary.json\").write_text(json.dumps(result, indent=2), encoding=\"utf-8\")\n    print(result)\n\n\nif __name__ == \"__main__\":\n    main()",
+              "explanation": "The JSON and CSV loaders are adapters: they translate external representations into Python data. The normalizer defines a shared contract, so calculations and exports do not need to know the source format. A complete implementation should add the CSV selection and CSV summary writer using the same pattern."
+            }
+          ],
+          "quiz": [
+            {
+              "q": "What is serialization?",
+              "options": [
+                "Sorting a Python list",
+                "Converting an in-memory value into a representation that can be stored or transmitted",
+                "Checking whether a file exists",
+                "Encrypting a password"
+              ],
+              "answer": 1,
+              "why": "Serialization converts data into a defined representation such as JSON. It does not necessarily sort or encrypt the data."
+            },
+            {
+              "q": "What Python type does a JSON object normally become after json.load()?",
+              "options": [
+                "tuple",
+                "set",
+                "dict",
+                "bytes"
+              ],
+              "answer": 2,
+              "why": "JSON objects are key-value collections and map to Python dictionaries. JSON arrays map to lists."
+            },
+            {
+              "q": "Which JSON value represents Python None?",
+              "options": [
+                "None",
+                "null",
+                "nil",
+                "false"
+              ],
+              "answer": 1,
+              "why": "JSON uses null. Python's JSON parser converts it to None."
+            },
+            {
+              "q": "When should json.loads() be used instead of json.load()?",
+              "options": [
+                "When parsing JSON text already held in a string",
+                "When writing directly to a file",
+                "When reading CSV rows",
+                "When validating a dictionary"
+              ],
+              "answer": 0,
+              "why": "loads() parses a string. load() reads JSON from an open file-like object."
+            },
+            {
+              "q": "Why is a successful JSON parse not enough to trust an input record?",
+              "options": [
+                "JSON cannot contain strings",
+                "Parsing checks syntax but not the application's required keys, types or business rules",
+                "json.load() always changes numbers to strings",
+                "JSON files cannot represent arrays"
+              ],
+              "answer": 1,
+              "why": "A syntactically valid object may still be missing required fields or contain values outside the application's contract. Validate after parsing."
+            },
+            {
+              "q": "Why is line.split(',') an unreliable CSV parser?",
+              "options": [
+                "It cannot read any text",
+                "It changes every number to an integer",
+                "Quoted fields can contain commas, quotes or newlines",
+                "It requires a database"
+              ],
+              "answer": 2,
+              "why": "CSV has quoting and escaping rules. The csv module handles those rules; splitting on commas does not."
+            },
+            {
+              "q": "What does csv.DictReader use as dictionary keys by default?",
+              "options": [
+                "The first row's field names",
+                "The row numbers",
+                "The file name",
+                "The Python variable names"
+              ],
+              "answer": 0,
+              "why": "DictReader treats the first row as the header and uses its field names as keys for subsequent rows."
+            },
+            {
+              "q": "Why is newline=\"\" recommended when opening a CSV file for csv module operations?",
+              "options": [
+                "It disables UTF-8",
+                "It lets the csv module handle newline translation consistently",
+                "It removes blank cells",
+                "It converts all rows to dictionaries"
+              ],
+              "answer": 1,
+              "why": "The csv module performs its own newline handling. Opening with newline=\"\" avoids platform-specific newline translation problems."
+            },
+            {
+              "q": "A dataset contains nested metadata and lists of tags. Which format is generally the more natural fit?",
+              "options": [
+                "CSV, because it requires every value to be flat",
+                "JSON, because objects and arrays can be nested",
+                "Plain text with manual comma splitting",
+                "A Python repr() string"
+              ],
+              "answer": 1,
+              "why": "JSON directly represents nested objects and arrays. CSV is designed around flat rows and columns."
+            }
+          ],
+          "competency": "Build a format-aware import/export workflow that parses JSON and CSV, validates external records into a shared Python data model, performs format-independent processing and exports reliable results."
         },
         {
           "day": 10,
