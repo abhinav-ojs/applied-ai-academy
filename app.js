@@ -128,7 +128,7 @@
       const label=status==='published'?'PUBLISHED':status==='in-development'?'IN DEVELOPMENT':'PLANNED';
       const done=(x.lessons||[]).filter(l=>state.completed.includes(l.day)).length;
       const availableInPhase=(x.lessons||[]).filter(l=>lessonAvailability(l)==='published').length;
-      return '<a class="phase-card" href="'+(availableInPhase?'#lesson/day-'+x.lessons.find(l=>lessonAvailability(l)==='published').day:'#curriculum')+'"><div class="phase-card-top"><span class="phase-number">PHASE 0'+x.id+' / DAYS '+x.days+'</span><span class="phase-symbol">'+x.icon+'</span></div><h3>'+esc(x.name)+'</h3><p>'+esc(x.focus)+'</p><div class="phase-card-bottom"><small>'+label+(x.lessons.length?' · '+done+'/'+x.lessons.length+' MAPPED':'')+'</small><span>'+(availableInPhase?'Start phase':status==='in-development'?'View progress':'View plan')+' ↗</span></div></a>';
+      return '<a class="phase-card '+(x.id===p.id?'current-phase':'')+'" href="'+(availableInPhase?'#lesson/day-'+x.lessons.find(l=>lessonAvailability(l)==='published').day:'#curriculum')+'"><div class="phase-card-top"><span class="phase-number">PHASE 0'+x.id+' / DAYS '+x.days+'</span><span class="phase-symbol">'+x.icon+'</span></div><h3>'+esc(x.name)+'</h3><p>'+esc(x.focus)+'</p><div class="phase-card-bottom"><small>'+label+(x.lessons.length?' · '+done+'/'+x.lessons.length+' MAPPED':'')+'</small><span>'+(availableInPhase?'Start phase':status==='in-development'?'View progress':'View plan')+' ↗</span></div></a>';
     }).join('');
   }
   function renderCurriculum() {
