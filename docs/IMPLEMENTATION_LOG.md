@@ -113,3 +113,11 @@ The earlier Pages permission failure recorded in the initial implementation log 
 - Preserved native details/summary phase disclosure, automatic opening of the current phase, all lesson links, curriculum data, lesson content and progress storage key `aaea-progress-v1`.
 - Updated application and stylesheet cache tokens. No curriculum or lesson data was modified.
 - Validation: source-level review only. Browser rendering, viewport, keyboard and assistive-technology testing remain outstanding; deployment must be confirmed from the corresponding GitHub Actions run.
+
+
+## 2026-12-30 — Overview phase emphasis and lesson navigation repair
+- Removed the positional styling that highlighted both the first and fourth roadmap cards. The Overview now marks only the phase containing the next available lesson as current; other phases retain the neutral card treatment.
+- Corrected collection selector usage in the navigation and Learning Studio code. Multi-element loops now use the all-elements selector rather than the single-element selector. The previous mismatch threw during initial sidebar rendering, before global route listeners could be registered, preventing lesson links from opening.
+- Corrected the same selector mismatch for lesson section navigation, phase disclosure updates, progress rendering and other multi-element control collections.
+- Kept lesson availability rules, all lesson content, phase boundaries and local progress data unchanged.
+- Validation status: source-level corrections committed; quality workflow and Pages deployment must complete. Browser-based click-through and rendered visual verification remain outstanding.
