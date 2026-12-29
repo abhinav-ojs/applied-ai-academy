@@ -66,3 +66,10 @@ The earlier Pages permission failure recorded in the initial implementation log 
 - Kept lesson reading measure constrained independently from the wide application shell.
 - Preserved `app.js`, `data/curriculum.js`, lesson content, route behavior and local progress key `aaea-progress-v1`; no lesson or application logic files were modified.
 - Automated browser viewport, 200% zoom, keyboard, screen-reader and visual rendering checks have not been run in this environment. These remain required before describing the redesign as visually verified.
+
+## Phase 1 lesson publication — Day 7
+- Authored and published Day 7, “Working with files and paths”, with first-principles coverage of paths, pathlib, relative and script-anchored paths, UTF-8 text, read/write/append modes, context managers, file-size considerations and filesystem errors.
+- Added a guided file-based batch report lab, sample input, 4 progressive exercises, 8 quiz questions, checkpoints, troubleshooting and independent experiments.
+- Kept the lesson aligned with the Day 5 function decomposition and Day 6 module organisation progression. The guided lab is a single-file application so the file-handling concepts remain the instructional focus; the data and generated report are separate files.
+- Executed the guided application in a temporary local directory using the sample input. It completed successfully and produced the documented four-record summary (2 review items; average 0.84).
+- Source was committed to `main`. GitHub Actions quality and Pages deployment for the final Day 7 curriculum commit must be checked separately; browser-rendered visual verification remains outstanding.
