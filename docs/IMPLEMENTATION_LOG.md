@@ -243,3 +243,10 @@ The earlier Pages permission failure recorded in the initial implementation log 
 - Gave the sticky section navigation its own surface and separators; the active section now uses the primary accent fill with contrasting text, while inactive sections remain clearly outlined.
 - Preserved lesson content, navigation state and progress storage. Updated stylesheet/script cache token to `mobile-drawer-contrast-20261230-2`.
 - Validation: source review only. Mobile browser touch scrolling, screenshot rendering, theme checks and deployment verification remain pending.
+
+
+## 2026-12-30 — Hide compact lesson navigation on desktop
+- Corrected the compact four-section navigation visibility: it is now hidden by default at all viewport sizes and only displayed by the mobile sticky-state rule below 760px.
+- Desktop continues to use the full lesson sidebar/section navigation in its intended layout; mobile sticky navigation remains available after the lesson introduction scrolls away.
+- Updated asset cache token to `desktop-hide-mobile-tabs-20261230-1`.
+- Validation: source-level responsive-rule inspection only; no browser visual test performed.
