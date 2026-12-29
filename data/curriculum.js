@@ -816,8 +816,8 @@ window.ACADEMY = {
             ],
             "checkpoints": [
               {
-                "prompt": "What is the difference between = and == in Python?",
-                "answer": "= assigns a value to a name. == compares two values and produces a boolean result."
+                "prompt": "What is the difference between `=` and `==` in Python?",
+                "answer": "`=` assigns a value to a name. `==` compares two values and produces a boolean result."
               },
               {
                 "prompt": "Why does input() followed by raw_count + 10 often fail when raw_count contains digits?",
@@ -1074,7 +1074,7 @@ window.ACADEMY = {
               "why": "A numeric literal containing a decimal point is a float, even when its fractional part is zero."
             },
             {
-              "q": "What is the difference between = and ==?",
+              "q": "What is the difference between `=` and `==`?",
               "options": [
                 "They both assign values",
                 "One assigns; the other compares",
@@ -1082,7 +1082,7 @@ window.ACADEMY = {
                 "There is no difference"
               ],
               "answer": 1,
-              "why": "= is the assignment operator. == compares two values and produces a boolean."
+              "why": "`=` is the assignment operator. `==` compares two values and produces a boolean."
             },
             {
               "q": "What does 17 % 5 evaluate to?",
@@ -1220,7 +1220,7 @@ window.ACADEMY = {
                     "8 is greater than 5."
                   ],
                   [
-                    "4 == 4",
+                    "`4 == 4`",
                     "True",
                     "The values are equal."
                   ],
@@ -2246,7 +2246,7 @@ window.ACADEMY = {
                 "Adds the current score to the running total. The total starts at 0.0 so the calculation uses a float."
               ],
               [
-                "if record[\"status\"] == \"ready\":",
+                "`if record[\"status\"] == \"ready\":`",
                 "Reads a named field and uses a condition to choose the correct processing path."
               ],
               [
@@ -4672,7 +4672,7 @@ window.ACADEMY = {
                 "Prints success only when loading, report generation and writing all complete without a handled exception."
               ],
               [
-                "if __name__ == \"__main__\":",
+                "`if __name__ == \"__main__\":`",
                 "Keeps the workflow from running when this module is imported."
               ]
             ],
