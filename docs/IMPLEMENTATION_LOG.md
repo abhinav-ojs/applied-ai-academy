@@ -73,3 +73,14 @@ The earlier Pages permission failure recorded in the initial implementation log 
 - Kept the lesson aligned with the Day 5 function decomposition and Day 6 module organisation progression. The guided lab is a single-file application so the file-handling concepts remain the instructional focus; the data and generated report are separate files.
 - Executed the guided application in a temporary local directory using the sample input. It completed successfully and produced the documented four-record summary (2 review items; average 0.84).
 - Source was committed to `main`. GitHub Actions quality and Pages deployment for the final Day 7 curriculum commit must be checked separately; browser-rendered visual verification remains outstanding.
+
+
+## 2026-12-29 — Day 7 emphasis correction and Day 8 publication
+
+- Added three selective yellow focus highlights to Day 7 for destructive write mode, context-manager cleanup, and the time gap between checking a path and opening it. Existing explanatory content was preserved.
+- Clarified the shared Python code-token styling so string literals cannot inherit a background highlight; string tokens retain the established warm text colour. This addresses the confusing visual treatment of `"__main__"` in Day 6.
+- Authored and published Day 8, **Exceptions and defensive programming**, with a full Concept → Application → Exercises → Quiz progression, nine objectives, ten concept sections, guided file-processing lab, four progressive exercises and nine quiz questions.
+- The Day 8 lab uses a custom `RecordFormatError`, specific exception handlers, exception chaining, an explicit success path and visible unexpected defects. Its project tree and single-file implementation are aligned.
+- Updated the asset cache token to `day8-exceptions-20261229-1`.
+- Commit sequence: curriculum `55d8aac983c81e326723ae45a6d85fa120ad4804`; code-token CSS and cache-bust commits recorded separately in Git history.
+- Validation status: source/schema review and content alignment completed. Automated execution of all Day 8 examples, browser-rendered visual review, and Pages deployment status still require confirmation; no claim of those checks is made here.
