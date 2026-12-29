@@ -4002,6 +4002,14 @@ window.ACADEMY = {
               },
               {
                 "type": "code",
+                "filename": "data/records.txt",
+                "language": "text",
+                "caption": "Sample input file for the guided application",
+                "code": "C101,ready,0.94\nC102,review,0.78\nC103,ready,0.91\nC104,review,0.72",
+                "explain": "Each line contains an identifier, a status and a numeric score separated by commas. This controlled format is intentionally simple; the later CSV lesson will introduce a parser that handles quoted fields correctly."
+              },
+              {
+                "type": "code",
                 "filename": "read_text.py",
                 "language": "python",
                 "caption": "Read a small UTF-8 text file",
@@ -4064,15 +4072,15 @@ window.ACADEMY = {
             "scenario": "Extend the batch-analysis workflow from Days 5 and 6 so it reads simple text records from a project data file and writes a human-readable summary report. Each input line contains a clip identifier, a status and a numeric score separated by commas. The purpose is to practise file and path handling; this deliberately simple format is not a replacement for a real CSV parser, which is covered later.",
             "setup": [
               "Open the Academy practice workspace in VS Code.",
-              "Create a folder named day_07_project.",
-              "Inside it, create main.py, file_store.py and a data folder.",
-              "Create data/records.txt using the exact sample content shown below.",
+              "Create a folder named day_07_project and open it as the project folder.",
+              "Inside it, create main.py and a data folder.",
+              "Create data/records.txt with the exact four lines shown in the sample input block.",
               "Use Python 3.11 or later and the standard library only; no third-party package is required."
             ],
             "steps": [
               [
                 "Create the project structure",
-                "Create the files and folders exactly as shown. Keep main.py and file_store.py beside one another, with records.txt inside data."
+                "Create main.py and the data folder. The output folder does not need to exist yet; the program will create it."
               ],
               [
                 "Add the input data",
@@ -4080,10 +4088,10 @@ window.ACADEMY = {
               ],
               [
                 "Build stable project paths",
-                "In file_store.py, derive the project directory from Path(__file__).resolve().parent. Build the input and output paths by joining that directory with data/records.txt and output/summary.txt."
+                "At the top of main.py, derive the project directory from Path(__file__).resolve().parent. Build the input and output paths by joining that directory with data/records.txt and output/summary.txt."
               ],
               [
-                "Read the input file",
+                "Read and validate the input file",
                 "Implement load_records(path). Use a context manager with UTF-8 encoding to read lines. Ignore blank lines, split each remaining line on commas, validate the number of fields and convert the score to float."
               ],
               [
@@ -4095,8 +4103,8 @@ window.ACADEMY = {
                 "Implement write_report(path, report_text). Create the parent directory with mkdir(parents=True, exist_ok=True), then write the text with UTF-8 encoding. The report is intentionally replaced each time the script runs."
               ],
               [
-                "Coordinate the workflow",
-                "In main.py, import the functions from file_store.py, call them in order and print a short confirmation. Protect the call with the main guard."
+                "Coordinate and protect the workflow",
+                "Implement main() to call the functions in order and handle expected input failures. Protect the call with the main guard."
               ],
               [
                 "Run and inspect",
@@ -4104,7 +4112,7 @@ window.ACADEMY = {
               ],
               [
                 "Test a failure case",
-                "Temporarily rename records.txt and run the script again. Observe the FileNotFoundError, restore the filename and then add a focused error message at the application boundary."
+                "Temporarily rename records.txt and run the script again. Observe the FileNotFoundError, restore the filename and then inspect the focused error message."
               ]
             ],
             "code": "from pathlib import Path\n\n\nPROJECT_DIR = Path(__file__).resolve().parent\nINPUT_PATH = PROJECT_DIR / \"data\" / \"records.txt\"\nOUTPUT_PATH = PROJECT_DIR / \"output\" / \"summary.txt\"\n\n\ndef load_records(path):\n    records = []\n\n    with path.open(\"r\", encoding=\"utf-8\") as file:\n        for line_number, raw_line in enumerate(file, start=1):\n            line = raw_line.strip()\n            if not line:\n                continue\n\n            fields = [field.strip() for field in line.split(\",\")]\n            if len(fields) != 3:\n                raise ValueError(\n                    f\"Line {line_number}: expected 3 fields, got {len(fields)}\"\n                )\n\n            clip_id, status, score_text = fields\n            try:\n                score = float(score_text)\n            except ValueError as error:\n                raise ValueError(\n                    f\"Line {line_number}: score must be numeric\"\n                ) from error\n\n            records.append({\n                \"clip_id\": clip_id,\n                \"status\": status,\n                \"score\": score,\n            })\n\n    return records\n\n\ndef build_summary(records):\n    review_count = sum(1 for record in records if record[\"status\"] == \"review\")\n    average = (\n        sum(record[\"score\"] for record in records) / len(records)\n        if records else None\n    )\n\n    lines = [\n        \"Batch summary\",\n        f\"Records processed: {len(records)}\",\n        f\"Review items: {review_count}\",\n    ]\n    if average is None:\n        lines.append(\"Average score: unavailable\")\n    else:\n        lines.append(f\"Average score: {average:.2f}\")\n\n    return \"\\n\".join(lines) + \"\\n\"\n\n\ndef write_report(path, report_text):\n    path.parent.mkdir(parents=True, exist_ok=True)\n    path.write_text(report_text, encoding=\"utf-8\")\n\n\ndef main():\n    try:\n        records = load_records(INPUT_PATH)\n    except FileNotFoundError:\n        print(f\"Input file not found: {INPUT_PATH}\")\n        return\n    except ValueError as error:\n        print(f\"Input data error: {error}\")\n        return\n\n    report = build_summary(records)\n    write_report(OUTPUT_PATH, report)\n    print(f\"Processed {len(records)} records.\")\n    print(f\"Report written to: {OUTPUT_PATH}\")\n\n\nif __name__ == \"__main__\":\n    main()",
@@ -4148,7 +4156,7 @@ window.ACADEMY = {
                 "Runs the workflow only when this file is executed directly, not when it is imported by another module."
               ]
             ],
-            "commands": "cd day_07_project\npython main.py\nGet-Content .\\output\\summary.txt\npython -c \"from pathlib import Path; print(Path('output/summary.txt').exists())\"\ngit status\ngit add main.py file_store.py data/records.txt output/summary.txt\ngit commit -m \"Add file-based batch summary report\"",
+            "commands": "cd day_07_project\npython main.py\nGet-Content .\\output\\summary.txt\npython -c \"from pathlib import Path; print(Path('output/summary.txt').exists())\"\ngit status\ngit add main.py data/records.txt output/summary.txt\ngit commit -m \"Add file-based batch summary report\"",
             "troubleshooting": [
               [
                 "FileNotFoundError for records.txt",
@@ -4196,7 +4204,6 @@ window.ACADEMY = {
             "projectTree": [
               "day_07_project/",
               "├── main.py",
-              "├── file_store.py",
               "├── data/",
               "│   └── records.txt",
               "└── output/",
