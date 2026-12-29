@@ -29,7 +29,7 @@ window.ACADEMY = {
             "sections": [
               [
                 "The job of a development environment",
-                "A development environment is the complete set of tools and conventions used to create and run software. Think of a workshop: the workbench is where you arrange materials, tools perform different jobs, and a notebook records what changed. In software, the project folder is the workbench, the editor is where you write, the interpreter runs your program, the terminal starts commands, and Git records project history. A reliable environment makes work repeatable: you can close the editor, return tomorrow, and still know where the project lives and how to run it."
+                "A development environment is the complete set of tools and conventions used to create and run software. Think of a workshop: the workbench is where you arrange materials, tools perform different jobs, and a notebook records what changed. In software, the project folder is the workbench, the editor is where you write, the interpreter runs your program, the **terminal** starts commands, and **Git** records project history. A reliable environment makes work repeatable: you can close the editor, return tomorrow, and still know where the project lives and how to run it."
               ],
               [
                 "Editor, language and interpreter are different things",
@@ -37,7 +37,7 @@ window.ACADEMY = {
               ],
               [
                 "What happens when you run a Python file",
-                "When you type python `hello.py`, the terminal asks Windows to start the Python executable and passes hello`.py` as an argument. Python locates and reads the file, checks that its syntax is valid, then executes its statements. `print()` sends text to standard output; the terminal displays it. If Python cannot parse a statement or encounters an error during execution, it reports an error and a traceback. A traceback is a diagnostic trail that helps identify where execution failed. **The terminal is not interpreting Python itself; it is launching the interpreter.**"
+                "When you type python `hello.py`, the **terminal** asks Windows to start the Python executable and passes hello`.py` as an argument. Python locates and reads the file, checks that its syntax is valid, then executes its statements. `print()` sends text to standard output; the terminal displays it. If Python cannot parse a statement or encounters an error during execution, it reports an error and a traceback. A traceback is a diagnostic trail that helps identify where execution failed. **The terminal is not interpreting Python itself; it is launching the interpreter.**"
               ],
               [
                 "Folders, `path`s and the current working directory",
@@ -45,11 +45,11 @@ window.ACADEMY = {
               ],
               [
                 "Git: working tree, staging area and commits",
-                "Git is a version-control system. The working tree is the project as it currently exists on disk. The staging area is where you select the changes that should go into the next snapshot. A commit records the staged snapshot in the repository history. `git status` summarises what is modified, staged or untracked; `git add` selects changes; `git commit` records them. **Saving a file and committing it are different actions.** ==Save updates the file on disk; commit records a deliberate checkpoint.== Git is valuable because it makes changes inspectable and reversible, but it is not a replacement for an off-device backup."
+                "**Git** is a version-control system. The **working tree** is the project as it currently exists on disk. The **staging area** is where you select the changes that should go into the next snapshot. A **commit** records the staged snapshot in the repository history. `git status` summarises what is modified, staged or untracked; `git add` selects changes; `git commit` records them. **Saving a file and committing it are different actions.** ==Save updates the file on disk; commit records a deliberate checkpoint.== Git is valuable because it makes changes inspectable and reversible, but it is not a replacement for an off-device backup."
               ],
               [
                 "A practical mental model: one action, one responsibility",
-                "Use this sequence whenever you work: edit a file in VS Code; save it; use the terminal to run Python; inspect the output or traceback; change the source; run it again; use Git to record a meaningful checkpoint. **Each tool has one clear responsibility.** When something fails, identify the layer: file not saved, wrong folder, interpreter not found, Python error, or Git not configured. This is more effective than reinstalling everything or randomly changing settings."
+                "Use this sequence whenever you work: edit a file in VS Code; save it; use the **terminal** to run Python; inspect the output or traceback; change the source; run it again; use **Git** to record a meaningful checkpoint. **Each tool has one clear responsibility.** When something fails, identify the layer: file not saved, wrong folder, interpreter not found, Python error, or Git not configured. This is more effective than reinstalling everything or randomly changing settings."
               ],
               [
                 "Essential now, supporting next, advanced later",
