@@ -164,7 +164,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .roadmap-heading { margin-top: 54px; }
 .phase-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .phase-card { display: flex; min-height: 220px; flex-direction: column; padding: 17px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); transition: transform .2s ease, border-color .2s ease, background .2s ease; }
-.phase-card:nth-child(1), .phase-card:nth-child(4) { background: var(--surface-raised); }
+.phase-card.current-phase { background: var(--surface-raised); }
 .phase-card:hover { transform: translateY(-3px); border-color: var(--mint); }
 .phase-card-top, .phase-card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .phase-number { color: var(--subtle); font-size: 9px; }
@@ -2012,3 +2012,6 @@ body.course-started .main-area {
   .side-expand-all { min-height:38px; }
   .sidebar { padding-bottom:max(12px, env(safe-area-inset-bottom)); }
 }
+
+/* Overview roadmap: only the actual current phase receives emphasis. */
+.phase-card.current-phase { border-color:color-mix(in srgb,var(--mint) 32%,var(--line)); }
