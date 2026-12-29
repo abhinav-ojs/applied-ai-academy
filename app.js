@@ -52,12 +52,12 @@
       if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
     });
     const crumb=$('#crumb-current');if(crumb)crumb.textContent=route==='lesson'?'LESSON':route.toUpperCase();
-    $('.side-phase-group').forEach(group=>{
+    $$('.side-phase-group').forEach(group=>{
       const active=route==='lesson' && Number(group.dataset.phase)===getPhase(state.lastDay).id;
       group.classList.toggle('active',active);if(active)group.open=true;
     });
-    $('.side-lesson').forEach(link=>{
-      const active=route==='lesson' && Number(link.getAttribute('href').match(/day-(\\d+)/)?.[1])===Number(state.lastDay);
+    $$('.side-lesson').forEach(link=>{
+      const active=route==='lesson' && Number(link.getAttribute('href').split('day-')[1])===Number(state.lastDay);
       link.classList.toggle('current',active);
       if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
     });
@@ -82,7 +82,7 @@
         : '<p class="side-phase-note">Day-wise lessons for this phase have not been published yet.</p>';
       return '<details class="side-phase-group" data-phase="'+p.id+'" '+(p.id===getPhase(state.lastDay).id?'open':'')+'><summary><span class="side-phase-copy"><strong>'+p.id+'. '+esc(p.name)+'</strong><small>DAYS '+p.start+'–'+p.end+'</small></span><span class="side-phase-chevron" aria-hidden="true"></span></summary><div class="side-phase-lessons">'+lessonItems+'</div></details>';
     }).join('');
-    $$('.side-phase-group').forEach(group=>group.addEventListener('toggle',updateSidebarExpandControl));
+    $$$('.side-phase-group').forEach(group=>group.addEventListener('toggle',updateSidebarExpandControl));
     const toggle=$('#side-expand-all');
     if(toggle) toggle.addEventListener('click',()=>{
       const groups=$('.side-phase-group');
