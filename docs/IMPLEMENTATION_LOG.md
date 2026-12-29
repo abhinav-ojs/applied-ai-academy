@@ -139,3 +139,8 @@ The earlier Pages permission failure recorded in the initial implementation log 
 - Added a persistent current-lesson treatment to the corresponding day link in the learning-path panel, including an accent edge and accessible current-page state.
 - Preserved the lesson content, four-section structure, availability rules, and existing progress key `aaea-progress-v1`.
 - Validation: source-level review only. Browser layout, sticky behaviour, responsive widths, keyboard operation, automated checks and deployment remain to be confirmed.
+
+
+### Follow-up implementation correction
+- Corrected the active lesson and phase navigation loops to use collection selectors, avoiding a single-element query result being treated as an array.
+- Made current lesson matching use the explicit day number in the lesson link, avoiding an escaped-regex ambiguity in the route state update.
