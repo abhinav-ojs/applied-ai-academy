@@ -203,3 +203,14 @@ The earlier Pages permission failure recorded in the initial implementation log 
 - Reasserted a constrained three-column curriculum lesson-row grid at mobile widths, with explicit placement and wrapping for day, lesson copy, availability and completion state. This prevents the lesson title/subtitle from collapsing into a narrow column.
 - Tightened mobile phase summaries and availability spacing while preserving the desktop curriculum layout, all route targets, lesson availability, content and progress storage.
 - Updated the application cache token. Source-level implementation only; real-device browser, touch, viewport and deployment verification remain outstanding.
+
+
+## 2026-12-30 — Mobile layout and menu startup hotfix
+- Reproduced the reported mobile defects from the supplied screenshot: the Curriculum lesson-copy column was effectively collapsed, the two header action buttons overlapped the Academy tagline, Portfolio was outside the visible one-row navigation, and the hamburger drawer did not open.
+- Root cause for the inactive hamburger: `updateSidebarExpandControl()` used the single-element selector helper (`querySelector`) and then called `every()` on its result. This throws during initial sidebar rendering before the menu click handler is registered. Changed it to the collection helper (`querySelectorAll`).
+- Rebuilt the mobile header with a fixed first-row control layout and a two-row, three-column navigation grid. The five destinations are visible without horizontal scrolling; the tagline is hidden on narrow screens to avoid collision with theme/settings controls.
+- Reasserted explicit mobile grid placement for Curriculum lesson rows: day in column one, title/description/availability in column two, and state in column three. Added width constraints and wrapping to prevent the content column from collapsing.
+- Kept the learning-path drawer below the complete mobile header, above the page content, with an explicit backdrop and independent vertical scrolling.
+- Bumped both CSS and JavaScript cache tokens so mobile browsers fetch the corrected assets rather than reusing the previous mobile layout and startup code.
+- Preserved curriculum order, lesson content, availability rules, four-section lesson structure and progress key `aaea-progress-v1`.
+- Validation: source-level selector audit reports no collection methods called on the single-element selector helper. Responsive browser rendering, physical-device touch tests and Pages deployment remain pending.
