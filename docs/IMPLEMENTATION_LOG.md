@@ -129,3 +129,13 @@ The earlier Pages permission failure recorded in the initial implementation log 
 - Kept the title visibility controlled by the existing lesson-header IntersectionObserver and retained the responsive mobile layout.
 - Updated the stylesheet cache key. Lesson content and progress storage remain unchanged.
 - Validation status: source change committed; automated checks, Pages deployment and rendered browser verification are pending.
+
+
+## 2026-12-30 — Full-width navigation and lesson focus refinement
+- Moved the global navigation header out of the content column so it spans the full application width. The learning-path sidebar now begins below the global navigation rather than carrying a second Academy logo/brand.
+- Kept the learning path as a left-side navigation rail below the navbar, with its own bounded scrolling region and expand/collapse control.
+- Doubled the desktop lesson-column inset relative to the previous spacing, creating a clearer visual buffer from the learning-path rail. The responsive tablet and mobile rules use smaller, intentional insets.
+- Increased the compact sticky lesson-title typography from 14px to 18px on desktop (16px on narrow screens), with a taller sticky row for legibility.
+- Added a persistent current-lesson treatment to the corresponding day link in the learning-path panel, including an accent edge and accessible current-page state.
+- Preserved the lesson content, four-section structure, availability rules, and existing progress key `aaea-progress-v1`.
+- Validation: source-level review only. Browser layout, sticky behaviour, responsive widths, keyboard operation, automated checks and deployment remain to be confirmed.
