@@ -82,7 +82,7 @@
         : '<p class="side-phase-note">Day-wise lessons for this phase have not been published yet.</p>';
       return '<details class="side-phase-group" data-phase="'+p.id+'" '+(p.id===getPhase(state.lastDay).id?'open':'')+'><summary><span class="side-phase-copy"><strong>'+p.id+'. '+esc(p.name)+'</strong><small>DAYS '+p.start+'–'+p.end+'</small></span><span class="side-phase-chevron" aria-hidden="true"></span></summary><div class="side-phase-lessons">'+lessonItems+'</div></details>';
     }).join('');
-    $('.side-phase-group').forEach(group=>group.addEventListener('toggle',updateSidebarExpandControl));
+    $$('.side-phase-group').forEach(group=>group.addEventListener('toggle',updateSidebarExpandControl));
     const toggle=$('#side-expand-all');
     if(toggle) toggle.addEventListener('click',()=>{
       const groups=$('.side-phase-group');
