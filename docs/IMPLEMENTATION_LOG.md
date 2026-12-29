@@ -172,3 +172,11 @@ The earlier Pages permission failure recorded in the initial implementation log 
 - Added four progressive exercises and nine quiz questions. The engineering challenge asks learners to separate format adapters from a shared internal data contract.
 - Used only renderer-supported teaching block types. Updated the asset cache token to `day9-json-csv-20261230-1`.
 - Source-level validation: lesson schema contains the four required sections, four exercises, nine quiz questions and supported teaching blocks; focus-highlight markers are balanced. Automated quality checks, execution of the complete application, browser rendering and Pages deployment remain to be confirmed.
+
+
+## 2026-12-30 — Homepage refresh route initialisation fix
+- Diagnosed the homepage failing to load on refresh: the shared application script called `forEach`, `some` and `every` on results from the single-element query helper (`querySelector`) instead of the collection helper (`querySelectorAll`). The first failure occurred during sidebar rendering, before the initial route was navigated, so the default Home route was never activated.
+- Corrected every collection operation in `app.js` to use the all-elements selector helper, including sidebar, progress, navigation, portfolio and lesson section bindings. Corrected the phase-group collection used by the Expand all / Collapse all control as well.
+- Preserved the default Home route, hash routes, all lesson content, curriculum data and local progress key `aaea-progress-v1`.
+- Updated the application script cache token so browsers request the corrected file.
+- Validation: source-level selector audit confirms no remaining collection methods are called directly on the single-element query helper. Automated quality workflow, browser refresh/navigation and Pages deployment remain to be confirmed.
