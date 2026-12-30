@@ -4,7 +4,7 @@
 **Target:** Mobile web experience, all routes with priority on Learning Studio  
 **Review date:** 2026-12-31  
 **Review mode:** Operate (navigation/progress/settings) + Read (lesson experience)  
-**Status:** Audit and handover plan; no UI implementation changes in this document commit.
+**Status:** Mobile UX implementation committed; real-device and rendered-browser verification remain open.
 
 ## 1. Executive assessment
 
@@ -32,7 +32,30 @@ Not performed:
 
 The mobile drawer scroll issue is therefore treated as a reported, unresolved defect even though current CSS contains dedicated scroll rules. It must be reproduced and fixed on device, not declared solved from CSS inspection.
 
-## 3. Design health score
+## 3. Implementation update — 2026-12-31
+
+The first implementation pass has been committed to `main`. It addresses the source-level defects and layout concerns from F1–F7 without changing lesson content, curriculum data, route structure or the progress storage key.
+
+### Implemented
+
+- **Drawer containment and scroll:** the mobile drawer is explicitly viewport-bounded below the Academy header. The phase list is the only vertical scroll region; its heading and footer remain outside it. Opening the drawer fixes the body in place while recording the previous scroll position; closing restores that position. The header remains fixed while the drawer is open.
+- **Drawer layering and semantics:** the drawer surface is opaque and above a separate backdrop. On mobile/tablet it receives modal-dialog semantics; the main content and unrelated header controls become inert while open. The existing Escape handling and focus trap remain in place, and focus returns to the menu button when requested.
+- **Progressive lesson entry:** the full Learning Studio map is now inside a native disclosure. It is expanded on desktop and collapsed on mobile, where a compact Day/progress summary remains visible. Learners can expand it to access the full four-section map.
+- **Sticky lesson navigation:** the mobile title and four-section rail share explicit offsets below the global header. Section headings receive a matching scroll margin. Desktop continues to hide the compact mobile rail.
+- **Global navigation:** mobile uses five equal destination slots with 44px minimum link height, wrapping labels instead of squeezing them into a horizontal strip. Brand, menu and utility controls remain in the first row.
+- **Responsive preservation:** mobile lesson body copy remains 16px; existing theme tokens, curriculum, routes and progress key remain unchanged.
+
+### Verification status
+
+- GitHub Actions quality workflow: awaiting result for the latest source commit at the time of this update.
+- GitHub Pages deployment: awaiting result for the latest source commit at the time of this update.
+- JavaScript syntax and highlight validation: delegated to the repository quality workflow.
+- Source-level review: completed for the changed drawer, lesson progress markup, responsive overrides and asset cache versions.
+- Browser rendering, Android/iOS touch scrolling, orientation, keyboard/screen-reader and 200% zoom checks: **not yet performed**.
+
+The drawer's scroll containment is implemented in source but must not be described as physically verified until touch testing confirms it on target devices. The same distinction applies to sticky overlap, actual contrast and layout at the acceptance widths.
+
+## 4. Design health score
 
 | Nielsen heuristic | Score | Main reason |
 |---|---:|---|
@@ -48,7 +71,7 @@ The mobile drawer scroll issue is therefore treated as a reported, unresolved de
 | Help and documentation | 2/4 | Lesson content provides guidance, but controls have little contextual interface help. |
 | **Total** | **24/40** | **Good visual foundation; mobile interaction and hierarchy need work.** |
 
-## 4. Strengths to preserve
+## 5. Strengths to preserve
 
 1. **Reading typography:** Manrope, clear heading levels and readable paragraph sizing make lessons feel like proper teaching chapters.
 2. **Four-section lesson model:** Concept, Application, Exercises and Quiz are a manageable and memorable structure.
@@ -56,7 +79,7 @@ The mobile drawer scroll issue is therefore treated as a reported, unresolved de
 
 Do not rebrand the site or reduce lesson body text to make the layout fit.
 
-## 5. Findings and fixes
+## 6. Findings and fixes
 
 ### F1 — P1: Learning-path drawer does not reliably scroll independently
 
@@ -210,7 +233,7 @@ Do not rebrand the site or reduce lesson body text to make the layout fit.
 
 **Suggested Impeccable commands:** `audit`, `polish`.
 
-## 6. Cognitive-load assessment
+## 7. Cognitive-load assessment
 
 **Result: 4 of 8 checks need attention — moderate to high.**
 
@@ -227,7 +250,7 @@ Do not rebrand the site or reduce lesson body text to make the layout fit.
 
 The instructional content creates necessary learning effort. The interface should not add avoidable effort on top of it.
 
-## 7. Persona red flags
+## 8. Persona red flags
 
 ### Jordan — confused first-timer
 Jordan opens Day 1 and sees a large progress panel, lesson metadata, title and multiple section controls. The four-section structure is understandable, but the distinction between global navigation, learning-path navigation and lesson-local navigation is not immediately obvious.
@@ -244,7 +267,7 @@ Sam needs predictable focus movement, visible focus, adequate contrast and relia
 
 **Risk:** A visually usable drawer may still be difficult to operate with a keyboard or screen reader.
 
-## 8. Implementation sequence
+## 9. Implementation sequence
 
 Do not bundle the following into one large CSS rewrite. Each stage should have its own acceptance checks.
 
@@ -286,7 +309,7 @@ Do not bundle the following into one large CSS rewrite. Each stage should have i
 
 **Exit gate:** F8 acceptance criteria pass.
 
-## 9. Mobile QA matrix
+## 10. Mobile QA matrix
 
 | Environment | Required checks |
 |---|---|
@@ -302,7 +325,7 @@ Do not bundle the following into one large CSS rewrite. Each stage should have i
 
 Screenshots verify layout, not touch gestures. Drawer scrolling must be tested with real touch input. Record the device, browser and viewport used.
 
-## 10. Release acceptance checklist
+## 11. Release acceptance checklist
 
 - [ ] Learning-path list scrolls independently on real Android and iOS devices.
 - [ ] Background page remains stationary while the drawer is open.
@@ -320,7 +343,7 @@ Screenshots verify layout, not touch gestures. Drawer scrolling must be tested w
 - [ ] Automated quality checks and Pages deployment succeed for the exact release commit.
 - [ ] Real-browser visual verification is recorded separately from source-level checks.
 
-## 11. Non-negotiable preservation rules
+## 12. Non-negotiable preservation rules
 
 - Do not modify lesson content as part of this mobile UX pass unless separately requested.
 - Preserve the approved six-phase, approximately 90-day curriculum.
