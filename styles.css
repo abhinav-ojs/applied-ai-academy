@@ -3311,3 +3311,421 @@ body.course-started .main-area {
     border:0 !important;
   }
 }
+
+
+/* Mobile UX handover implementation — 2026-12-31 */
+@media (max-width:760px) {
+  :root { --nav-height:100px; }
+
+  /* Keep all five destinations visible without shrinking tap targets. */
+  .topbar {
+    position:sticky;
+    top:0;
+    z-index:80;
+    display:grid;
+    grid-template-columns:40px minmax(0,1fr) 84px;
+    grid-template-rows:40px 44px;
+    align-items:center;
+    gap:4px 8px;
+    width:100%;
+    min-height:var(--nav-height);
+    padding:6px 10px;
+    background:var(--bg);
+    border-bottom:1px solid var(--line);
+  }
+  .menu-toggle {
+    grid-column:1;
+    grid-row:1;
+    display:grid !important;
+    place-items:center;
+    width:40px;
+    height:40px;
+    margin:0;
+  }
+  .top-brand {
+    grid-column:2;
+    grid-row:1;
+    display:flex;
+    align-items:center;
+    gap:7px;
+    min-width:0;
+    width:100%;
+    margin:0;
+    overflow:hidden;
+  }
+  .top-brand-mark.academy-mark {
+    flex:0 0 32px;
+    width:32px;
+    height:32px;
+  }
+  .top-brand-copy {
+    display:block;
+    min-width:0;
+    overflow:hidden;
+    font-size:10.5px;
+    line-height:1.2;
+    letter-spacing:.025em;
+    white-space:normal;
+  }
+  .top-brand-copy small { display:none; }
+  .top-actions {
+    grid-column:3;
+    grid-row:1;
+    display:flex;
+    align-items:center;
+    justify-self:end;
+    gap:4px;
+    width:84px;
+    min-width:84px;
+    margin:0;
+  }
+  .top-start-course,.sync-status { display:none !important; }
+  .top-actions > .icon-button,
+  .settings-wrap > .icon-button {
+    flex:0 0 40px;
+    width:40px;
+    height:40px;
+    min-width:40px;
+  }
+  .top-nav {
+    grid-column:1/-1;
+    grid-row:2;
+    display:grid;
+    grid-template-columns:repeat(5,minmax(0,1fr));
+    align-items:stretch;
+    justify-content:stretch;
+    gap:2px;
+    width:100%;
+    min-width:0;
+    margin:0;
+    padding:0;
+    overflow:visible;
+  }
+  .top-nav-link {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-width:0;
+    min-height:44px;
+    padding:4px 1px;
+    border-radius:7px;
+    font-size:11px;
+    font-weight:750;
+    line-height:1.12;
+    letter-spacing:-.015em;
+    text-align:center;
+    white-space:normal;
+    overflow-wrap:normal;
+  }
+  .top-nav-link.active,
+  .top-nav-link[aria-current="page"] {
+    background:var(--surface-soft);
+    color:var(--text);
+    box-shadow:inset 0 -2px var(--mint);
+  }
+
+  /* A true modal drawer: the phase list alone scrolls, the page is locked. */
+  html.sidebar-open,
+  body.sidebar-open { overflow:hidden; overscroll-behavior:none; }
+  .sidebar {
+    position:fixed;
+    inset:var(--nav-height) auto 0 0;
+    z-index:120;
+    display:flex;
+    flex-direction:column;
+    width:min(88vw,360px);
+    height:auto;
+    min-height:0;
+    max-height:none;
+    padding:16px 14px max(14px,env(safe-area-inset-bottom));
+    overflow:hidden;
+    overscroll-behavior:contain;
+    background:var(--surface);
+    border-right:1px solid var(--line);
+    opacity:1;
+    filter:none;
+    isolation:isolate;
+    box-shadow:18px 0 48px rgb(0 0 0 / 34%);
+    transform:translateX(-105%);
+    visibility:hidden;
+    pointer-events:none;
+  }
+  .sidebar.open {
+    transform:translateX(0);
+    visibility:visible;
+    pointer-events:auto;
+  }
+  .sidebar-backdrop {
+    position:fixed;
+    inset:var(--nav-height) 0 0;
+    z-index:110;
+    display:block;
+    width:100%;
+    height:auto;
+    padding:0;
+    border:0;
+    border-radius:0;
+    background:rgb(5 10 18 / 66%);
+    cursor:pointer;
+  }
+  .sidebar-backdrop[hidden] { display:none; }
+  .side-nav-heading {
+    flex:0 0 auto;
+    min-height:44px;
+    padding:0 3px 12px 4px;
+  }
+  #side-phases {
+    display:block;
+    flex:1 1 0;
+    width:100%;
+    height:0;
+    min-height:0;
+    max-height:none;
+    overflow-x:hidden;
+    overflow-y:auto;
+    overscroll-behavior-y:contain;
+    -webkit-overflow-scrolling:touch;
+    touch-action:pan-y;
+    scrollbar-width:thin;
+    padding:2px 5px 16px 0;
+  }
+  #side-phases .side-phase-group { min-width:0; }
+  #side-phases .side-phase-group > summary { min-height:48px; }
+  #side-phases .side-lesson { min-height:46px; }
+  .sidebar-bottom {
+    flex:0 0 auto;
+    margin-top:10px;
+    padding-top:10px;
+    border-top:1px solid var(--line);
+    background:var(--surface);
+  }
+  .streak-card { margin-bottom:8px; }
+  body.sidebar-open .topbar { z-index:121; }
+  body.sidebar-open .top-brand,
+  body.sidebar-open .top-nav,
+  body.sidebar-open .top-actions { pointer-events:none; }
+
+  /* Progressive disclosure keeps lesson entry focused on the teaching. */
+  .lesson-layout {
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:14px;
+  }
+  .lesson-sidebar {
+    order:0;
+    display:block;
+    width:100%;
+    max-width:none;
+    min-width:0;
+    max-height:none;
+    margin:0;
+    padding:0;
+    overflow:visible;
+    border:0;
+    border-radius:0;
+    background:transparent;
+  }
+  .lesson-main { order:1; width:100%; min-width:0; }
+  .lesson-progress-details {
+    width:100%;
+    border:1px solid var(--line);
+    border-radius:12px;
+    background:var(--surface);
+    overflow:clip;
+  }
+  .lesson-progress-summary {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:"kicker day" "bar count" "disclosure disclosure";
+    align-items:center;
+    gap:5px 10px;
+    min-height:76px;
+    padding:10px 13px;
+    list-style:none;
+    cursor:pointer;
+  }
+  .lesson-progress-summary::-webkit-details-marker { display:none; }
+  .lesson-progress-summary::marker { content:""; }
+  .lesson-progress-summary .lesson-rail-kicker {
+    grid-area:kicker;
+    color:var(--subtle);
+    font-size:9px;
+    letter-spacing:.1em;
+  }
+  .lesson-progress-summary-line {
+    grid-area:day;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .lesson-progress-summary-line strong {
+    color:var(--text);
+    font-size:14px;
+    line-height:1.2;
+  }
+  .lesson-progress-summary-line small {
+    color:var(--muted);
+    font:10px 'DM Mono',monospace;
+    white-space:nowrap;
+  }
+  .lesson-progress-summary .lesson-rail-progress {
+    grid-area:bar;
+    width:100%;
+    height:5px;
+    margin:0;
+  }
+  .lesson-progress-disclosure {
+    grid-area:disclosure;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    color:var(--muted);
+    font-size:10px;
+    line-height:1.2;
+  }
+  .lesson-progress-disclosure b {
+    color:var(--mint);
+    font-size:15px;
+    font-weight:700;
+    transition:transform .18s ease;
+  }
+  .lesson-progress-details[open] .lesson-progress-disclosure b { transform:rotate(180deg); }
+  .lesson-progress-details-body {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:7px;
+    padding:0 12px 12px;
+    border-top:1px solid var(--line);
+  }
+  .lesson-progress-details-body h4 {
+    grid-column:1/-1;
+    margin:10px 0 0;
+    color:var(--subtle);
+    font:10px 'DM Mono',monospace;
+    letter-spacing:.1em;
+  }
+  .lesson-progress-details-body .lesson-side-link {
+    display:flex;
+    align-items:center;
+    gap:7px;
+    min-width:0;
+    min-height:44px;
+    margin:0;
+    padding:8px;
+    border:1px solid var(--line);
+    border-radius:8px;
+    background:var(--surface-soft);
+    color:var(--muted);
+    font-size:11px;
+    line-height:1.2;
+  }
+  .lesson-progress-details-body .lesson-side-link.active {
+    border-color:var(--mint);
+    background:var(--surface-raised);
+    color:var(--text);
+  }
+  .lesson-progress-details-body .rail-step { color:var(--subtle); }
+  .lesson-progress-details-body .rail-status { margin-left:auto; color:var(--cyan); }
+  .lesson-rail-note {
+    grid-column:1/-1;
+    margin:4px 0 0;
+    padding:10px 2px 0;
+    border-top:1px solid var(--line);
+  }
+  .lesson-rail-note strong { color:var(--text); }
+  .lesson-rail-note span { color:var(--muted); }
+
+  /* One compact sticky stack: lesson identity, then the four learning stages. */
+  .lesson-title-pin {
+    top:var(--nav-height);
+    z-index:76;
+  }
+  .lesson-title-pin span {
+    min-height:48px;
+    padding:10px 13px;
+    border:1px solid var(--line);
+    border-radius:0 0 10px 10px;
+    background:var(--surface-raised);
+    color:var(--text);
+    box-shadow:0 6px 18px rgb(0 0 0 / 20%);
+    font-size:16px;
+    line-height:1.3;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .lesson-mobile-tabs {
+    position:sticky;
+    top:calc(var(--nav-height) + 48px);
+    z-index:74;
+    display:none;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:5px;
+    width:100%;
+    margin:0 0 18px;
+    padding:7px 0 9px;
+    border-bottom:1px solid var(--line);
+    background:var(--bg);
+    box-shadow:0 6px 14px rgb(0 0 0 / 12%);
+  }
+  #lesson-content.is-title-pinned .lesson-mobile-tabs { display:grid; }
+  .lesson-mobile-tabs .lesson-side-link {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-width:0;
+    min-height:44px;
+    padding:6px 2px;
+    border:1px solid var(--line);
+    border-radius:8px;
+    background:var(--surface);
+    color:var(--muted);
+    font-size:11px;
+    font-weight:750;
+    line-height:1.15;
+    white-space:nowrap;
+  }
+  .lesson-mobile-tabs .lesson-side-link.active {
+    border-color:var(--mint);
+    background:var(--mint);
+    color:var(--mint-ink);
+  }
+  .lesson-mobile-tabs .rail-step { display:none; }
+  .lesson-mobile-tabs .rail-status { min-width:8px; color:var(--cyan); }
+  .lesson-mobile-tabs .lesson-side-link.active .rail-status { color:var(--mint-ink); }
+  .lesson-section { scroll-margin-top:calc(var(--nav-height) + 116px); }
+  .lesson-header { margin-bottom:14px; padding-bottom:18px; }
+  .lesson-header h1 { margin:7px 0 9px; }
+  .lesson-header > p { margin-bottom:10px; }
+  .lesson-badges { gap:6px; margin-top:10px; }
+  .lesson-badges > span { min-height:32px; padding:6px 8px; }
+  .lesson-section p,
+  .lesson-section li { font-size:16px; line-height:1.78; }
+}
+@media (max-width:360px) {
+  :root { --nav-height:100px; }
+  .topbar { grid-template-columns:38px minmax(0,1fr) 80px; padding-inline:8px; }
+  .menu-toggle { width:38px; height:38px; }
+  .top-actions { width:80px; min-width:80px; gap:0; }
+  .top-actions > .icon-button,
+  .settings-wrap > .icon-button { flex-basis:38px; width:38px; min-width:38px; height:38px; }
+  .top-brand-mark.academy-mark { flex-basis:29px; width:29px; height:29px; }
+  .top-brand-copy { font-size:9.5px; }
+  .top-nav { gap:1px; }
+  .top-nav-link { padding-inline:0; font-size:10.5px; }
+  .lesson-progress-summary { padding-inline:10px; }
+  .lesson-progress-summary-line { gap:6px; }
+  .lesson-progress-summary-line small { font-size:9px; }
+  .lesson-mobile-tabs { gap:3px; }
+  .lesson-mobile-tabs .lesson-side-link { font-size:10px; }
+}
+@media (min-width:761px) {
+  .lesson-progress-details { display:block; }
+  .lesson-progress-summary { display:none; }
+  .lesson-progress-details-body { display:grid; }
+  .lesson-mobile-tabs { display:none !important; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .lesson-progress-disclosure b { transition:none; }
+}
