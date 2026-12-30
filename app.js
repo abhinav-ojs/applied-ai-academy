@@ -43,7 +43,10 @@
     const sidebar=$('#sidebar'),toggle=$('#menu-toggle'),backdrop=$('#sidebar-backdrop');
     const restoreScroll=document.body.dataset.sidebarLocked==='true';
     sidebar.classList.remove('open');
-    sidebar.setAttribute('aria-hidden','true');
+    sidebar.setAttribute('role','complementary');
+    sidebar.removeAttribute('aria-modal');
+    if(window.matchMedia('(max-width: 900px)').matches)sidebar.setAttribute('aria-hidden','true');
+    else sidebar.removeAttribute('aria-hidden');
     document.body.classList.remove('sidebar-open');
     document.documentElement.classList.remove('sidebar-open');
     toggle.setAttribute('aria-expanded','false');
@@ -63,7 +66,11 @@
   function openSidebar() {
     const sidebar=$('#sidebar'),toggle=$('#menu-toggle'),backdrop=$('#sidebar-backdrop');
     sidebar.classList.add('open');
-    sidebar.setAttribute('aria-hidden','false');
+    if(window.matchMedia('(max-width: 900px)').matches){
+      sidebar.setAttribute('role','dialog');
+      sidebar.setAttribute('aria-modal','true');
+      sidebar.setAttribute('aria-hidden','false');
+    }
     document.body.classList.add('sidebar-open');
     document.documentElement.classList.add('sidebar-open');
     toggle.setAttribute('aria-expanded','true');
