@@ -257,3 +257,14 @@ The earlier Pages permission failure recorded in the initial implementation log 
 - The desktop lesson map in the right Learning Studio panel remains the only section navigation in desktop layouts; the compact sticky rail remains reserved for mobile.
 - Bumped CSS/JS cache token to `desktop-section-rail-guard-20261230-2`.
 - Validation: inspected generated lesson markup and responsive selectors; browser visual test remains unavailable.
+
+
+## 2026-12-31 — Mobile UX implementation pass
+- Implemented the mobile UX handover's first source-level pass without changing lesson content or curriculum data.
+- Hardened the learning-path drawer: fixed viewport bounds below the mobile header, a dedicated phase-list scroll region, anchored heading/footer, backdrop separation, body scroll lock with scroll-position restoration, and inert background content while the drawer is modal. The header stays fixed while the drawer is open. Existing Escape handling and focus trapping are retained; dialog semantics are scoped to tablet/mobile so desktop navigation remains a complementary landmark.
+- Replaced the always-expanded mobile Learning Studio map with a compact native disclosure summary. The full four-section map remains available on demand; desktop keeps the full map expanded.
+- Coordinated the mobile sticky lesson title and four-section navigation offsets, increased mobile section-link targets, and preserved the desktop-only lesson map.
+- Reworked the mobile global navigation into five equal destination slots with 44px minimum link height and wrapping labels, preserving every destination.
+- Preserved the six-phase roadmap, lesson content, four-section order, route structure, theme tokens and progress storage key `aaea-progress-v1`.
+- Updated CSS and JavaScript cache tokens to `mobile-ux-refinement-20261231-1`.
+- Validation: source review completed for the changed markup, responsive rules, drawer state handling and preservation invariants. GitHub Actions quality/deployment workflows for the final commit must be checked. Real-browser rendering, Android/iOS touch gestures, screen-reader, keyboard, orientation, zoom and theme verification remain outstanding; no physical-device or visual browser verification is claimed.
