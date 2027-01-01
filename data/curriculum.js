@@ -5665,6 +5665,14 @@ window.ACADEMY = {
                 "type": "note",
                 "label": "Do not hide failures",
                 "text": "Avoid using `assert` in application code as a substitute for input validation. Python can disable ordinary assert statements when optimizations are enabled. Use explicit `if` checks and raise a suitable exception for application contracts; use assert in tests to verify behaviour."
+              },
+              {
+                "type": "code",
+                "filename": "tests/test_record_tools.py",
+                "language": "python",
+                "caption": "Complete pytest suite for the guided module",
+                "code": "import json\n\nimport pytest\n\nfrom record_tools import build_summary, load_csv_records, load_json_records, validate_records\n\n\ndef test_validate_records_normalizes_values():\n    records = [{\"record_id\": \" R101 \", \"status\": \"ready\", \"score\": \"0.9\"}]\n    assert validate_records(records) == [\n        {\"record_id\": \"R101\", \"status\": \"ready\", \"score\": 0.9}\n    ]\n\n\n@pytest.mark.parametrize(\"score\", [0, 0.5, 1])\ndef test_validate_records_accepts_score_boundaries(score):\n    records = [{\"record_id\": \"R101\", \"status\": \"ready\", \"score\": score}]\n    assert validate_records(records)[0][\"score\"] == float(score)\n\n\n@pytest.mark.parametrize(\"score\", [-0.01, 1.01, \"unknown\"])\ndef test_validate_records_rejects_invalid_scores(score):\n    records = [{\"record_id\": \"R101\", \"status\": \"ready\", \"score\": score}]\n    with pytest.raises(ValueError, match=\"score\"):\n        validate_records(records)\n\n\ndef test_build_summary_counts_records():\n    records = [\n        {\"record_id\": \"R101\", \"status\": \"ready\", \"score\": 0.9},\n        {\"record_id\": \"R102\", \"status\": \"review\", \"score\": 0.7},\n    ]\n    assert build_summary(records) == {\n        \"total\": 2, \"ready\": 1, \"review\": 1, \"average_score\": 0.8\n    }\n\n\ndef test_build_summary_handles_empty_records():\n    assert build_summary([]) == {\n        \"total\": 0, \"ready\": 0, \"review\": 0, \"average_score\": None\n    }\n\n\ndef test_load_json_records_reads_valid_file(tmp_path):\n    path = tmp_path / \"records.json\"\n    path.write_text(\n        json.dumps([{\"record_id\": \"R101\", \"status\": \"ready\", \"score\": 0.9}]),\n        encoding=\"utf-8\",\n    )\n    assert load_json_records(path)[0][\"score\"] == 0.9\n\n\ndef test_load_json_records_rejects_malformed_json(tmp_path):\n    path = tmp_path / \"broken.json\"\n    path.write_text('[{\"record_id\": ', encoding=\"utf-8\")\n    with pytest.raises(json.JSONDecodeError):\n        load_json_records(path)\n\n\ndef test_load_csv_records_reads_valid_file(tmp_path):\n    path = tmp_path / \"records.csv\"\n    path.write_text(\n        \"record_id,status,score\\nR101,ready,0.9\\n\", encoding=\"utf-8\"\n    )\n    assert load_csv_records(path)[0][\"score\"] == 0.9\n\n\ndef test_load_csv_records_rejects_missing_header(tmp_path):\n    path = tmp_path / \"records.csv\"\n    path.write_text(\"record_id,status\\nR101,ready\\n\", encoding=\"utf-8\")\n    with pytest.raises(ValueError, match=\"requires\"):\n        load_csv_records(path)",
+                "explain": "The tests cover normalization, all three accepted score boundaries, invalid values, summary counts, empty input, valid JSON and CSV files, malformed JSON and missing CSV headers. Parametrized cases are reported individually by pytest."
               }
             ],
             "checkpoints": [
@@ -5730,33 +5738,7 @@ window.ACADEMY = {
               ]
             ],
             "code": "from __future__ import annotations\n\nimport csv\nimport json\nfrom pathlib import Path\nfrom typing import Any\n\n\nVALID_STATUSES = {\"ready\", \"review\"}\n\n\ndef validate_records(records: list[dict[str, Any]]) -> list[dict[str, Any]]:\n    \"\"\"Return records in a consistent shape or raise ValueError.\"\"\"\n    if not isinstance(records, list):\n        raise ValueError(\"records must be a list\")\n\n    normalized = []\n    for position, record in enumerate(records, start=1):\n        if not isinstance(record, dict):\n            raise ValueError(f\"record {position} must be an object\")\n\n        record_id = record.get(\"record_id\")\n        status = record.get(\"status\")\n        raw_score = record.get(\"score\")\n\n        if not isinstance(record_id, str) or not record_id.strip():\n            raise ValueError(f\"record {position}: record_id must be a non-empty string\")\n        if status not in VALID_STATUSES:\n            raise ValueError(f\"record {position}: status must be ready or review\")\n        try:\n            score = float(raw_score)\n        except (TypeError, ValueError) as error:\n            raise ValueError(f\"record {position}: score must be numeric\") from error\n        if not 0 <= score <= 1:\n            raise ValueError(f\"record {position}: score must be between 0 and 1\")\n\n        normalized.append({\"record_id\": record_id.strip(), \"status\": status, \"score\": score})\n\n    return normalized\n\n\ndef build_summary(records: list[dict[str, Any]]) -> dict[str, Any]:\n    \"\"\"Calculate summary metrics from already validated records.\"\"\"\n    total = len(records)\n    ready = sum(record[\"status\"] == \"ready\" for record in records)\n    review = sum(record[\"status\"] == \"review\" for record in records)\n    average = sum(record[\"score\"] for record in records) / total if total else None\n    return {\"total\": total, \"ready\": ready, \"review\": review, \"average_score\": average}\n\n\ndef load_json_records(path: str | Path) -> list[dict[str, Any]]:\n    \"\"\"Read JSON records and validate their application-level structure.\"\"\"\n    with Path(path).open(\"r\", encoding=\"utf-8\") as file:\n        raw_records = json.load(file)\n    return validate_records(raw_records)\n\n\ndef load_csv_records(path: str | Path) -> list[dict[str, Any]]:\n    \"\"\"Read CSV rows and validate their application-level structure.\"\"\"\n    with Path(path).open(\"r\", encoding=\"utf-8\", newline=\"\") as file:\n        reader = csv.DictReader(file)\n        required = {\"record_id\", \"status\", \"score\"}\n        if not required.issubset(reader.fieldnames or []):\n            raise ValueError(\"CSV requires record_id, status and score columns\")\n        raw_records = list(reader)\n    return validate_records(raw_records)\n",
-            "applicationCodeWalkthrough": [
-              [
-                "VALID_STATUSES",
-                "A set defines the two accepted status values in one place. Validation checks membership instead of repeating string comparisons."
-              ],
-              [
-                "validate_records()",
-                "Checks the outer list, each dictionary, required values and score range. It returns new dictionaries with a trimmed identifier and a numeric float score."
-              ],
-              [
-                "raise ValueError(...) from error",
-                "Adds record-position context while preserving the original conversion error as the cause."
-              ],
-              [
-                "build_summary()",
-                "Works only with validated Python dictionaries. It does not know whether records came from JSON, CSV or a test fixture."
-              ],
-              [
-                "load_json_records()",
-                "Uses json.load() to parse a file, then calls the shared validator. Syntax errors such as malformed JSON remain JSONDecodeError, a ValueError subclass."
-              ],
-              [
-                "load_csv_records()",
-                "Uses DictReader and newline=\"\". It checks required header names before sending rows through the same validator."
-              ]
-            ],
-            "output": "8 passed in 0.08s",
+            "output": "13 passed in 0.11s (the exact duration varies by machine).",
             "explanation": "The module is deliberately small and separates three responsibilities: validate the internal record contract, calculate format-independent metrics, and adapt JSON/CSV files into that contract. The test file checks each responsibility independently. The exact duration in pytest output varies by machine; the important result is that all tests are reported as passed.",
             "troubleshooting": [
               [
@@ -5806,7 +5788,33 @@ window.ACADEMY = {
             ],
             "labTitle": "Protect a record-processing module with pytest",
             "resultDescription": "A small JSON/CSV record module with a repeatable test suite covering valid records, boundaries, invalid values, summaries and file loading.",
-            "runCommand": "python -m pytest -q"
+            "runCommand": "python -m pytest -q",
+            "codeWalkthrough": [
+              [
+                "VALID_STATUSES",
+                "A set defines the two accepted status values in one place. Validation checks membership instead of repeating string comparisons."
+              ],
+              [
+                "validate_records()",
+                "Checks the outer list, each dictionary, required values and score range. It returns new dictionaries with a trimmed identifier and a numeric float score."
+              ],
+              [
+                "raise ValueError(...) from error",
+                "Adds record-position context while preserving the original conversion error as the cause."
+              ],
+              [
+                "build_summary()",
+                "Works only with validated Python dictionaries. It does not know whether records came from JSON, CSV or a test fixture."
+              ],
+              [
+                "load_json_records()",
+                "Uses json.load() to parse a file, then calls the shared validator. Syntax errors such as malformed JSON remain JSONDecodeError, a ValueError subclass."
+              ],
+              [
+                "load_csv_records()",
+                "Uses DictReader and newline=\"\". It checks required header names before sending rows through the same validator."
+              ]
+            ]
           },
           "exercises": [
             {
