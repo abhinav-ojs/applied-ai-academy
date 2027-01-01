@@ -268,3 +268,12 @@ The earlier Pages permission failure recorded in the initial implementation log 
 - Preserved the six-phase roadmap, lesson content, four-section order, route structure, theme tokens and progress storage key `aaea-progress-v1`.
 - Updated CSS and JavaScript cache tokens to `mobile-ux-refinement-20261231-1`.
 - Validation: source review completed for the changed markup, responsive rules, drawer state handling and preservation invariants. GitHub Actions quality/deployment workflows for the final commit must be checked. Real-browser rendering, Android/iOS touch gestures, screen-reader, keyboard, orientation, zoom and theme verification remain outstanding; no physical-device or visual browser verification is claimed.
+
+
+## 2027-01-02 — Day 10: Testing fundamentals with pytest
+- Authored Day 10 in Phase 1 without changing the six-phase, 90-day roadmap or the four-section lesson order.
+- Built a complete chapter covering automated-test purpose, Arrange–Act–Assert, unit/integration/end-to-end scope, pytest discovery, virtual-environment installation on Windows, assertions, fixtures, `tmp_path`, expected exceptions, parametrization, isolation, deterministic tests, failure diagnosis and coverage limitations.
+- Added a guided JSON/CSV record-processing module and pytest suite using temporary files. The lab separates validation, format adapters and summary calculation so the tests exercise observable behaviour without modifying the Day 9 project data.
+- Added four progressive exercises (including a backwards-compatible contract change) and nine explained quiz questions.
+- Updated the curriculum asset cache token to `day10-pytest-20270102-1`.
+- Validation status at authoring: lesson data/schema and supported teaching-block types are being checked; execution of all examples, automated workflow, browser rendering and Pages deployment must be reported separately after checks. No visual or deployment verification is claimed by this entry.
