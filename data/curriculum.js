@@ -5470,9 +5470,534 @@ window.ACADEMY = {
         {
           "day": 10,
           "title": "Testing fundamentals with pytest",
-          "subtitle": "Write repeatable checks for normal cases and edge cases.",
+          "subtitle": "Turn assumptions into repeatable checks for normal cases, edge cases and failures.",
           "duration": "2–3 hours",
-          "level": "Beginner"
+          "level": "Beginner",
+          "objectives": [
+            "Explain why automated tests reduce risk and how a test differs from manually running a program.",
+            "Write clear pytest tests using test discovery, assert statements and useful failure messages.",
+            "Test functions that return values, raise exceptions and read files without depending on real project data.",
+            "Use fixtures, tmp_path and parametrization to test multiple cases efficiently.",
+            "Interpret test failures and organise a small test suite that can be rerun after code changes."
+          ],
+          "prerequisites": [
+            "Days 1–9: Python values, conditions, functions, modules, file paths, exceptions, JSON and CSV.",
+            "A working Python 3 installation and VS Code terminal.",
+            "Comfort using PowerShell commands to move into a project folder and run Python."
+          ],
+          "concept": {
+            "intro": "In Day 9, you built a pipeline that reads JSON or CSV, validates records, calculates a summary and exports results. You could run it and inspect one output. But a successful run answers only one question: did this particular input produce an output that looked right? It does not tell you whether an empty file, a missing field, an invalid score or a future code change will break the program. Testing gives you a repeatable way to check those behaviours. In this lesson, you will learn to write small, focused tests with pytest, run them from the terminal and use failures as evidence while improving the code.",
+            "sections": [
+              [
+                "Why running a program once is not enough",
+                "A program can work for one input and fail for another. A batch processor might correctly handle three valid records but crash when the input list is empty. A score conversion might work for `0.82` but fail for `\"unknown\"`. Manual checking is useful while exploring, but it is easy to forget a case or repeat a check inconsistently. An **automated test** is code that exercises another piece of code and checks whether the observed behaviour matches an expectation. Once written, the same check can be run after every change."
+              ],
+              [
+                "What a test actually does",
+                "A test arranges an input, performs an action and checks a result. This is often called **Arrange–Act–Assert**. Arrange means prepare the values or temporary file. Act means call the function being tested. Assert means state what must be true. For example, arrange a list of two records, call `build_summary(records)`, and assert that the returned total is two. If the assertion is false, the test fails and pytest reports the location and values involved. A test is not a second implementation of the function; it is an independent statement of expected behaviour."
+              ],
+              [
+                "A useful boundary: test one responsibility at a time",
+                "A **unit test** checks a small unit such as a function, usually without depending on a real network, database or unrelated files. A broader integration test checks whether multiple parts work together. A manual end-to-end check runs the application as a user would. These scopes answer different questions. In this lesson, focus on unit tests for validation and summary functions, plus file tests using temporary files. Later lessons will connect testing to APIs and deployed AI systems. Small tests are usually faster to diagnose because fewer components can be responsible for a failure."
+              ],
+              [
+                "Assertions: expressing the contract",
+                "Python's `assert` statement checks a condition. `assert total == 2` passes when the condition is true and raises an `AssertionError` when it is false. In pytest tests, assertions are automatically inspected so the failure report can show the values being compared. Prefer direct, readable assertions such as `assert summary[\"ready\"] == 1` over manually printing values and deciding by eye. Assertions should describe externally meaningful behaviour, not the exact internal steps used to produce it."
+              ],
+              [
+                "Discovering and naming tests",
+                "pytest searches for files commonly named `test_*.py` or `*_test.py`, then looks for functions whose names start with `test_`. A file named `tests/test_records.py` and a function named `test_summary_counts_ready_records` follow that convention. The naming rules let pytest discover tests without a separate list. Keep tests in a `tests` folder so they are distinct from application modules. A test name should describe the behaviour and condition, not merely repeat the function name."
+              ],
+              [
+                "Installing pytest in a project environment",
+                "`pytest` is an external development dependency; it is not part of Python's standard library. A **virtual environment** gives a project its own interpreter environment and installed packages. From the project folder on Windows, create it with `py -m venv .venv`, activate it in PowerShell with `.\\.venv\\Scripts\\Activate.ps1`, and install pytest using `python -m pip install pytest`. Then run `python -m pytest`. Using `python -m` makes it explicit that pytest is launched through the currently selected Python interpreter. If activation is blocked by a machine policy, you can run `.\\.venv\\Scripts\\python.exe -m pytest` without activating the environment."
+              ],
+              [
+                "Fixtures: preparing reusable test resources",
+                "A **fixture** is a function pytest runs to provide a test with a resource or prepared value. Fixtures help tests share setup without hiding the behaviour being checked. pytest provides the `tmp_path` fixture: each test receives its own temporary directory as a `pathlib.Path`. A test can write a small JSON or CSV file there, call the real loader and inspect the result. pytest manages the temporary directory lifecycle. This avoids changing the learner's real input files and prevents tests from depending on a particular folder on the computer."
+              ],
+              [
+                "Testing exceptions and invalid input",
+                "A good test suite checks expected failures as well as successful results. `pytest.raises(ValueError)` says that a block is expected to raise `ValueError`. The test fails if the exception is not raised, and it also fails if an unrelated exception type escapes. You can inspect the exception text when the message is part of the function's useful contract. Test invalid input at the boundary where it is rejected: malformed JSON belongs in a loader test, while an out-of-range score belongs in a validation test. This makes the source of a failure easier to identify."
+              ],
+              [
+                "Parametrization: one behaviour, many cases",
+                "Sometimes several inputs should follow the same rule. **Parametrization** lets one test function run with multiple sets of input and expected result. With `@pytest.mark.parametrize`, a score test can check `0`, `0.5` and `1` as valid boundary values, and another test can check negative and greater-than-one values as invalid. Each case is reported separately. This reduces copy-paste while keeping the test cases visible. Do not combine unrelated behaviours into one large parametrized test just to reduce the number of functions."
+              ],
+              [
+                "Isolation, determinism and test data",
+                "A **deterministic test** gives the same result when run repeatedly under the same conditions. Avoid dependence on the current time, random network responses, personal folders or files left by an earlier run. Use fixed sample values and temporary directories. A test should not rely on another test having run first; pytest does not promise that tests should share mutable state. If one test changes a global list and another test expects its original contents, the suite becomes order-dependent and unreliable. Prefer passing data into functions and returning results rather than relying on hidden global state."
+              ],
+              [
+                "Reading failures as diagnostic evidence",
+                "A failed test is not proof that pytest is broken. Read the test name, the assertion line, the expected value and the actual value. A failure such as `assert 0.7 == 0.8` tells you the mismatch; a traceback above it shows how execution reached the assertion. Distinguish a **test failure** (the code ran but an expectation was not met) from a **collection or import error** (pytest could not load the test module) and from an unexpected exception during execution. Fix the underlying cause, then rerun the smallest relevant test before running the full suite."
+              ],
+              [
+                "What tests can and cannot prove",
+                "Tests provide evidence about the cases you wrote. Passing tests do not prove that a program has no bugs, that every possible input is safe or that the requirements themselves are correct. **Code coverage** measures which code was executed by tests; high coverage does not guarantee meaningful assertions. A test that calls every line but never checks a useful result can have coverage without much protection. Start with important behaviour, boundaries and failure cases. Add tests when a bug is found so that the same regression is less likely to return."
+              ],
+              [
+                "Where tests fit in an engineering workflow",
+                "A practical cycle is: change code, run focused tests, interpret failures, fix the implementation or the test expectation, run the complete suite and record the change with Git. In later phases, the same command can run automatically in continuous integration before code is merged or deployed. For AI applications, tests can protect deterministic parts such as input validation, file handling, prompt construction and output parsing. Model responses may be variable, so their evaluation needs additional techniques; ordinary unit tests remain essential for the surrounding software."
+              ]
+            ],
+            "teaching": [
+              {
+                "type": "callout",
+                "label": "THE DAY 10 PRINCIPLE",
+                "text": "A test turns an expectation into a repeatable check. Good tests make important behaviour observable before a change reaches a user."
+              },
+              {
+                "type": "heading",
+                "text": "1. The Arrange–Act–Assert pattern"
+              },
+              {
+                "type": "code",
+                "filename": "test_summary.py",
+                "language": "python",
+                "caption": "A small test of a function's returned result",
+                "code": "def build_summary(records):\n    return {\"total\": len(records)}\n\n\ndef test_summary_counts_records():\n    # Arrange\n    records = [{\"record_id\": \"R101\"}, {\"record_id\": \"R102\"}]\n\n    # Act\n    summary = build_summary(records)\n\n    # Assert\n    assert summary[\"total\"] == 2",
+                "explain": "The test uses a fixed input, calls the function and checks the returned dictionary. The function and test are shown together only to make the pattern visible; in the guided project they will live in separate files."
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "Scope",
+                  "What it checks",
+                  "Typical dependency"
+                ],
+                "rows": [
+                  [
+                    "Unit",
+                    "One function or small component",
+                    "Usually none; inputs passed directly"
+                  ],
+                  [
+                    "Integration",
+                    "Several components working together",
+                    "Temporary files, local services or adapters"
+                  ],
+                  [
+                    "End-to-end",
+                    "A complete user-visible workflow",
+                    "Application environment and multiple components"
+                  ]
+                ]
+              },
+              {
+                "type": "heading",
+                "text": "2. The pytest discovery convention"
+              },
+              {
+                "type": "code",
+                "filename": "Project layout",
+                "language": "text",
+                "caption": "A small application with a dedicated test directory",
+                "code": "day_10_project/\n├── record_tools.py\n└── tests/\n    └── test_record_tools.py",
+                "explain": "The test file begins with `test_`, and its test functions also begin with `test_`. The application module is separate, so tests import the public functions rather than copy their implementation."
+              },
+              {
+                "type": "heading",
+                "text": "3. Install and run pytest on Windows"
+              },
+              {
+                "type": "code",
+                "filename": "PowerShell · from day_10_project",
+                "language": "powershell",
+                "caption": "Create an isolated environment and install the test runner",
+                "code": "py -m venv .venv\n.\\.venv\\Scripts\\Activate.ps1\npython -m pip install pytest\npython -m pytest -q",
+                "explain": "Run these commands from the project root. The final command discovers tests in the `tests` folder and prints a concise result. If the `py` launcher is unavailable but `python` works, use `python -m venv .venv` for the first command."
+              },
+              {
+                "type": "note",
+                "label": "PowerShell activation alternative",
+                "text": "If script activation is blocked by your machine's execution policy, do not change a system-wide security setting just for this exercise. Run the environment's interpreter directly: `.\\.venv\\Scripts\\python.exe -m pip install pytest` and `.\\.venv\\Scripts\\python.exe -m pytest -q`."
+              },
+              {
+                "type": "heading",
+                "text": "4. Assertions and failure reports"
+              },
+              {
+                "type": "code",
+                "filename": "A failing assertion",
+                "language": "python",
+                "caption": "The expected value and actual value are visible in the failure",
+                "code": "expected_total = 4\nactual_total = 3\nassert actual_total == expected_total",
+                "explain": "This intentionally fails with an AssertionError. pytest adds context to the report so you can locate the assertion and compare the two values. It is a teaching fragment, not part of the guided project."
+              },
+              {
+                "type": "heading",
+                "text": "5. Fixtures and temporary files"
+              },
+              {
+                "type": "code",
+                "filename": "tests/test_loader.py",
+                "language": "python",
+                "caption": "Use pytest's tmp_path fixture instead of a real project file",
+                "code": "import json\n\ndef test_load_json_records(tmp_path):\n    path = tmp_path / \"records.json\"\n    path.write_text(json.dumps([{\"record_id\": \"R101\", \"status\": \"ready\", \"score\": 0.9}]), encoding=\"utf-8\")\n\n    records = load_json_records(path)\n\n    assert records[0][\"record_id\"] == \"R101\"",
+                "explain": "pytest supplies a unique temporary directory for the test. The file is created there, passed to the real loader and isolated from the learner's actual project data."
+              },
+              {
+                "type": "heading",
+                "text": "6. Test expected exceptions"
+              },
+              {
+                "type": "code",
+                "filename": "tests/test_validation.py",
+                "language": "python",
+                "caption": "Assert that invalid input is rejected for the intended reason",
+                "code": "import pytest\n\n\ndef test_rejects_score_above_one():\n    records = [{\"record_id\": \"R101\", \"status\": \"ready\", \"score\": 1.2}]\n\n    with pytest.raises(ValueError, match=\"between 0 and 1\"):\n        validate_records(records)",
+                "explain": "The test passes only if the call raises ValueError with a message matching the requested text. If the function silently accepts the score, the test fails."
+              },
+              {
+                "type": "heading",
+                "text": "7. Run a focused test or the full suite"
+              },
+              {
+                "type": "code",
+                "filename": "PowerShell · test commands",
+                "language": "powershell",
+                "caption": "Narrow the feedback loop while debugging",
+                "code": "python -m pytest -q\npython -m pytest -q tests/test_record_tools.py\npython -m pytest -q -k summary\npython -m pytest -v",
+                "explain": "The first command runs the suite. The second selects one file. The `-k` option selects tests whose names match an expression. `-v` shows each test name and outcome."
+              },
+              {
+                "type": "note",
+                "label": "Do not hide failures",
+                "text": "Avoid using `assert` in application code as a substitute for input validation. Python can disable ordinary assert statements when optimizations are enabled. Use explicit `if` checks and raise a suitable exception for application contracts; use assert in tests to verify behaviour."
+              }
+            ],
+            "checkpoints": [
+              {
+                "prompt": "A function works for one manually entered example. What does an automated test add?",
+                "answer": "It records the expected behaviour as executable code so the same check can be repeated consistently after changes and across multiple cases."
+              },
+              {
+                "prompt": "Why should a file-loader test use tmp_path instead of the real input folder?",
+                "answer": "tmp_path provides an isolated temporary directory, so the test can create controlled files without overwriting project data or depending on a particular computer."
+              },
+              {
+                "prompt": "What is the difference between a failed assertion and a test collection error?",
+                "answer": "A failed assertion means the test ran but an expectation was false. A collection error means pytest could not load or discover the test module, often because of a syntax or import problem."
+              },
+              {
+                "prompt": "Why is high code coverage not proof that the software is correct?",
+                "answer": "Coverage reports execution, not whether the tests assert meaningful expected behaviour or whether the cases represent the requirements."
+              }
+            ],
+            "takeaways": [
+              "Tests are executable statements of expected behaviour, not merely scripts that print results.",
+              "Arrange–Act–Assert keeps each test focused and readable.",
+              "pytest discovers files and functions through conventional names.",
+              "Use a project virtual environment for development dependencies such as pytest.",
+              "Use tmp_path to test file handling without touching real project data.",
+              "Use pytest.raises to verify expected exceptions.",
+              "Use parametrization to check multiple inputs against one rule.",
+              "A passing suite is useful evidence, not a mathematical proof of correctness."
+            ]
+          },
+          "application": {
+            "scenario": "You will create a small, testable record-processing module inspired by Day 9. The module accepts normalized record dictionaries, validates the record contract, calculates summary metrics and reads JSON/CSV files. You will then write pytest tests for normal values, boundaries, malformed input and file handling. The tests will use temporary files and will not depend on your Day 9 input/output folders.",
+            "setup": [
+              "Python 3.10 or newer; the examples use standard-library features available in this range.",
+              "VS Code with its integrated PowerShell terminal.",
+              "pytest installed in a project-local virtual environment; no runtime dependency is required by the module."
+            ],
+            "steps": [
+              [
+                "Create the project and test folders",
+                "Create a folder named `day_10_project`. Open that folder in VS Code. Inside it, create `record_tools.py` and a folder named `tests`. Inside `tests`, create `test_record_tools.py`. Keep the terminal at the project root."
+              ],
+              [
+                "Create the virtual environment and install pytest",
+                "Run `py -m venv .venv`, activate it with `.\\.venv\\Scripts\\Activate.ps1`, then run `python -m pip install pytest`. If activation is blocked, use `.\\.venv\\Scripts\\python.exe -m pip install pytest` and prefix subsequent Python commands with `.\\.venv\\Scripts\\python.exe`."
+              ],
+              [
+                "Implement the application module",
+                "Add the complete `record_tools.py` code shown below. It defines a small contract: identifiers are non-empty strings, status is either `ready` or `review`, and score must be numeric and between 0 and 1 inclusive. JSON and CSV loaders return the same validated record structure."
+              ],
+              [
+                "Write the tests",
+                "Create `tests/test_record_tools.py` and add the complete test suite. Each test has one clear behaviour to check. `tmp_path` creates test files in a safe temporary location."
+              ],
+              [
+                "Run the test suite",
+                "From the project root, run `python -m pytest -q`. A successful run should report the number of passed tests. If it fails, read the first failure, compare expected and actual values, then rerun the relevant test."
+              ],
+              [
+                "Change one behaviour and observe the suite",
+                "Temporarily change the validation rule or summary calculation and rerun pytest. Observe which test fails. Restore the correct implementation, rerun the suite and confirm it passes."
+              ]
+            ],
+            "code": "from __future__ import annotations\n\nimport csv\nimport json\nfrom pathlib import Path\nfrom typing import Any\n\n\nVALID_STATUSES = {\"ready\", \"review\"}\n\n\ndef validate_records(records: list[dict[str, Any]]) -> list[dict[str, Any]]:\n    \"\"\"Return records in a consistent shape or raise ValueError.\"\"\"\n    if not isinstance(records, list):\n        raise ValueError(\"records must be a list\")\n\n    normalized = []\n    for position, record in enumerate(records, start=1):\n        if not isinstance(record, dict):\n            raise ValueError(f\"record {position} must be an object\")\n\n        record_id = record.get(\"record_id\")\n        status = record.get(\"status\")\n        raw_score = record.get(\"score\")\n\n        if not isinstance(record_id, str) or not record_id.strip():\n            raise ValueError(f\"record {position}: record_id must be a non-empty string\")\n        if status not in VALID_STATUSES:\n            raise ValueError(f\"record {position}: status must be ready or review\")\n        try:\n            score = float(raw_score)\n        except (TypeError, ValueError) as error:\n            raise ValueError(f\"record {position}: score must be numeric\") from error\n        if not 0 <= score <= 1:\n            raise ValueError(f\"record {position}: score must be between 0 and 1\")\n\n        normalized.append({\"record_id\": record_id.strip(), \"status\": status, \"score\": score})\n\n    return normalized\n\n\ndef build_summary(records: list[dict[str, Any]]) -> dict[str, Any]:\n    \"\"\"Calculate summary metrics from already validated records.\"\"\"\n    total = len(records)\n    ready = sum(record[\"status\"] == \"ready\" for record in records)\n    review = sum(record[\"status\"] == \"review\" for record in records)\n    average = sum(record[\"score\"] for record in records) / total if total else None\n    return {\"total\": total, \"ready\": ready, \"review\": review, \"average_score\": average}\n\n\ndef load_json_records(path: str | Path) -> list[dict[str, Any]]:\n    \"\"\"Read JSON records and validate their application-level structure.\"\"\"\n    with Path(path).open(\"r\", encoding=\"utf-8\") as file:\n        raw_records = json.load(file)\n    return validate_records(raw_records)\n\n\ndef load_csv_records(path: str | Path) -> list[dict[str, Any]]:\n    \"\"\"Read CSV rows and validate their application-level structure.\"\"\"\n    with Path(path).open(\"r\", encoding=\"utf-8\", newline=\"\") as file:\n        reader = csv.DictReader(file)\n        required = {\"record_id\", \"status\", \"score\"}\n        if not required.issubset(reader.fieldnames or []):\n            raise ValueError(\"CSV requires record_id, status and score columns\")\n        raw_records = list(reader)\n    return validate_records(raw_records)\n",
+            "applicationCodeWalkthrough": [
+              [
+                "VALID_STATUSES",
+                "A set defines the two accepted status values in one place. Validation checks membership instead of repeating string comparisons."
+              ],
+              [
+                "validate_records()",
+                "Checks the outer list, each dictionary, required values and score range. It returns new dictionaries with a trimmed identifier and a numeric float score."
+              ],
+              [
+                "raise ValueError(...) from error",
+                "Adds record-position context while preserving the original conversion error as the cause."
+              ],
+              [
+                "build_summary()",
+                "Works only with validated Python dictionaries. It does not know whether records came from JSON, CSV or a test fixture."
+              ],
+              [
+                "load_json_records()",
+                "Uses json.load() to parse a file, then calls the shared validator. Syntax errors such as malformed JSON remain JSONDecodeError, a ValueError subclass."
+              ],
+              [
+                "load_csv_records()",
+                "Uses DictReader and newline=\"\". It checks required header names before sending rows through the same validator."
+              ]
+            ],
+            "output": "8 passed in 0.08s",
+            "explanation": "The module is deliberately small and separates three responsibilities: validate the internal record contract, calculate format-independent metrics, and adapt JSON/CSV files into that contract. The test file checks each responsibility independently. The exact duration in pytest output varies by machine; the important result is that all tests are reported as passed.",
+            "troubleshooting": [
+              [
+                "pytest is not recognized",
+                "Run `python -m pytest` rather than `pytest`. Confirm that the project environment is active or use its full interpreter path."
+              ],
+              [
+                "No tests ran",
+                "Check that the file is named `test_record_tools.py`, that it is inside `tests`, and that each test function begins with `test_`."
+              ],
+              [
+                "ModuleNotFoundError: record_tools",
+                "Run pytest from the `day_10_project` root, not from inside the `tests` folder. Confirm `record_tools.py` sits beside the `tests` folder."
+              ],
+              [
+                "PowerShell says scripts are disabled",
+                "Use `.\\.venv\\Scripts\\python.exe -m pytest -q` directly. Do not weaken a machine-wide execution policy just to activate this environment."
+              ],
+              [
+                "A JSON test raises JSONDecodeError",
+                "That is expected for the malformed JSON test when wrapped in `pytest.raises`. If it happens in a valid-file test, inspect the JSON text written by that test."
+              ],
+              [
+                "A CSV test reports missing columns",
+                "Check the first line contains `record_id,status,score`. Header spelling and case are part of the file contract."
+              ],
+              [
+                "The expected count differs",
+                "Read the failing test's input and assertion. Confirm that the test is testing the intended rule, then inspect the function. Do not change a correct test merely to make a broken implementation pass."
+              ]
+            ],
+            "experiments": [
+              "Add a valid record with score 0 and another with score 1. Confirm both boundary values are accepted.",
+              "Add a record with status `pending`. Write a test that expects a ValueError and explains the accepted statuses.",
+              "Create a JSON file containing a dictionary instead of an array. Confirm the loader rejects the root type.",
+              "Add a CSV note column whose quoted value contains a comma. Confirm DictReader still reads the required columns correctly.",
+              "Temporarily change the average calculation to divide by total + 1. Run the tests and identify the assertion that detects the regression."
+            ],
+            "fileName": "record_tools.py",
+            "projectFolder": "day_10_project",
+            "projectTree": [
+              "day_10_project/",
+              "├── record_tools.py",
+              "└── tests/",
+              "    └── test_record_tools.py",
+              "    (pytest creates its temporary test directories outside this project tree)"
+            ],
+            "labTitle": "Protect a record-processing module with pytest",
+            "resultDescription": "A small JSON/CSV record module with a repeatable test suite covering valid records, boundaries, invalid values, summaries and file loading.",
+            "runCommand": "python -m pytest -q"
+          },
+          "exercises": [
+            {
+              "level": "01 · FOUNDATION",
+              "title": "Test a score conversion helper",
+              "problem": "Write a function named `parse_score(value)` that converts a numeric string to a float and rejects non-numeric input with ValueError. Write tests for one valid value and one invalid value.",
+              "objective": "Write a focused pytest test using Arrange–Act–Assert and pytest.raises.",
+              "requirements": [
+                "Put the function in a Python module and tests in a `tests/test_*.py` file.",
+                "Assert that `parse_score(\"0.75\")` returns the float `0.75`.",
+                "Assert that `parse_score(\"unknown\")` raises ValueError.",
+                "Run the test with `python -m pytest -q`."
+              ],
+              "expected": "Both tests pass. The invalid value is rejected rather than converted to a default score.",
+              "evaluation": [
+                "Test file and test function follow pytest discovery naming conventions.",
+                "The valid test checks the returned numeric value.",
+                "The invalid test checks the intended exception type."
+              ],
+              "hint": "Start with one test function for the valid conversion. For the invalid input, wrap the function call in `with pytest.raises(ValueError):`.",
+              "solution": "# score_tools.py\ndef parse_score(value):\n    try:\n        return float(value)\n    except (TypeError, ValueError) as error:\n        raise ValueError(\"score must be numeric\") from error\n\n# tests/test_score_tools.py\nimport pytest\nfrom score_tools import parse_score\n\n\ndef test_parse_score_converts_numeric_text():\n    assert parse_score(\"0.75\") == 0.75\n\n\ndef test_parse_score_rejects_non_numeric_text():\n    with pytest.raises(ValueError, match=\"score must be numeric\"):\n        parse_score(\"unknown\")",
+              "explanation": "The first test checks a normal result. The second checks the failure contract. A test suite should make both expected success and expected rejection explicit."
+            },
+            {
+              "level": "02 · APPLICATION",
+              "title": "Test a CSV loader with temporary files",
+              "problem": "Write tests for a CSV loader that expects `record_id,status,score` columns. The loader should return numeric scores and reject a file with a missing required header.",
+              "objective": "Use tmp_path to create isolated file inputs and test a file adapter.",
+              "requirements": [
+                "Create the CSV file inside the tmp_path fixture directory.",
+                "Use the real CSV loader rather than duplicating parsing logic in the test.",
+                "Assert the returned score is a float.",
+                "Create a second CSV with the score column missing and assert ValueError."
+              ],
+              "expected": "The valid file is parsed into records with numeric scores. The invalid header is rejected with a clear ValueError.",
+              "evaluation": [
+                "The test does not read or modify a permanent project input file.",
+                "The loader is called with the temporary path.",
+                "The missing-header test asserts the intended error."
+              ],
+              "hint": "Use `path = tmp_path / \"records.csv\"`, then `path.write_text(..., encoding=\"utf-8\")`. Call the loader with `path`.",
+              "solution": "import pytest\nfrom record_tools import load_csv_records\n\n\ndef test_load_csv_records_reads_numeric_scores(tmp_path):\n    path = tmp_path / \"records.csv\"\n    path.write_text(\"record_id,status,score\\nR101,ready,0.9\\n\", encoding=\"utf-8\")\n\n    records = load_csv_records(path)\n\n    assert records == [{\"record_id\": \"R101\", \"status\": \"ready\", \"score\": 0.9}]\n\n\ndef test_load_csv_records_rejects_missing_header(tmp_path):\n    path = tmp_path / \"records.csv\"\n    path.write_text(\"record_id,status\\nR101,ready\\n\", encoding=\"utf-8\")\n\n    with pytest.raises(ValueError, match=\"requires\"):\n        load_csv_records(path)",
+              "explanation": "Each test receives its own temporary directory. The test checks the loader's observable result and its error contract without depending on a real CSV file in the project."
+            },
+            {
+              "level": "03 · PROBLEM-SOLVING",
+              "title": "Cover validation boundaries and malformed input",
+              "problem": "Expand the validation tests to cover the exact accepted score boundaries, invalid values and malformed JSON. Ensure the tests distinguish data-contract failures from JSON syntax failures.",
+              "objective": "Use parametrization and exception assertions to cover a range of related inputs.",
+              "requirements": [
+                "Parametrize valid score values 0, 0.5 and 1.",
+                "Parametrize invalid numeric values -0.01 and 1.01.",
+                "Check that non-numeric text raises ValueError.",
+                "Write malformed JSON to a temporary file and assert JSONDecodeError."
+              ],
+              "expected": "Every valid boundary passes. Every out-of-range or non-numeric score is rejected. Malformed JSON is reported as a JSON syntax error.",
+              "evaluation": [
+                "Parametrization is used for related cases.",
+                "The correct exception class is checked.",
+                "The malformed JSON test calls the real JSON loader."
+              ],
+              "hint": "Use `@pytest.mark.parametrize(\"score\", [0, 0.5, 1])` for accepted values and a separate parametrization for rejected values. Use `json.JSONDecodeError` for malformed JSON.",
+              "solution": "import json\nimport pytest\nfrom record_tools import validate_records, load_json_records\n\n\n@pytest.mark.parametrize(\"score\", [0, 0.5, 1])\ndef test_validate_records_accepts_score_boundaries(score):\n    records = [{\"record_id\": \"R101\", \"status\": \"ready\", \"score\": score}]\n    assert validate_records(records)[0][\"score\"] == float(score)\n\n\n@pytest.mark.parametrize(\"score\", [-0.01, 1.01, \"unknown\"])\ndef test_validate_records_rejects_invalid_scores(score):\n    records = [{\"record_id\": \"R101\", \"status\": \"ready\", \"score\": score}]\n    with pytest.raises(ValueError, match=\"score\"):\n        validate_records(records)\n\n\ndef test_load_json_records_rejects_malformed_json(tmp_path):\n    path = tmp_path / \"broken.json\"\n    path.write_text('[{\"record_id\": ', encoding=\"utf-8\")\n\n    with pytest.raises(json.JSONDecodeError):\n        load_json_records(path)",
+              "explanation": "The same rule is checked against several inputs without copying the test body. The malformed JSON case checks the parser's syntax exception, while invalid scores check the application's ValueError contract."
+            },
+            {
+              "level": "04 · ENGINEERING CHALLENGE",
+              "title": "Design a regression suite for a changed requirement",
+              "problem": "The record-processing contract changes: a new optional `source` field is accepted, but when supplied it must be a non-empty string. Existing records without the field must continue to work. Add the implementation and tests without breaking existing behaviour.",
+              "objective": "Use regression tests to extend a contract safely while preserving backwards compatibility.",
+              "requirements": [
+                "Add tests proving that a record without source remains valid.",
+                "Add a test proving that a non-empty string source is retained in the normalized result.",
+                "Add tests proving that an empty string and a non-string source are rejected.",
+                "Update the validator only after writing down the expected behaviour.",
+                "Run the complete test suite and retain all earlier passing cases."
+              ],
+              "expected": "The new optional field is accepted and preserved when valid, while old records remain valid and invalid source values raise ValueError.",
+              "evaluation": [
+                "Tests cover old and new behaviour.",
+                "The implementation does not require source when absent.",
+                "Invalid optional values are rejected clearly.",
+                "The full regression suite passes."
+              ],
+              "hint": "Treat this as a contract change, not a quick conditional. First define what 'optional' means. Then write one compatibility test and valid/invalid cases before updating the validator.",
+              "solution": "def validate_source(record, position):\n    if \"source\" not in record:\n        return None\n    source = record[\"source\"]\n    if not isinstance(source, str) or not source.strip():\n        raise ValueError(f\"record {position}: source must be a non-empty string\")\n    return source.strip()\n\n# Inside validate_records(), after the other fields are validated:\nsource = validate_source(record, position)\nnormalized_record = {\"record_id\": record_id.strip(), \"status\": status, \"score\": score}\nif source is not None:\n    normalized_record[\"source\"] = source\nnormalized.append(normalized_record)\n\n# Example tests:\ndef test_source_is_optional_for_existing_records():\n    records = [{\"record_id\": \"R101\", \"status\": \"ready\", \"score\": 0.8}]\n    assert validate_records(records)[0][\"record_id\"] == \"R101\"\n\n\ndef test_valid_source_is_trimmed_and_preserved():\n    records = [{\"record_id\": \"R101\", \"status\": \"ready\", \"score\": 0.8, \"source\": \"  import-a  \"}]\n    assert validate_records(records)[0][\"source\"] == \"import-a\"\n\n\n@pytest.mark.parametrize(\"source\", [\"\", \"   \", 42, None])\ndef test_invalid_source_is_rejected(source):\n    records = [{\"record_id\": \"R101\", \"status\": \"ready\", \"score\": 0.8, \"source\": source}]\n    with pytest.raises(ValueError, match=\"source\"):\n        validate_records(records)",
+              "explanation": "The engineering challenge adds an optional field without invalidating existing records. The helper isolates the new rule, and regression tests preserve both backward compatibility and the new validation contract. The helper and integration fragment are intended to be incorporated into the existing module rather than pasted as a separate replacement implementation."
+            }
+          ],
+          "quiz": [
+            {
+              "q": "What is the main purpose of an automated test?",
+              "options": [
+                "To replace the application code",
+                "To record an expected behaviour as a repeatable check",
+                "To make every program run faster",
+                "To print the program's internal variables"
+              ],
+              "answer": 1,
+              "why": "A test runs code against an expectation and reports whether the behaviour matches. It does not replace the implementation or automatically improve performance."
+            },
+            {
+              "q": "In Arrange–Act–Assert, what happens during the Act step?",
+              "options": [
+                "Prepare test data",
+                "Call the behaviour being tested",
+                "Check the expected result",
+                "Install pytest"
+              ],
+              "answer": 1,
+              "why": "Arrange prepares the input, Act invokes the function or operation, and Assert checks the observed result."
+            },
+            {
+              "q": "Which name follows pytest's common test discovery convention?",
+              "options": [
+                "records.py with function check_summary",
+                "test_records.py with function test_summary_counts_records",
+                "summary_test_data.py with function summary",
+                "pytest_records.py with function run"
+              ],
+              "answer": 1,
+              "why": "pytest commonly discovers files named test_*.py and functions named test_*. Other names may not be collected by the default conventions."
+            },
+            {
+              "q": "Why should a test use tmp_path when testing a file loader?",
+              "options": [
+                "It makes the file permanently available",
+                "It avoids creating files",
+                "It provides an isolated temporary directory for controlled test files",
+                "It converts JSON to CSV automatically"
+              ],
+              "answer": 2,
+              "why": "tmp_path gives each test a temporary Path location. The test can create its own input without overwriting real project data or depending on a local folder."
+            },
+            {
+              "q": "What does pytest.raises(ValueError) verify?",
+              "options": [
+                "The function returns None",
+                "The function raises the expected ValueError within the block",
+                "Any exception is acceptable",
+                "The test is skipped when the value is invalid"
+              ],
+              "answer": 1,
+              "why": "The context manager passes only when the expected exception type is raised. An unrelated exception does not satisfy the expectation."
+            },
+            {
+              "q": "When is parametrization especially useful?",
+              "options": [
+                "When several inputs should be checked against the same behaviour",
+                "When tests need to share mutable global state",
+                "When a test has no expected result",
+                "When the application must connect to a network"
+              ],
+              "answer": 0,
+              "why": "Parametrization runs one test structure with multiple input/expected-value combinations. It is useful for boundary values and similar cases."
+            },
+            {
+              "q": "A test runs and reports that expected 2 but received 1. What kind of problem is this?",
+              "options": [
+                "A collection error",
+                "A failed assertion showing a behaviour mismatch",
+                "Proof that pytest is not installed",
+                "A Python syntax error in every test"
+              ],
+              "answer": 1,
+              "why": "The test was collected and executed; its assertion found that the observed value did not match the expectation. Inspect the input, requirement and implementation."
+            },
+            {
+              "q": "Why does high code coverage not guarantee correctness?",
+              "options": [
+                "Coverage counts only comments",
+                "Coverage proves every requirement is met",
+                "Coverage measures execution, not whether assertions meaningfully check requirements",
+                "Coverage prevents all future regressions"
+              ],
+              "answer": 2,
+              "why": "A line can execute without the test checking its result. Meaningful cases and assertions matter more than a coverage percentage alone."
+            },
+            {
+              "q": "Why should unit tests avoid depending on the order in which other tests run?",
+              "options": [
+                "pytest always runs tests in alphabetical order",
+                "Order dependence creates hidden shared state and inconsistent results",
+                "Tests cannot import the same module",
+                "Temporary files are never cleaned up"
+              ],
+              "answer": 1,
+              "why": "Tests should be independently repeatable. Hidden shared mutable state makes results depend on earlier tests and weakens trust in the suite."
+            }
+          ],
+          "competency": "Design and run a focused pytest suite for a Python module, covering normal behaviour, boundaries, expected exceptions and file-based inputs with isolated temporary data; interpret failures and use tests to protect later changes."
         },
         {
           "day": 11,
