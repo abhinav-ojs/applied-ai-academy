@@ -277,3 +277,7 @@ The earlier Pages permission failure recorded in the initial implementation log 
 - Added four progressive exercises (including a backwards-compatible contract change) and nine explained quiz questions.
 - Updated the curriculum asset cache token to `day10-pytest-20270102-1`.
 - Validation status at authoring: lesson data/schema and supported teaching-block types are being checked; execution of all examples, automated workflow, browser rendering and Pages deployment must be reported separately after checks. No visual or deployment verification is claimed by this entry.
+
+- Follow-up technical validation: executed the exact guided `record_tools.py` module and complete `tests/test_record_tools.py` suite in a clean temporary project directory. Result: **13 passed**. The 13 cases include parametrized boundary and invalid-score cases. This confirms the guided application code and test suite as published; it does not claim Windows PowerShell execution or browser rendering.
+- Curriculum source inspection confirmed 5 objectives, 13 concept sections, 19 supported teaching blocks, 4 checkpoints, 4 exercises and 9 quiz questions. The project tree, test filename and expected output were checked against the executed files.
+- The GitHub quality and Pages deployment workflows must be checked against the final commit after this log update. Browser visual verification remains outstanding.
